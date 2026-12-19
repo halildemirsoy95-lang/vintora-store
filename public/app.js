@@ -362,12 +362,31 @@ function renderGrid() {
   const grid = $('productsGrid');
   if (!grid) return;
 
-  if (!list.length) {
-    grid.innerHTML = '<p>Filtreye uygun ürün bulunamadı.</p>';
+    if (!list.length) {
+    grid.innerHTML = `
+      <div class="v-empty-box">
+        <strong>${esc(t('emptyFilter'))}</strong>
+        <button type="button" class="v-btn-ghost" id="resetFiltersBtn">Filtreleri Sıfırla</button>
+      </div>
+    `;
+    $('resetFiltersBtn')?.addEventListener('click', () => {
+      activeCategory = 'Tümü';
+      onlyFavs = false;
+      searchQuery = '';
+      minPrice = null;
+      maxPrice = null;
+      sortBy = 'featured';
+      if ($('searchInput')) $('searchInput').value = '';
+      if ($('minPriceInput')) $('minPriceInput').value = '';
+      if ($('maxPriceInput')) $('maxPriceInput').value = '';
+      if ($('sortSelect')) $('sortSelect').value = 'featured';
+      renderChips();
+      renderGrid();
+    });
     return;
   }
 
-  grid.innerHTML = list.map((p, idx) => {
+  <article class="v-card"> kısmını style="animation-delay:${Math.min(idx * 45, 360)}ms"
     const isFav = favs.includes(p.id);
     const imgs = getImages(p);
     const stock = Number(p.stock ?? 0);
