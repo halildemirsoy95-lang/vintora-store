@@ -33,6 +33,11 @@
     <div class="v-top-actions">
       <button id="copyCustomerLinkBtn" type="button" class="v-btn-ghost" hidden>Müşteri Linki</button>
       <button id="openAddProductBtn" type="button" class="v-btn" hidden>+ Ürün Ekle</button>
+      <button id="exportJsonBtn" type="button" class="v-btn-ghost" hidden>JSON İndir</button>
+      <label id="importJsonLabel" class="v-btn-ghost" hidden>
+        JSON Yükle <input id="importJsonInput" type="file" accept="application/json,.json" hidden />
+      </label>
+      <button id="lockAdminBtn" type="button" class="v-btn-ghost" hidden>Kilitle</button>
       <button id="openFavBtn" type="button" class="v-btn-ghost">Favori (<span id="favCount">0</span>)</button>
       <button id="openCartBtn" type="button" class="v-btn">Sepet (<span id="cartCount">0</span>)</button>
       <a id="adminSwitchLink" href="/?admin=1" class="v-btn-ghost">Panel</a>
@@ -66,6 +71,8 @@
     <div class="v-toolbar">
       <div id="categoryChips" class="v-chips"></div>
       <div class="v-sort-wrap">
+        <input id="minPriceInput" type="number" min="0" step="1" placeholder="Min TL" aria-label="Minimum fiyat" />
+        <input id="maxPriceInput" type="number" min="0" step="1" placeholder="Max TL" aria-label="Maksimum fiyat" />
         <select id="sortSelect" aria-label="Sıralama">
           <option value="featured">Önerilen</option>
           <option value="price-asc">Fiyat: Düşükten Yükseğe</option>
@@ -78,6 +85,20 @@
 
     <div id="productsGrid" class="v-grid"></div>
   </main>
+
+  <footer class="v-footer">
+    <div class="v-footer-inner">
+      <div>
+        <strong>VINTORA</strong>
+        <p>Kürasyonlu seçki · Havale/EFT &amp; WhatsApp sipariş hattı</p>
+      </div>
+      <div class="v-footer-meta">
+        <span>WhatsApp: 0541 828 05 60</span>
+        <span>IBAN: TR49 0001 0090 1081 1617 3050 04 (Halil Demirsoy)</span>
+        <a href="https://www.shopier.com/vintoraa" target="_blank" rel="noopener">Shopier</a>
+      </div>
+    </div>
+  </footer>
 
   <div id="detailModal" class="v-modal" hidden>
     <div class="v-box v-box-wide">
@@ -110,11 +131,12 @@
             <span>Havale / EFT IBAN</span>
             <button id="copyIbanBtn" type="button" class="v-btn-ghost">Kopyala</button>
           </div>
-          <strong id="ibanHolder">Hesap Sahibi: VINTORA</strong>
-          <code id="ibanValue">TR00 0000 0000 0000 0000 0000 00</code>
+          <strong id="ibanHolder">Hesap Sahibi: Halil Demirsoy</strong>
+          <code id="ibanValue">TR49 0001 0090 1081 1617 3050 04</code>
           <small>Açıklamaya ad-soyad ve ürün adını yazmayı unutmayın.</small>
         </div>
 
+        <button id="copyOrderSummaryBtn" type="button" class="v-btn-ghost v-full">Sipariş Özetini Kopyala</button>
         <button id="whatsappOrderBtn" type="button" class="v-btn v-full">WhatsApp ile Sipariş Oluştur</button>
         <a id="shopierCheckoutLink" href="https://www.shopier.com/vintoraa" target="_blank" rel="noopener" class="v-btn-ghost v-full v-center">Shopier Mağazasına Git</a>
       </div>
@@ -148,20 +170,24 @@
         <label>Ürün Adı <input id="prodName" type="text" required /></label>
         <div class="v-2col">
           <label>Fiyat (TL) <input id="prodPrice" type="number" min="0" step="1" required /></label>
+          <label>İndirimli Fiyat (TL, opsiyonel) <input id="prodSalePrice" type="number" min="0" step="1" /></label>
+        </div>
+        <div class="v-2col">
           <label>Stok <input id="prodStock" type="number" min="0" step="1" value="1" /></label>
+          <label>Etiket <input id="prodBadge" type="text" placeholder="Yeni / Son 1 Adet" /></label>
         </div>
         <div class="v-2col">
           <label>Kategori <input id="prodCategory" type="text" value="Koleksiyon" /></label>
           <label>Beden / Varyant <input id="prodSize" type="text" placeholder="Standart / M-L" /></label>
         </div>
         <label>Açıklama <textarea id="prodDesc" rows="3"></textarea></label>
-        <label>Fotoğraf Yükle <input id="prodFile" type="file" accept="image/*" /></label>
-        <label>veya Görsel URL <input id="prodImageUrl" type="url" placeholder="https://..." /></label>
-        <img id="prodPreview" alt="" class="v-prev" hidden />
+        <label>Fotoğraf Yükle (Çoklu) <input id="prodFile" type="file" accept="image/*" multiple /></label>
+        <label>Görsel URL'leri (virgül veya satırla) <textarea id="prodImageUrl" rows="2" placeholder="https://..."></textarea></label>
+        <div id="prodPreviewList" class="v-prev-list"></div>
         <label>Shopier Linki <input id="prodCheckout" type="url" value="https://www.shopier.com/vintoraa" /></label>
-        <label>Yönetici PIN <input id="prodPin" type="password" value="2026" /></label>
         <div class="v-actions">
           <button type="submit" class="v-btn">Kaydet</button>
+          <button type="button" id="moveUpBtn" class="v-btn-ghost" hidden>Yukarı Taşı</button>
           <button type="button" id="deleteProductBtn" class="v-del" hidden>Sil</button>
         </div>
         <p id="prodStatus" class="v-status"></p>
