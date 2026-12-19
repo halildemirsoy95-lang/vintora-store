@@ -180,5 +180,33 @@ img { max-width: 100%; display: block; }
 .v-iban-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .v-iban-card code { display: block; padding: 8px 10px; background: var(--bg); border: 1px dashed var(--line); font-size: 0.82rem; word-break: break-all; }
 
-.v-modal { position: fixed; inset: 0; background: rgba(20, 20,
-                                                    
+.v-modal { position: fixed; inset: 0; background: rgba(20, 20, 20, 0.55); z-index: 70; display: flex; align-items: center; justify-content: center; padding: 14px; }
+.v-box { width: min(500px, 100%); max-height: 90vh; overflow-y: auto; background: var(--bg); border: 1px solid var(--line); padding: 16px; }
+.v-box-wide { width: min(760px, 100%); }
+.v-box-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+.v-box-top h3 { margin: 0; }
+.v-box-top button { border: 1px solid var(--line); background: var(--card); padding: 6px 10px; cursor: pointer; }
+
+.v-form { display: flex; flex-direction: column; gap: 10px; }
+.v-form label { display: flex; flex-direction: column; gap: 4px; font-size: 0.84rem; }
+.v-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.v-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.v-prev-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.v-prev-thumb { width: 72px; height: 88px; object-fit: cover; border: 1px solid var(--line); }
+.v-status { margin: 0; font-size: 0.84rem; color: var(--muted); }
+
+.v-detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.v-gallery-main { aspect-ratio: 4 / 5; background: #ece6da; overflow: hidden; border: 1px solid var(--line); }
+.v-gallery-main img { width: 100%; height: 100%; object-fit: cover; }
+.v-gallery-thumbs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.v-gallery-thumbs button { padding: 0; border: 1px solid var(--line); background: var(--card); cursor: pointer; width: 56px; height: 68px; overflow: hidden; }
+.v-gallery-thumbs button.active { border-color: var(--ink); outline: 1px solid var(--ink); }
+.v-gallery-thumbs img { width: 100%; height: 100%; object-fit: cover; }
+
+.v-footer { border-top: 1px solid var(--line); background: var(--card); padding: 24px 16px; }
+.v-footer-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+.v-footer-meta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 0.85rem; color: var(--muted); }
+
+.v-toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 999px; z-index: 95; font-size: 0.86rem; }
+
+[hidden] { display: none !important; }
