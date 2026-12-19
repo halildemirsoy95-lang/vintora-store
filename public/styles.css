@@ -317,3 +317,29 @@ img { max-width: 100%; display: block; }
 }
 
 [hidden] { display: none !important; }
+.v-lang-switch {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  padding: 2px;
+  gap: 2px;
+}
+
+.v-lang-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 5px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 200ms var(--ease), color 200ms var(--ease);
+}
+
+.v-lang-btn.active {
+  background: var(--ink);
+  color: var(--bg);
+}
