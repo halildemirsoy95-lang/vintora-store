@@ -812,3 +812,13 @@ async function init() {
 }
 
 init();
+
+document.querySelectorAll('.v-lang-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const nextLang = btn.getAttribute('data-lang');
+    if (!I18N[nextLang]) return;
+    currentLang = nextLang;
+    try { localStorage.setItem(LANG_KEY, currentLang); } catch {}
+    applyTranslations();
+  });
+});
