@@ -2,7 +2,215 @@ const PROD_KEY = 'vintora_products_v1';
 const CART_KEY = 'vintora_cart_v1';
 const FAV_KEY = 'vintora_fav_v1';
 const PIN_SESSION_KEY = 'vintora_admin_pin_v1';
+const LANG_KEY = 'vintora_lang_v1';
+const I18N = {
+  tr: {
+    announce: 'Ücretsiz Kargo Seçenekleri · Güvenli Alışveriş',
+    customerMode: 'Müşteri Vitrini',
+    sellerMode: 'Satıcı Modu',
+    panelLocked: 'Panel Kilitli — PIN Gerekli',
+    panelOpen: 'Yönetici Paneli (Açık)',
+    search: 'Ürün, kategori veya parça ara...',
+    fav: 'Favori',
+    cart: 'Sepet',
+    panel: 'Panel',
+    storefront: 'Vitrin',
+    addProduct: '+ Ürün Ekle',
+    customerLink: 'Müşteri Linki',
+    lock: 'Kilitle',
+    kicker: 'VINTORA ARCHIVE',
+    heroTitle: 'FROM THE PAST, FOR TODAY.',
+    heroSub: 'JI BORÎ, JI BO ÎRO · Kürasyonlu parça, net stok, hızlı yönlendirme.',
+    cta: 'Koleksiyonu İncele',
+    allCats: 'Tümü',
+    sortFeatured: 'Önerilen',
+    sortPriceAsc: 'Fiyat: Düşükten Yükseğe',
+    sortPriceDesc: 'Fiyat: Yüksekten Düşüğe',
+    sortStockDesc: 'Stok: Çoktan Aza',
+    itemSuffix: 'ürün',
+    emptyFilter: 'Filtreye uygun ürün bulunamadı.',
+    soldOut: 'Tükendi',
+    stockPrefix: 'Stok',
+    addToCart: 'Sepete Ekle',
+    detail: 'Detay',
+    edit: 'Düzenle',
+    cartTitle: 'Sepetim',
+    cartEmpty: 'Sepetiniz boş.',
+    subtotal: 'Ara Toplam',
+    buyerName: 'Ad Soyad (opsiyonel)',
+    buyerNote: 'Beden / adres notu (opsiyonel)',
+    ibanTitle: 'Havale / EFT IBAN',
+    copy: 'Kopyala',
+    holderPrefix: 'Hesap Sahibi',
+    ibanNote: 'Açıklamaya ad-soyad ve ürün adını yazmayı unutmayın.',
+    copySummary: 'Sipariş Özetini Kopyala',
+    waOrder: 'WhatsApp ile Sipariş Oluştur',
+    shopierGo: 'Shopier Mağazasına Git',
+    copied: 'Kopyalandı.',
+    addedToCart: 'Sepete eklendi.',
+    waGreeting: 'Merhaba VINTORA, sipariş oluşturmak istiyorum:',
+    waCustomer: 'Müşteri',
+    waTotal: 'Toplam',
+    waNote: 'Not'
+  },
+  en: {
+    announce: 'Free Shipping Options · Secure Shopping',
+    customerMode: 'Storefront',
+    sellerMode: 'Seller Mode',
+    panelLocked: 'Panel Locked — PIN Required',
+    panelOpen: 'Admin Panel (Unlocked)',
+    search: 'Search product, category, or piece...',
+    fav: 'Favorites',
+    cart: 'Cart',
+    panel: 'Panel',
+    storefront: 'Store',
+    addProduct: '+ Add Product',
+    customerLink: 'Customer Link',
+    lock: 'Lock',
+    kicker: 'VINTORA ARCHIVE',
+    heroTitle: 'FROM THE PAST, FOR TODAY.',
+    heroSub: 'JI BORÎ, JI BO ÎRO · Curated pieces, clear stock, fast checkout.',
+    cta: 'Explore Collection',
+    allCats: 'All',
+    sortFeatured: 'Featured',
+    sortPriceAsc: 'Price: Low to High',
+    sortPriceDesc: 'Price: High to Low',
+    sortStockDesc: 'Stock: High to Low',
+    itemSuffix: 'items',
+    emptyFilter: 'No products match your filter.',
+    soldOut: 'Sold Out',
+    stockPrefix: 'Stock',
+    addToCart: 'Add to Cart',
+    detail: 'Details',
+    edit: 'Edit',
+    cartTitle: 'My Cart',
+    cartEmpty: 'Your cart is empty.',
+    subtotal: 'Subtotal',
+    buyerName: 'Full Name (optional)',
+    buyerNote: 'Size / address note (optional)',
+    ibanTitle: 'Bank Transfer IBAN',
+    copy: 'Copy',
+    holderPrefix: 'Account Holder',
+    ibanNote: 'Please include your full name and product name in the transfer note.',
+    copySummary: 'Copy Order Summary',
+    waOrder: 'Order via WhatsApp',
+    shopierGo: 'Go to Shopier Store',
+    copied: 'Copied.',
+    addedToCart: 'Added to cart.',
+    waGreeting: 'Hello VINTORA, I would like to place an order:',
+    waCustomer: 'Customer',
+    waTotal: 'Total',
+    waNote: 'Note'
+  },
+  ku: {
+    announce: 'Vebijarkên Şandina Belaş · Kirîna Ewle',
+    customerMode: 'Vîrîna Kiriyar',
+    sellerMode: 'Moda Firoşkar',
+    panelLocked: 'Panel Girtî ye — PIN Pêwîst e',
+    panelOpen: 'Panela Rêveberiyê (Vekirî)',
+    search: 'Berhem, beş an parçeyekê bigere...',
+    fav: 'Bijare',
+    cart: 'Selik',
+    panel: 'Panel',
+    storefront: 'Vîrîn',
+    addProduct: '+ Berhemê Zêde Bike',
+    customerLink: 'Lînka Kiriyar',
+    lock: 'Kilît Bike',
+    kicker: 'VINTORA ARCHIVE',
+    heroTitle: 'JI BORÎ, JI BO ÎRO.',
+    heroSub: 'Parçeyên hilbijartî, stoka zelal, rêvekirina bilez.',
+    cta: 'Koleksiyonê Bibîne',
+    allCats: 'Hemû',
+    sortFeatured: 'Pêşniyarî',
+    sortPriceAsc: 'Biha: Ji Kêm ber bi Zêde',
+    sortPriceDesc: 'Biha: Ji Zêde ber bi Kêm',
+    sortStockDesc: 'Stok: Ji Zêde ber bi Kêm',
+    itemSuffix: 'berhem',
+    emptyFilter: 'Tu berhem li gorî parzûnê nehatin dîtin.',
+    soldOut: 'Qediya',
+    stockPrefix: 'Stok',
+    addToCart: 'Bixe Selikê',
+    detail: 'Hûrgilî',
+    edit: 'Biguherîne',
+    cartTitle: 'Selika Min',
+    cartEmpty: 'Selika te vala ye.',
+    subtotal: 'Komê Binî',
+    buyerName: 'Nav û Paşnav (vebijarkî)',
+    buyerNote: 'Mezinahî / têbîniya navnîşanê (vebijarkî)',
+    ibanTitle: 'IBANa Hawaleyê',
+    copy: 'Kopî Bike',
+    holderPrefix: 'Xwediyê Hesabî',
+    ibanNote: 'Di ravekirinê de nav-paşnav û navê berhemê binivîsin.',
+    copySummary: 'Kurteya Siparîşê Kopî Bike',
+    waOrder: 'Bi WhatsAppê Siparîşê Bide',
+    shopierGo: 'Biçe Dikanê Shopier',
+    copied: 'Hat kopîkirin.',
+    addedToCart: 'Li selikê hat zêdekirin.',
+    waGreeting: 'Silav VINTORA, ez dixwazim siparîşê bidim:',
+    waCustomer: 'Kiriyar',
+    waTotal: 'Giştî',
+    waNote: 'Têbînî'
+  }
+};
 
+let currentLang = 'tr';
+try {
+  const savedLang = localStorage.getItem(LANG_KEY);
+  if (savedLang && I18N[savedLang]) currentLang = savedLang;
+} catch {}
+
+const t = (key) => (I18N[currentLang] && I18N[currentLang][key]) || I18N.tr[key] || key;
+
+function applyTranslations() {
+  document.documentElement.lang = currentLang === 'ku' ? 'ku' : currentLang;
+  document.querySelectorAll('.v-lang-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+  });
+  const announceSpan = document.querySelector('.v-announce span:first-child');
+  if (announceSpan) announceSpan.textContent = t('announce');
+  if ($('searchInput')) $('searchInput').placeholder = t('search');
+  if ($('copyCustomerLinkBtn')) $('copyCustomerLinkBtn').textContent = t('customerLink');
+  if ($('openAddProductBtn')) $('openAddProductBtn').textContent = t('addProduct');
+  if ($('lockAdminBtn')) $('lockAdminBtn').textContent = t('lock');
+  const favBtn = $('openFavBtn');
+  if (favBtn) favBtn.innerHTML = `${t('fav')} (<span id="favCount">${favs.length}</span>)`;
+  const cartBtn = $('openCartBtn');
+  if (cartBtn) cartBtn.innerHTML = `${t('cart')} (<span id="cartCount">${cart.reduce((s, i) => s + i.qty, 0)}</span>)`;
+  const kicker = document.querySelector('.v-kicker');
+  if (kicker) kicker.textContent = t('kicker');
+  const h1 = document.querySelector('.v-hero h1');
+  if (h1) h1.textContent = t('heroTitle');
+  const sub = document.querySelector('.v-sub');
+  if (sub) sub.textContent = t('heroSub');
+  const cta = document.querySelector('.v-hero-cta .v-btn');
+  if (cta) cta.textContent = t('cta');
+  const sortEl = $('sortSelect');
+  if (sortEl && sortEl.options.length >= 4) {
+    sortEl.options[0].textContent = t('sortFeatured');
+    sortEl.options[1].textContent = t('sortPriceAsc');
+    sortEl.options[2].textContent = t('sortPriceDesc');
+    sortEl.options[3].textContent = t('sortStockDesc');
+  }
+  const cartTitle = document.querySelector('#cartDrawer .v-box-top h3');
+  if (cartTitle) cartTitle.textContent = t('cartTitle');
+  const subtotalLabel = document.querySelector('.v-cart-total span');
+  if (subtotalLabel) subtotalLabel.textContent = t('subtotal');
+  if ($('buyerNameInput')) $('buyerNameInput').placeholder = t('buyerName');
+  if ($('buyerNoteInput')) $('buyerNoteInput').placeholder = t('buyerNote');
+  const ibanTitle = document.querySelector('.v-iban-head span');
+  if (ibanTitle) ibanTitle.textContent = t('ibanTitle');
+  if ($('copyIbanBtn')) $('copyIbanBtn').textContent = t('copy');
+  if ($('ibanHolder')) $('ibanHolder').textContent = `${t('holderPrefix')}: ${IBAN_HOLDER}`;
+  const ibanNote = document.querySelector('.v-iban-card small');
+  if (ibanNote) ibanNote.textContent = t('ibanNote');
+  if ($('copyOrderSummaryBtn')) $('copyOrderSummaryBtn').textContent = t('copySummary');
+  if ($('whatsappOrderBtn')) $('whatsappOrderBtn').textContent = t('waOrder');
+  if ($('shopierCheckoutLink')) $('shopierCheckoutLink').textContent = t('shopierGo');
+  setupModeUI();
+  renderChips();
+  renderGrid();
+  renderCart();
+}
 const WHATSAPP_PHONE = '905418280560';
 const IBAN_HOLDER = 'Halil Demirsoy';
 const IBAN_NUMBER = 'TR49 0001 0090 1081 1617 3050 04';
