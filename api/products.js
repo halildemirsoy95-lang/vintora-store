@@ -73,6 +73,11 @@ export default async function handler(req, res) {
     if (String(body.pin || '') !== String(adminPin)) {
       return res.status(401).json({ error: 'PIN kodu hatalı.' });
     }
+
+    if (body.action === 'verify') {
+      return res.status(200).json({ ok: true, verified: true });
+    }
+
     const list = Array.isArray(body.products) ? body.products : [];
     if (!repo || !token) {
       return res.status(200).json({ ok: true, persisted: false, reason: 'GITHUB_REPO veya GITHUB_TOKEN eksik' });
