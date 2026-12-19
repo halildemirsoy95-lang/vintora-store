@@ -20,6 +20,7 @@ let cart=JSON.parse(localStorage.getItem('v_cart')||'[]'),favs=JSON.parse(localS
 const tl=v=>new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY',maximumFractionDigits:0}).format(v||0);
 const waNum=()=>(cfg.wa||'905418280560').replace(/\D/g,'');
 
+function bump(id){const el=document.getElementById(id);if(!el)return;el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');}
 let tTimer;
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('on');clearTimeout(tTimer);tTimer=setTimeout(()=>el.classList.remove('on'),2200);}
 function applyCfg(){
@@ -37,7 +38,7 @@ function setLang(l){
   renderCats();render();rCart();
 }
 function showSkel(){
-  document.getElementById('grid').innerHTML=[1,2,3].map(()=>`<div class="card"><div class="img skel"></div><div class="cb"><div class="skel" style="height:18px;margin-bottom:10px"></div><div class="skel" style="height:16px;width:55%"></div></div></div>`).join('');
+  document.getElementById('grid').innerHTML=[1,2,3].map(()=>`<div class="card" style="opacity:1;animation:none"><div class="img skel"></div><div class="cb"><div class="skel" style="height:18px;margin-bottom:10px"></div><div class="skel" style="height:16px;width:55%"></div></div></div>`).join('');
 }
 async function init(){
   showSkel();
@@ -58,22 +59,33 @@ function toggleFav(id,ev){
   favs=has?favs.filter(x=>x!==s):[...favs,s];
   localStorage.setItem('v_favs',JSON.stringify(favs));
   document.getElementById('favCount').textContent=favs.length;
-  toast(has?'Favorilerden çıkarıldı':'Favorilere eklendi');render();
+  bump('favToggle');toast(has?'Favorilerden çıkarıldı':'Favorilere eklendi');render();
 }
 function toggleFavFilter(){onlyFav=!onlyFav;document.getElementById('favToggle').classList.toggle('on',onlyFav);render();}
+function bindTilt(){
+  if(matchMedia('(hover:none)').matches)return;
+  document.querySelectorAll('.card').forEach(c=>{
+    c.addEventListener('mousemove',e=>{
+      const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      c.style.transform=`translateY(-4px) rotateX(${(-y*6).toFixed(2)}deg) rotateY(${(x*6).toFixed(2)}deg)`;
+    });
+    c.addEventListener('mouseleave',()=>{c.style.transform='';});
+  });
+}
 function render(){
   const q=(document.getElementById('q').value||'').toLowerCase(),sort=document.getElementById('sort').value,t=I18N[lang];
   let list=prods.filter(p=>(cat==='ALL'||(p.category||'Koleksiyon')===cat)&&(!onlyFav||favs.includes(String(p.id)))&&(p.name.toLowerCase().includes(q)||(p.description||'').toLowerCase().includes(q)));
   if(sort==='asc')list.sort((a,b)=>a.price-b.price);if(sort==='desc')list.sort((a,b)=>b.price-a.price);
   const grid=document.getElementById('grid');
   if(!list.length){grid.innerHTML=`<p style="grid-column:1/-1;text-align:center;padding:40px 0;color:var(--espresso)">${t.noRes}</p>`;return;}
-  grid.innerHTML=list.map(p=>{
+  grid.innerHTML=list.map((p,i)=>{
     const isF=favs.includes(String(p.id)),b=p.stock===1?'<span class="badge ui">Son 1 Adet</span>':'';
-    return `<article class="card"><button class="fav-btn ${isF?'on':''}" onclick="toggleFav('${p.id}',event)">${isF?'♥':'♡'}</button>
+    return `<article class="card" style="--d:${Math.min(i*70,350)}ms"><button class="fav-btn ${isF?'on':''}" onclick="toggleFav('${p.id}',event)">${isF?'♥':'♡'}</button>
       <div class="img" onclick="openQV('${p.id}')">${b}${p.image?`<img src="${p.image}" alt="${p.name}" loading="lazy">`:'VINTORA'}</div>
       <div class="cb"><span class="cat ui">${p.category||'Koleksiyon'}</span><h3 style="margin:5px 0;cursor:pointer" onclick="openQV('${p.id}')">${p.name}</h3>
       <div class="price">${tl(p.price)}</div><div class="acts"><button class="btn-o ui" onclick="add('${p.id}')">${t.add}</button><a class="btn ui" href="${p.checkoutUrl||URL_S}" target="_blank" rel="noopener">${t.buy}</a></div></div></article>`;
   }).join('');
+  bindTilt();
 }
 function pickSize(s){selSize=s;document.querySelectorAll('#szBtns button').forEach(b=>b.classList.toggle('on',b.textContent===s));}
 function shareProd(id){
@@ -107,7 +119,7 @@ function add(id,sz='Standart'){
   const p=prods.find(x=>String(x.id)===String(id));if(!p)return;
   const key=`${p.id}_${sz}`,e=cart.find(x=>x.key===key);
   e?e.q++:cart.push({...p,key,sz,q:1});
-  save();toast(`${p.name} (${sz}) sepete eklendi`);tCart(1);
+  save();bump('cartBtn');toast(`${p.name} (${sz}) sepete eklendi`);tCart(1);
 }
 function qty(key,d){const e=cart.find(x=>x.key===key);if(!e)return;e.q+=d;if(e.q<=0)cart=cart.filter(x=>x.key!==key);save();}
 function save(){localStorage.setItem('v_cart',JSON.stringify(cart));rCart();}
@@ -142,5 +154,13 @@ function openLegal(k){const i=LEGAL[k];if(!i)return;document.getElementById('leg
 function openAdmin(){document.getElementById('adm').classList.add('on');document.getElementById('eAnn').value=cfg.ann;document.getElementById('eWa').value=cfg.wa;document.getElementById('eShip').value=cfg.freeShip||2500;document.getElementById('eCoup').value=cfg.coupon||'VINTORA10';document.getElementById('eDisc').value=cfg.disc||10;}
 function checkPin(){if(document.getElementById('pinIn').value===ADMIN_PIN){document.getElementById('admAuth').style.display='none';document.getElementById('admBody').style.display='block';}else toast('Hatalı PIN');}
 function saveCfg(){cfg.ann=document.getElementById('eAnn').value;cfg.wa=document.getElementById('eWa').value;cfg.freeShip=Number(document.getElementById('eShip').value)||2500;cfg.coupon=(document.getElementById('eCoup').value||'VINTORA10').toUpperCase();cfg.disc=Number(document.getElementById('eDisc').value)||10;localStorage.setItem('v_cfg_v4',JSON.stringify(cfg));applyCfg();rCart();cMod('adm');toast('Ayarlar kaydedildi');}
-window.addEventListener('scroll',()=>document.getElementById('topBtn').classList.toggle('on',scrollY>350));
+
+const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+window.addEventListener('scroll',()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  document.getElementById('scrollLine').style.width=(max>0?(scrollY/max)*100:0)+'%';
+  document.getElementById('topBtn').classList.toggle('on',scrollY>350);
+},{passive:true});
+
 applyCfg();rCart();init();
