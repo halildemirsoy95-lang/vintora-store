@@ -1,4 +1,126 @@
-  <!-- Satıcı PIN Giriş Modalı -->
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VINTORA — Seçkin Koleksiyon</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="scrollBar" class="v-scroll-bar" aria-hidden="true"></div>
+
+  <div class="v-announce">
+    <span>Ücretsiz Kargo Seçenekleri · 14 Gün İade · Güvenli Alışveriş</span>
+    <span id="announceMode">Müşteri Vitrini</span>
+  </div>
+
+  <header class="v-top">
+    <a href="/" class="v-brand" aria-label="VINTORA Ana Sayfa">
+      <img id="brandLogoImg" src="/logo.png" alt="VINTORA" class="v-logo-img" onerror="this.style.display='none'" />
+      <span id="brandLogoFallback" class="v-logo-svg" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+          <circle cx="16" cy="16" r="6.5" stroke="currentColor" stroke-width="1.8" />
+          <path d="M16 2v4M16 26v4M2 16h4M26 16h4M6.1 6.1l2.8 2.8M23.1 23.1l2.8 2.8M25.9 6.1l-2.8 2.8M8.9 23.1l-2.8 2.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span class="v-logo-text">VINTORA</span>
+    </a>
+
+    <div class="v-search-wrap">
+      <input id="searchInput" type="search" placeholder="Ürün, kategori veya parça ara..." />
+    </div>
+
+    <div class="v-top-actions">
+      <button id="copyCustomerLinkBtn" type="button" class="v-btn-ghost" hidden>Müşteri Linki</button>
+      <button id="openAddProductBtn" type="button" class="v-btn" hidden>+ Ürün Ekle</button>
+      <button id="openFavBtn" type="button" class="v-btn-ghost">Favori (<span id="favCount">0</span>)</button>
+      <button id="openCartBtn" type="button" class="v-btn">Sepet (<span id="cartCount">0</span>)</button>
+      <a id="adminSwitchLink" href="/?admin=1" class="v-btn-ghost">Panel</a>
+    </div>
+  </header>
+
+  <section class="v-hero">
+    <div class="v-hero-inner">
+      <span class="v-kicker">VINTORA ARCHIVE</span>
+      <h1>FROM THE PAST, FOR TODAY.</h1>
+      <p class="v-sub">JI BORÎ, JI BO ÎRO · Kürasyonlu parça, net stok, hızlı yönlendirme.</p>
+      <div class="v-hero-cta">
+        <a href="#catalogSection" class="v-btn">Koleksiyonu İncele</a>
+        <span id="modeBadge" class="v-mode-badge">Müşteri Vitrini</span>
+      </div>
+    </div>
+    <div class="v-trust-strip">
+      <div><strong>Orijinal Seçki</strong><span>Tekil &amp; sınırlı stok</span></div>
+      <div><strong>Şeffaf Fiyat</strong><span>Anlık TL görünümü</span></div>
+      <div><strong>Paylaşılabilir Link</strong><span>Ürün bazlı müşteri URL</span></div>
+      <div><strong>Satıcı Kontrolü</strong><span>PIN korumalı yönetim</span></div>
+    </div>
+  </section>
+
+  <main id="catalogSection" class="v-wrap">
+    <div id="shareBar" class="v-share-bar" hidden>
+      <input id="customerLinkInput" type="text" readonly />
+      <button id="copyCustomerLinkInlineBtn" type="button" class="v-btn">Kopyala</button>
+    </div>
+
+    <div class="v-toolbar">
+      <div id="categoryChips" class="v-chips"></div>
+      <div class="v-sort-wrap">
+        <select id="sortSelect" aria-label="Sıralama">
+          <option value="featured">Önerilen</option>
+          <option value="price-asc">Fiyat: Düşükten Yükseğe</option>
+          <option value="price-desc">Fiyat: Yüksekten Düşüğe</option>
+          <option value="stock-desc">Stok: Çoktan Aza</option>
+        </select>
+        <span id="prodCount" class="v-count">0 ürün</span>
+      </div>
+    </div>
+
+    <div id="productsGrid" class="v-grid"></div>
+  </main>
+
+  <div id="detailModal" class="v-modal" hidden>
+    <div class="v-box v-box-wide">
+      <div class="v-box-top">
+        <h3 id="detailTitle">Ürün Detayı</h3>
+        <button id="closeDetailBtn" type="button" aria-label="Kapat">✕</button>
+      </div>
+      <div id="detailBody" class="v-detail-grid"></div>
+    </div>
+  </div>
+
+  <aside id="cartDrawer" class="v-drawer" hidden>
+    <div class="v-drawer-panel">
+      <div class="v-box-top">
+        <h3>Sepetim</h3>
+        <button id="closeCartBtn" type="button" aria-label="Kapat">✕</button>
+      </div>
+      <div id="cartItems" class="v-cart-items"></div>
+      <div class="v-cart-footer">
+        <div class="v-cart-total">
+          <span>Ara Toplam</span>
+          <strong id="cartTotal">0 TL</strong>
+        </div>
+
+        <input id="buyerNameInput" type="text" placeholder="Ad Soyad (opsiyonel)" />
+        <input id="buyerNoteInput" type="text" placeholder="Beden / adres notu (opsiyonel)" />
+
+        <div class="v-iban-card">
+          <div class="v-iban-head">
+            <span>Havale / EFT IBAN</span>
+            <button id="copyIbanBtn" type="button" class="v-btn-ghost">Kopyala</button>
+          </div>
+          <strong id="ibanHolder">Hesap Sahibi: VINTORA</strong>
+          <code id="ibanValue">TR00 0000 0000 0000 0000 0000 00</code>
+          <small>Açıklamaya ad-soyad ve ürün adını yazmayı unutmayın.</small>
+        </div>
+
+        <button id="whatsappOrderBtn" type="button" class="v-btn v-full">WhatsApp ile Sipariş Oluştur</button>
+        <a id="shopierCheckoutLink" href="https://www.shopier.com/vintoraa" target="_blank" rel="noopener" class="v-btn-ghost v-full v-center">Shopier Mağazasına Git</a>
+      </div>
+    </div>
+  </aside>
+
   <div id="pinModal" class="v-modal" hidden>
     <div class="v-box">
       <div class="v-box-top">
@@ -14,3 +136,40 @@
       </form>
     </div>
   </div>
+
+  <div id="productModal" class="v-modal" hidden>
+    <div class="v-box">
+      <div class="v-box-top">
+        <h3 id="productModalTitle">Yeni Ürün Ekle</h3>
+        <button id="closeProductModalBtn" type="button" aria-label="Kapat">✕</button>
+      </div>
+      <form id="productForm" class="v-form">
+        <input type="hidden" id="prodId" />
+        <label>Ürün Adı <input id="prodName" type="text" required /></label>
+        <div class="v-2col">
+          <label>Fiyat (TL) <input id="prodPrice" type="number" min="0" step="1" required /></label>
+          <label>Stok <input id="prodStock" type="number" min="0" step="1" value="1" /></label>
+        </div>
+        <div class="v-2col">
+          <label>Kategori <input id="prodCategory" type="text" value="Koleksiyon" /></label>
+          <label>Beden / Varyant <input id="prodSize" type="text" placeholder="Standart / M-L" /></label>
+        </div>
+        <label>Açıklama <textarea id="prodDesc" rows="3"></textarea></label>
+        <label>Fotoğraf Yükle <input id="prodFile" type="file" accept="image/*" /></label>
+        <label>veya Görsel URL <input id="prodImageUrl" type="url" placeholder="https://..." /></label>
+        <img id="prodPreview" alt="" class="v-prev" hidden />
+        <label>Shopier Linki <input id="prodCheckout" type="url" value="https://www.shopier.com/vintoraa" /></label>
+        <label>Yönetici PIN <input id="prodPin" type="password" value="2026" /></label>
+        <div class="v-actions">
+          <button type="submit" class="v-btn">Kaydet</button>
+          <button type="button" id="deleteProductBtn" class="v-del" hidden>Sil</button>
+        </div>
+        <p id="prodStatus" class="v-status"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="v-toast" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>
