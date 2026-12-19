@@ -1,35 +1,30 @@
 const FALLBACK = [
   {
-    id: '1',
-    name: 'Atelier Vintage Trençkot',
-    category: 'Dış Giyim',
-    description: 'Avrupa vintage kesim, zamansız kruvaze form ve seçkin dokuma kumaş.',
-    price: 4250,
+    id: 'shopier-1',
+    name: 'Kürdistan kolye',
+    category: 'Koleksiyon',
+    description: 'VINTORA seçki parçası.',
+    price: 2000000,
+    currency: 'TRY',
     image: '',
-    checkoutUrl: 'https://www.shopier.com/vintoraa',
-    stock: 1
-  },
-  {
-    id: '2',
-    name: 'Heritage Yün Blazer',
-    category: 'Ceket',
-    description: 'Keskin omuz hattı ve sofistike astar detaylarıyla ikonik silüet.',
-    price: 3600,
-    image: '',
-    checkoutUrl: 'https://www.shopier.com/vintoraa',
-    stock: 2
-  },
-  {
-    id: '3',
-    name: 'Klasik İpek Gömlek',
-    category: 'Üst Giyim',
-    description: 'Akışkan doku, sade zarafet ve gün boyu konfor.',
-    price: 2150,
-    image: '',
-    checkoutUrl: 'https://www.shopier.com/vintoraa',
-    stock: 4
+    stock: 1,
+    checkoutUrl: 'https://www.shopier.com/vintoraa'
   }
 ];
+
+function normalizeImage(item) {
+  const raw =
+    item?.media?.[0]?.url ||
+    item?.images?.[0]?.url ||
+    item?.image ||
+    item?.thumbnail ||
+    '';
+  if (typeof raw !== 'string') return '';
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  if (trimmed.startsWith('//')) return `https:${trimmed}`;
+  return trimmed;
+}
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') {
@@ -37,20 +32,36 @@ export default async function handler(req, res) {
   }
 
   const token = process.env.SHOPIER_PAT;
+  res.setHeader('Cache-Control', 'no-store');
+
   if (!token) {
-    res.setHeader('Cache-Control', 's-maxage=60, stale-while-revalidate');
-    return res.status(200).json({ source: 'fallback', products: FALLBACK });
+    return res.status(200).json({
+      source: 'fallback',
+      debugError: 'SHOPIER_PAT tanımlı değil.',
+      products: FALLBACK
+    });
   }
 
   try {
     const response = await fetch('https://api.shopier.com/v1/products?limit=50', {
-      headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' }
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/json'
+      }
     });
+
     if (!response.ok) {
-      return res.status(200).json({ source: 'fallback', products: FALLBACK });
+      const bodyText = await response.text().catch(() => '');
+      return res.status(200).json({
+        source: 'fallback',
+        debugError: `Shopier HTTP ${response.status}: ${bodyText.slice(0, 200)}`,
+        products: FALLBACK
+      });
     }
+
     const raw = await response.json();
-    const list = Array.isArray(raw) ? raw : raw.data || [];
+    const list = Array.isArray(raw) ? raw : raw.data || raw.products || [];
+
     const products = list.map((item) => ({
       id: String(item.id),
       name: item.title || item.name || 'VINTORA Koleksiyon Parçası',
@@ -58,13 +69,25 @@ export default async function handler(req, res) {
       description: item.description || 'VINTORA zamansız vintage tasarım.',
       price: Number(item.priceData?.price ?? item.price ?? 0),
       currency: item.priceData?.currency || 'TRY',
-      image: item.media?.[0]?.url || item.image || '',
-      stock: item.stockQuantity ?? 1,
+      image: normalizeImage(item),
+      stock: item.stockQuantity ?? item.stock ?? 1,
       checkoutUrl: item.url || 'https://www.shopier.com/vintoraa'
     }));
-    res.setHeader('Cache-Control', 's-maxage=60, stale-while-revalidate');
-    return res.status(200).json({ source: 'shopier', products: products.length ? products : FALLBACK });
-  } catch {
-    return res.status(200).json({ source: 'fallback', products: FALLBACK });
+
+    if (!products.length) {
+      return res.status(200).json({
+        source: 'fallback',
+        debugError: 'Shopier boş ürün listesi döndürdü.',
+        products: FALLBACK
+      });
+    }
+
+    return res.status(200).json({ source: 'shopier', products });
+  } catch (err) {
+    return res.status(200).json({
+      source: 'fallback',
+      debugError: err?.message || 'Bilinmeyen fetch hatası',
+      products: FALLBACK
+    });
   }
 }
