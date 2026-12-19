@@ -6,6 +6,175 @@
   <title>VINTORA — Koleksiyon</title>
   <link rel="stylesheet" href="/styles.css" />
   <style>
+  :root {
+    --bg: #f6f2ea;
+    --surface: #fffdf9;
+    --ink: #141414;
+    --muted: #5e584f;
+    --line: rgba(20, 20, 20, 0.14);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    overflow-x: hidden;
+  }
+  .v-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    background: rgba(246, 242, 234, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .v-brand {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.22em;
+    font-weight: 600;
+  }
+  .btn-add-product {
+    padding: 10px 15px;
+    background: var(--ink);
+    color: var(--bg);
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .v-hero {
+    text-align: center;
+    padding: 44px 20px 32px;
+    border-bottom: 1px solid var(--line);
+  }
+  .v-hero h1 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.1rem, 7vw, 3.4rem);
+    letter-spacing: 0.22em;
+    font-weight: 500;
+  }
+  .v-hero p {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+    letter-spacing: 0.16em;
+  }
+  .v-container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 18px 72px;
+  }
+  .v-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    margin-bottom: 22px;
+  }
+  .v-section-head h2 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    font-size: 1.65rem;
+  }
+  .v-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .v-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+  }
+  .v-media {
+    aspect-ratio: 4 / 5;
+    background: #ebe4d7;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .v-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .v-placeholder {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.2em;
+    color: rgba(20, 20, 20, 0.28);
+  }
+  .v-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  .v-cat {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+  }
+  .v-title {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+  }
+  .v-meta {
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+  .v-desc {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  .v-card-actions {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 10px;
+  }
+  .v-buy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 12px;
+    background: var(--ink);
+    color: var(--bg);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .v-edit {
+    padding: 11px 12px;
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+</style>
     .v-topbar {
       display: flex;
       align-items: center;
