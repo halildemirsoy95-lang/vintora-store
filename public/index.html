@@ -3,228 +3,65 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VINTORA — From The Past, For Today.</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-<style>
-:root{--b:#111;--c:#F5EFE6;--cs:#FAF7F2;--br:#3B2314;--bd:rgba(59,35,20,.18)}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--c);color:var(--b);font-family:'Cormorant Garamond',serif;font-size:18px;line-height:1.5}
-h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500;letter-spacing:.06em}
-a{color:inherit;text-decoration:none}button,input{font-family:inherit}button{cursor:pointer}
-.bar{background:var(--b);color:var(--c);text-align:center;padding:8px 12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-header{position:sticky;top:0;z-index:30;background:rgba(245,239,230,.95);border-bottom:1px solid var(--bd);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.brand{font-family:'Playfair Display',serif;font-size:24px;letter-spacing:.2em}
-.langs{display:flex;gap:4px}.langs button{background:none;border:1px solid var(--bd);padding:4px 7px;font-size:11px;letter-spacing:.1em}
-.langs button.on{background:var(--b);color:var(--c);border-color:var(--b)}
-.btn{background:var(--b);color:var(--c);border:1px solid var(--b);padding:10px 18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:inline-block;text-align:center}
-.btn-o{background:0 0;color:var(--b);border:1px solid var(--br);padding:10px 18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:inline-block;text-align:center}
-.hero{max-width:960px;margin:0 auto;padding:54px 20px 44px;text-align:center;border-bottom:1px solid var(--bd)}
-.emblem{width:76px;height:76px;margin:0 auto 16px;border:1px solid var(--br);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:34px;overflow:hidden}
-.emblem img{width:100%;height:100%;object-fit:cover}
-.hero h1{font-size:clamp(34px,7vw,54px);letter-spacing:.18em;margin-bottom:10px}
-.s1{font-size:14px;letter-spacing:.22em;text-transform:uppercase}.s2{font-size:13px;letter-spacing:.2em;color:var(--br);margin:6px 0 22px}
-.sec{max-width:1160px;margin:0 auto;padding:42px 18px}
-.head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:20px;border-bottom:1px solid var(--bd);padding-bottom:12px}
-.pill{font-size:12px;color:var(--br);border:1px solid var(--bd);padding:4px 10px;background:var(--cs)}
-.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;align-items:center;justify-content:space-between}
-.search{background:var(--cs);border:1px solid var(--bd);padding:9px 14px;font-size:16px;width:100%;max-width:280px}
-.cats{display:flex;gap:6px;flex-wrap:wrap}
-.cats button{background:var(--cs);border:1px solid var(--bd);padding:6px 12px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
-.cats button.on{background:var(--b);color:var(--c);border-color:var(--b)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
-.card{background:var(--cs);border:1px solid var(--bd);display:flex;flex-direction:column}
-.img{aspect-ratio:3/4;background:#E9DFD1;display:flex;align-items:center;justify-content:center;color:var(--br);letter-spacing:.14em;overflow:hidden;cursor:pointer}
-.img img{width:100%;height:100%;object-fit:cover}
-.cb{padding:16px;display:flex;flex-direction:column;flex:1}
-.cat{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--br)}
-.price{font-family:'Playfair Display',serif;font-size:19px;margin:8px 0 12px}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}.acts>*{padding:8px 4px;font-size:11px}
-.bg{position:fixed;inset:0;background:rgba(17,17,17,.6);display:none;justify-content:flex-end;z-index:60}.bg.on{display:flex}
-.drw{width:100%;max-width:390px;background:var(--c);height:100%;display:flex;flex-direction:column;padding:20px;overflow:auto}
-.mbg{position:fixed;inset:0;background:rgba(17,17,17,.65);display:none;align-items:center;justify-content:center;padding:16px;z-index:70}.mbg.on{display:flex}
-.mbox{background:var(--c);border:1px solid var(--br);max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:22px}
-.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--bd)}
-.wa{position:fixed;right:16px;bottom:16px;z-index:40;background:#1f1f1f;color:var(--c);border:1px solid var(--br);padding:10px 16px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
-footer{border-top:1px solid var(--bd);padding:38px 18px;text-align:center;background:var(--cs);font-size:14px;color:var(--br)}
-.flinks{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:12px 0;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
-.flinks button{background:none;border:none;color:inherit;text-decoration:underline;font-size:inherit}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@400;500&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-<div class="bar" id="annBar">VINTORA &bull; Güvenli Shopier Altyapısı &bull; Türkiye Geneli Kargo</div>
+<div class="bar ui" id="annBar">VINTORA • 2.500 TL Üzeri Ücretsiz Kargo • Kupon: VINTORA10</div>
 <header>
-  <div class="langs">
-    <button id="l-tr" class="on" onclick="setLang('tr')">TR</button>
-    <button id="l-en" onclick="setLang('en')">EN</button>
-    <button id="l-ku" onclick="setLang('ku')">KU</button>
-  </div>
+  <div class="langs"><button id="l-tr" class="ui on" onclick="setLang('tr')">TR</button><button id="l-en" class="ui" onclick="setLang('en')">EN</button><button id="l-ku" class="ui" onclick="setLang('ku')">KU</button></div>
   <a href="#" class="brand">VINTORA</a>
-  <button class="btn" onclick="tCart(1)"><span id="tCartBtn">Sepet</span> (<span id="cc">0</span>)</button>
+  <div class="h-right"><button id="favToggle" class="icon-btn ui" onclick="toggleFavFilter()">♡ <span id="favCount">0</span></button><button class="btn ui" onclick="tCart(1)"><span id="tCartBtn">Sepet</span> (<span id="cc">0</span>)</button></div>
 </header>
-
 <section class="hero">
-  <div class="emblem"><img src="/logo.png" alt="VINTORA" onerror="this.remove();this.parentNode.textContent='V'"></div>
-  <h1>VINTORA</h1>
-  <p class="s1">FROM THE PAST, FOR TODAY.</p>
-  <p class="s2">JI BORÎ, JI BO ÎRO.</p>
-  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-    <a href="#kol" class="btn" id="tExplore">Koleksiyonu Keşfet</a>
-    <a href="https://www.shopier.com/vintoraa" target="_blank" class="btn-o" id="tShopier">Shopier Mağazası</a>
-  </div>
+  <div class="emblem"><img src="/logo.png" alt="VINTORA" onerror="this.replaceWith('V')"></div>
+  <h1>VINTORA</h1><p class="s1 ui">FROM THE PAST, FOR TODAY.</p><p class="s2 ui">JI BORÎ, JI BO ÎRO.</p>
+  <div class="hero-acts"><a href="#kol" class="btn ui" id="tExplore">Koleksiyonu Keşfet</a><a href="https://www.shopier.com/vintoraa" target="_blank" rel="noopener" class="btn-o ui" id="tShopier">Shopier Mağazası</a></div>
 </section>
-
+<div class="trust"><div class="trust-grid ui"><div>Seçkin Vintage Arşiv</div><div>256-Bit SSL Shopier</div><div>Türkiye Geneli Kargo</div><div>14 Gün İade Güvencesi</div></div></div>
 <main class="sec" id="kol">
-  <div class="head"><h2 id="tCol">Koleksiyon</h2><span class="pill" id="st">Yükleniyor...</span></div>
-  <div class="tools">
-    <div class="cats" id="catBar"></div>
-    <input class="search" id="q" placeholder="Ürün ara..." oninput="render()">
-  </div>
+  <div class="head"><h2 id="tCol">Koleksiyon</h2><span class="pill ui" id="st">Yükleniyor...</span></div>
+  <div class="tools"><div class="cats" id="catBar"></div><div class="filters"><input class="field ui" id="q" placeholder="Ürün ara..." oninput="render()"><select class="field ui" id="sort" onchange="render()"><option value="def">Önerilen</option><option value="asc">Fiyat: Artan</option><option value="desc">Fiyat: Azalan</option></select></div></div>
   <div class="grid" id="grid"></div>
 </main>
-
-<a class="wa" id="waFloat" href="#" target="_blank">WhatsApp</a>
-
+<section class="story"><div class="story-in"><h2>ATELIER VINTORA</h2><p>Geçmişin zarif kesimlerini ve kalıcı kumaş kültürünü günümüzün sade estetiğiyle buluşturuyoruz. Her parça tek tek seçilir, sınırlı sayıda sunulur.</p><p style="font-size:15px;letter-spacing:.18em;color:var(--gold)" class="ui">EST. 2026 &bull; FROM THE PAST, FOR TODAY.</p></div></section>
+<section class="vip">
+  <h2>VIP DROP LİSTESİ</h2>
+  <p style="color:var(--espresso);margin-top:6px">Yeni gelen nadir vintage parçalardan herkesten önce haberdar olun.</p>
+  <form class="vip-form" onsubmit="joinVip(event)"><input id="vipIn" class="field ui" placeholder="Adınız veya Instagram hesabınız..." required><button class="btn ui" type="submit">Katıl</button></form>
+</section>
+<section class="faq"><h2 style="text-align:center;margin-bottom:24px">Sıkça Sorulan Sorular</h2>
+  <details><summary>Ödeme güvenli mi, taksit var mı?</summary><p>Tüm ödemeler 256-bit SSL sertifikalı resmi Shopier altyapısı üzerinden alınır. Kredi kartı ile taksit ve banka kartı seçenekleri mevcuttur.</p></details>
+  <details><summary>Siparişim ne zaman kargoya verilir?</summary><p>Siparişleriniz 1–3 iş günü içinde özenle paketlenip anlaşmalı kargo ile gönderilir ve takip numaranız paylaşılır.</p></details>
+  <details><summary>İade veya değişim yapabilir miyim?</summary><p>Kullanılmamış ve etiketi zarar görmemiş ürünleri 14 gün içinde kolayca iade edebilir veya değiştirebilirsiniz.</p></details>
+</section>
+<button id="topBtn" class="top-btn" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+<a class="wa ui" id="waFloat" href="#" target="_blank" rel="noopener">WhatsApp</a>
+<div id="toast" class="toast ui"></div>
 <footer>
-  <div class="brand" style="font-size:20px;color:var(--b)">VINTORA</div>
+  <div class="brand" style="font-size:22px;color:var(--black)">VINTORA</div>
   <p style="margin:6px 0">FROM THE PAST, FOR TODAY. &bull; JI BORÎ, JI BO ÎRO.</p>
-  <div class="flinks">
-    <a id="igLink" href="https://instagram.com/vintora.now" target="_blank">Instagram</a>
-    <a id="waLink" href="#" target="_blank">WhatsApp</a>
-    <a href="https://www.shopier.com/vintoraa" target="_blank">Shopier</a>
-    <button onclick="openAdmin()">Satıcı Paneli</button>
-  </div>
-  <p>&copy; 2026 VINTORA &bull; 256-bit SSL Shopier Güvencesi</p>
+  <div class="flinks ui"><a href="https://instagram.com/vintora.now" target="_blank" rel="noopener">Instagram</a><a id="waLink" href="#" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.shopier.com/vintoraa" target="_blank" rel="noopener">Shopier</a><button onclick="openLegal('mesafeli')">Mesafeli Satış</button><button onclick="openLegal('iade')">İade Koşulları</button><button onclick="openLegal('kvkk')">KVKK</button><button onclick="openAdmin()">Satıcı Paneli</button></div>
+  <p class="ui" style="font-size:12px">&copy; 2026 VINTORA. Tüm hakları saklıdır.</p>
 </footer>
-
 <div class="bg" id="cd"><div class="drw">
-  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--bd);padding-bottom:12px">
-    <h3 id="tMyCart">Sepetim</h3><button onclick="tCart(0)" style="background:none;border:none;font-size:26px">&times;</button>
-  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:12px"><h3 id="tMyCart">Alışveriş Sepeti</h3><button onclick="tCart(0)" style="background:none;border:none;font-size:26px">&times;</button></div>
+  <div class="ship-box ui"><span id="shipMsg"></span><div class="ship-bar"><div class="ship-fill" id="shipFill"></div></div></div>
   <div id="ci" style="flex:1;overflow:auto"></div>
-  <div style="border-top:1px solid var(--bd);padding-top:12px">
-    <div style="display:flex;justify-content:space-between;font-family:'Playfair Display',serif;font-size:19px;margin-bottom:10px"><span id="tTotal">Toplam</span><span id="ct">0 TL</span></div>
-    <a id="pay" href="https://www.shopier.com/vintoraa" target="_blank" class="btn" style="width:100%">Shopier ile Öde</a>
+  <div style="border-top:1px solid var(--border);padding-top:12px">
+    <div class="coup ui"><input id="coupIn" placeholder="Kupon kodu (VINTORA10)"><button class="btn-o" style="padding:8px 12px" onclick="applyCoupon()">Uygula</button></div>
+    <div id="coupMsg" class="ui" style="font-size:11px;color:var(--gold);margin-bottom:6px"></div>
+    <div style="display:flex;justify-content:space-between;font-family:'Playfair Display',serif;font-size:20px;margin-bottom:12px"><span id="tTotal">Toplam</span><span id="ct">0 TL</span></div>
+    <div style="display:grid;gap:8px"><a id="pay" href="https://www.shopier.com/vintoraa" target="_blank" rel="noopener" class="btn ui" style="width:100%">Shopier ile Güvenle Öde</a><a id="waOrder" href="#" target="_blank" rel="noopener" class="btn-o ui" style="width:100%">WhatsApp ile Sepeti Sipariş Ver</a></div>
   </div>
 </div></div>
-
 <div class="mbg" id="qv"><div class="mbox" id="qvBox"></div></div>
-
+<div class="mbg" id="leg"><div class="mbox"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3 id="legTitle"></h3><button onclick="cMod('leg')" style="background:none;border:none;font-size:26px">&times;</button></div><p id="legBody"></p></div></div>
 <div class="mbg" id="adm"><div class="mbox">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-    <h3>VINTORA Satıcı Paneli</h3><button onclick="cMod('adm')" style="background:none;border:none;font-size:26px">&times;</button>
-  </div>
-  <div id="admAuth">
-    <p style="margin-bottom:10px;font-size:15px">Yönetici PIN kodunu girin (Varsayılan: 2026):</p>
-    <input type="password" id="pinIn" class="search" style="max-width:100%;margin-bottom:10px" placeholder="PIN">
-    <button class="btn" style="width:100%" onclick="checkPin()">Giriş Yap</button>
-  </div>
-  <div id="admBody" style="display:none">
-    <p class="pill" id="admStat" style="display:block;margin-bottom:14px">Durum kontrol ediliyor...</p>
-    <div style="display:grid;gap:8px;margin-bottom:16px">
-      <a href="https://www.shopier.com/ShowProductNew/product_add.php" target="_blank" class="btn">+ Shopier'e Yeni Ürün Ekle</a>
-      <a href="https://www.shopier.com/Order/orders.php" target="_blank" class="btn-o">Shopier Siparişleri & Kargo</a>
-      <button class="btn-o" onclick="init()">Ürünleri Yeniden Senkronize Et</button>
-    </div>
-    <label style="font-size:13px;color:var(--br)">Duyuru Bandı (Önizleme):</label>
-    <input id="eAnn" class="search" style="max-width:100%;margin:4px 0 10px">
-    <label style="font-size:13px;color:var(--br)">WhatsApp No (905xxxxxxxxx):</label>
-    <input id="eWa" class="search" style="max-width:100%;margin:4px 0 10px">
-    <button class="btn" style="width:100%" onclick="saveCfg()">Ayarları Kaydet</button>
-  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3>VINTORA Satıcı Paneli</h3><button onclick="cMod('adm')" style="background:none;border:none;font-size:26px">&times;</button></div>
+  <div id="admAuth"><p style="margin-bottom:10px;font-size:15px">Yönetici PIN kodunu girin (Varsayılan: 2026):</p><input type="password" id="pinIn" class="field ui" style="width:100%;margin-bottom:10px" placeholder="PIN"><button class="btn ui" style="width:100%" onclick="checkPin()">Giriş Yap</button></div>
+  <div id="admBody" style="display:none"><p class="pill ui" id="admStat" style="display:block;margin-bottom:14px">Durum kontrol ediliyor...</p><div style="display:grid;gap:8px;margin-bottom:14px"><a href="https://www.shopier.com/ShowProductNew/product_add.php" target="_blank" rel="noopener" class="btn ui">+ Shopier'e Yeni Ürün Ekle</a><a href="https://www.shopier.com/Order/orders.php" target="_blank" rel="noopener" class="btn-o ui">Shopier Siparişleri & Kargo</a><button class="btn-o ui" onclick="init()">Ürünleri Yeniden Senkronize Et</button></div><label class="ui" style="font-size:11px;color:var(--espresso)">Duyuru Bandı:</label><input id="eAnn" class="field ui" style="width:100%;margin:4px 0 8px"><label class="ui" style="font-size:11px;color:var(--espresso)">WhatsApp No:</label><input id="eWa" class="field ui" style="width:100%;margin:4px 0 8px"><label class="ui" style="font-size:11px;color:var(--espresso)">Ücretsiz Kargo Limiti (TL):</label><input id="eShip" type="number" class="field ui" style="width:100%;margin:4px 0 8px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px"><div><label class="ui" style="font-size:11px;color:var(--espresso)">Kupon Kodu:</label><input id="eCoup" class="field ui" style="width:100%;margin-top:4px"></div><div><label class="ui" style="font-size:11px;color:var(--espresso)">İndirim (%):</label><input id="eDisc" type="number" class="field ui" style="width:100%;margin-top:4px"></div></div><button class="btn ui" style="width:100%" onclick="saveCfg()">Ayarları Kaydet</button></div>
 </div></div>
-
-<script>
-const URL_S='https://www.shopier.com/vintoraa', ADMIN_PIN='2026';
-let cfg=JSON.parse(localStorage.getItem('v_cfg_v2')||'{"ann":"VINTORA • Güvenli Shopier Altyapısı • Türkiye Geneli Kargo","wa":"905418280560"}');
-const I18N={
-  tr:{cart:'Sepet',explore:'Koleksiyonu Keşfet',shopier:'Shopier Mağazası',col:'Koleksiyon',all:'Tümü',search:'Ürün ara...',add:'Sepete Ekle',buy:'Satın Al',empty:'Sepetiniz boş.',myCart:'Sepetim',total:'Toplam'},
-  en:{cart:'Bag',explore:'Explore Collection',shopier:'Shopier Store',col:'Collection',all:'All',search:'Search...',add:'Add to Bag',buy:'Buy Now',empty:'Your bag is empty.',myCart:'Shopping Bag',total:'Total'},
-  ku:{cart:'Selik',explore:'Koleksiyonê Bibîne',shopier:'Dikana Shopier',col:'Koleksiyon',all:'Hemû',search:'Lêgerîn...',add:'Bixe Selikê',buy:'Bikire',empty:'Selika te vala ye.',myCart:'Selika Min',total:'Giştî'}
-};
-const DEMO=[
-  {id:'1',name:'Atelier Vintage Trençkot',category:'Dış Giyim',description:'Avrupa vintage kesim, zamansız kruvaze form ve seçkin dokuma.',price:4250,image:'',checkoutUrl:URL_S,stock:3},
-  {id:'2',name:'Heritage Yün Blazer',category:'Ceket',description:'Keskin omuz hattı ve sofistike astar detaylarıyla ikonik silüet.',price:3600,image:'',checkoutUrl:URL_S,stock:2},
-  {id:'3',name:'Klasik İpek Gömlek',category:'Üst Giyim',description:'Akışkan doku, sade zarafet ve gün boyu konfor.',price:2150,image:'',checkoutUrl:URL_S,stock:5}
-];
-let lang='tr',cat='ALL',prods=[],cart=JSON.parse(localStorage.getItem('v_cart')||'[]');
-const tl=v=>new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY',maximumFractionDigits:0}).format(v||0);
-
-function applyCfg(){
-  document.getElementById('annBar').textContent=cfg.ann;
-  const waUrl='https://wa.me/'+cfg.wa.replace(/\D/g,'')+'?text='+encodeURIComponent('Merhaba VINTORA, ürünleriniz hakkında bilgi almak istiyorum.');
-  document.getElementById('waFloat').href=waUrl;
-  document.getElementById('waLink').href=waUrl;
-}
-function setLang(l){
-  lang=l;['tr','en','ku'].forEach(x=>document.getElementById('l-'+x).classList.toggle('on',x===l));
-  const t=I18N[l];
-  document.getElementById('tCartBtn').textContent=t.cart;
-  document.getElementById('tExplore').textContent=t.explore;
-  document.getElementById('tShopier').textContent=t.shopier;
-  document.getElementById('tCol').textContent=t.col;
-  document.getElementById('q').placeholder=t.search;
-  document.getElementById('tMyCart').textContent=t.myCart;
-  document.getElementById('tTotal').textContent=t.total;
-  renderCats();render();rCart();
-}
-async function init(){
-  const st=document.getElementById('st'),as=document.getElementById('admStat');
-  try{
-    const r=await fetch('/api/products'),d=await r.json();
-    if(r.ok&&d.products&&d.products.length){prods=d.products;st.textContent='Shopier Canlı ('+prods.length+')';as.textContent='Bağlı: '+prods.length+' canlı Shopier ürünü';}
-    else{prods=DEMO;st.textContent='Vitrin Modu';as.textContent='Vitrin Modu (Shopier ürünü bekleniyor)';}
-  }catch{prods=DEMO;st.textContent='Vitrin Modu';as.textContent='API bağlantısı alınamadı';}
-  renderCats();render();
-}
-function renderCats(){
-  const cs=['ALL',...new Set(prods.map(p=>p.category||'Koleksiyon'))];
-  document.getElementById('catBar').innerHTML=cs.map(c=>`<button class="${cat===c?'on':''}" onclick="cat='${c}';renderCats();render()">${c==='ALL'?I18N[lang].all:c}</button>`).join('');
-}
-function render(){
-  const q=(document.getElementById('q').value||'').toLowerCase(),t=I18N[lang];
-  const list=prods.filter(p=>(cat==='ALL'||(p.category||'Koleksiyon')===cat)&&(p.name.toLowerCase().includes(q)||(p.description||'').toLowerCase().includes(q)));
-  document.getElementById('grid').innerHTML=list.map(p=>`
-    <article class="card">
-      <div class="img" onclick="openQV('${p.id}')">${p.image?`<img src="${p.image}" alt="${p.name}">`:'VINTORA'}</div>
-      <div class="cb"><span class="cat">${p.category||'Koleksiyon'}</span>
-      <h3 style="margin:5px 0;cursor:pointer" onclick="openQV('${p.id}')">${p.name}</h3>
-      <div class="price">${tl(p.price)}</div>
-      <div class="acts"><button class="btn-o" onclick="add('${p.id}')">${t.add}</button>
-      <a class="btn" href="${p.checkoutUrl||URL_S}" target="_blank">${t.buy}</a></div></div>
-    </article>`).join('');
-}
-function openQV(id){
-  const p=prods.find(x=>String(x.id)===String(id)),t=I18N[lang];if(!p)return;
-  const wa='https://wa.me/'+cfg.wa.replace(/\D/g,'')+'?text='+encodeURIComponent('Merhaba, '+p.name+' ürünü hakkında bilgi alabilir miyim?');
-  document.getElementById('qvBox').innerHTML=`
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <h3>${p.name}</h3><button onclick="cMod('qv')" style="background:none;border:none;font-size:26px">&times;</button>
-    </div>
-    ${p.image?`<img src="${p.image}" style="width:100%;max-height:320px;object-fit:cover;margin-bottom:12px">`:''}
-    <p class="cat">${p.category||'Koleksiyon'}</p>
-    <p style="margin:10px 0">${p.description||''}</p>
-    <div class="price">${tl(p.price)}</div>
-    <div style="display:grid;gap:8px">
-      <a class="btn" href="${p.checkoutUrl||URL_S}" target="_blank">${t.buy} (Shopier)</a>
-      <button class="btn-o" onclick="add('${p.id}');cMod('qv')">${t.add}</button>
-      <a class="btn-o" href="${wa}" target="_blank">WhatsApp ile Sor</a>
-    </div>`;
-  document.getElementById('qv').classList.add('on');
-}
-function add(id){const p=prods.find(x=>String(x.id)===String(id));if(!p)return;const e=cart.find(x=>String(x.id)===String(id));e?e.q++:cart.push({...p,q:1});save();tCart(1);}
-function del(id){cart=cart.filter(x=>String(x.id)!==String(id));save();}
-function save(){localStorage.setItem('v_cart',JSON.stringify(cart));rCart();}
-function rCart(){
-  document.getElementById('cc').textContent=cart.reduce((s,i)=>s+i.q,0);
-  document.getElementById('ct').textContent=tl(cart.reduce((s,i)=>s+i.price*i.q,0));
-  document.getElementById('pay').href=cart.length===1&&cart[0].checkoutUrl?cart[0].checkoutUrl:URL_S;
-  document.getElementById('ci').innerHTML=cart.length?cart.map(i=>`<div class="row"><div><b>${i.name}</b><br><small>${i.q} x ${tl(i.price)}</small></div><button onclick="del('${i.id}')" style="background:none;border:1px solid var(--bd);padding:4px 8px">Sil</button></div>`).join(''):`<p style="margin-top:30px;text-align:center;color:var(--br)">${I18N[lang].empty}</p>`;
-}
-function tCart(s){document.getElementById('cd').classList.toggle('on',!!s);}
-function cMod(id){document.getElementById(id).classList.remove('on');}
-function openAdmin(){document.getElementById('adm').classList.add('on');document.getElementById('eAnn').value=cfg.ann;document.getElementById('eWa').value=cfg.wa;}
-function checkPin(){if(document.getElementById('pinIn').value===ADMIN_PIN){document.getElementById('admAuth').style.display='none';document.getElementById('admBody').style.display='block';}else alert('Hatalı PIN');}
-function saveCfg(){cfg.ann=document.getElementById('eAnn').value;cfg.wa=document.getElementById('eWa').value;localStorage.setItem('v_cfg_v2',JSON.stringify(cfg));applyCfg();cMod('adm');}
-applyCfg();rCart();init();
-</script>
+<script src="/app.js"></script>
 </body>
 </html>
