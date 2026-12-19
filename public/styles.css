@@ -1,4 +1,47 @@
-.v-cart-footer input {
+:root {
+  --bg: #f6f2ea;
+  --card: #fffdf9;
+  --ink: #141414;
+  --muted: #5e584f;
+  --accent: #b83b2a;
+  --line: rgba(20, 20, 20, 0.14);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.v-announce {
+  display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 14px; background: var(--ink); color: var(--bg); font-size: 0.78rem;
+}
+.v-top {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 14px; background: rgba(246, 242, 234, 0.96); border-bottom: 1px solid var(--line);
+}
+.v-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font-weight: 600; }
+.v-search-wrap { flex: 1 1 200px; }
+.v-search-wrap input { width: 100%; padding: 9px 12px; border: 1px solid var(--line); background: var(--card); }
+.v-top-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.v-btn, .v-btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 8px 12px; font-size: 0.84rem; text-decoration: none; cursor: pointer; border: 1px solid var(--ink);
+}
+.v-btn { background: var(--ink); color: var(--bg); }
+.v-btn-ghost { background: var(--card); color: var(--ink); border-color: var(--line); }
+.v-hero { padding: 32px 16px 20px; text-align: center; border-bottom: 1px solid var(--line); }
+.v-trust-strip {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px; max-width: 1120px; margin: 20px auto 0; text-align: left;
+}
+.v-trust-strip > div { padding: 12px; background: var(--card); border: 1px solid var(--line); }
+.v-wrap { max-width: 1180px; margin: 0 auto; padding: 20px 14px 64px; }
+.v-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+.v-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.v-card { background: var(--card); border: 1px solid var(--line); padding: 12px; display: flex; flex-direction: column; gap: 8px; }.v-cart-footer input {
   width: 100%;
   padding: 10px 12px;
   border: 1px solid var(--line);
