@@ -386,7 +386,7 @@ function renderGrid() {
     return;
   }
 
-  <article class="v-card"> kısmını style="animation-delay:${Math.min(idx * 45, 360)}ms"
+  style="animation-delay:${Math.min(idx * 45, 360)}ms" kısmını style="animation-delay:${Math.min(idx * 45, 360)}ms"
     const isFav = favs.includes(p.id);
     const imgs = getImages(p);
     const stock = Number(p.stock ?? 0);
