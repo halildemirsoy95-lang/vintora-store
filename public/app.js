@@ -163,7 +163,7 @@ const I18N = {
 
 const params = new URLSearchParams(window.location.search);
 const isAdmin = params.get('admin') === '1';
-const focusProductId = params.get('product') || '';
+const focusProductId = (params.get('product') || '').trim();
 
 let products = [];
 let cart = [];
@@ -325,7 +325,10 @@ function applyTranslations() {
 
 function getFilteredProducts() {
   let list = [...products];
-  if (focusProductId) list = list.filter((p) => p.id === focusProductId);
+  if (focusProductId) {
+    const matched = list.filter((p) => String(p.id || '') === focusProductId);
+    if (matched.length) list = matched;
+  }
   if (onlyFavs) list = list.filter((p) => favs.includes(p.id));
   if (activeCategory !== 'Tümü' && activeCategory !== I18N.tr.allCats) {
     list = list.filter((p) => (p.category || 'Koleksiyon') === activeCategory);
@@ -834,9 +837,21 @@ async function init() {
     products = remoteProducts;
   } else {
     try {
-      const local = JSON.parse(localStorage.getItem(PROD_KEY) || 'null');
-      products = Array.isArray(local) ? local : [];
-    } catch { products = []; }
+      const jsonRes = await fetch('/products-data.json', { cache: 'no-store' });
+      const jsonData = await jsonRes.json();
+      const fallbackList = Array.isArray(jsonData) ? jsonData : (jsonData?.products || []);
+      if (fallbackList.length) {
+        products = fallbackList;
+      } else {
+        const local = JSON.parse(localStorage.getItem(PROD_KEY) || 'null');
+        products = Array.isArray(local) ? local : [];
+      }
+    } catch {
+      try {
+        const local = JSON.parse(localStorage.getItem(PROD_KEY) || 'null');
+        products = Array.isArray(local) ? local : [];
+      } catch { products = []; }
+    }
   }
 
   saveState();
