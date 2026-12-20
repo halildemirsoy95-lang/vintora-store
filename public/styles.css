@@ -25,6 +25,140 @@ html {
 }
 
 body {
+
+/* =================================
+   VINTORA - SHOPPING CART
+================================= */
+
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(0, 0, 0, .55);
+  display: none;
+  justify-content: flex-end;
+}
+
+.cart-overlay.active {
+  display: flex;
+}
+
+.cart-panel {
+  width: 100%;
+  max-width: 460px;
+  height: 100%;
+  overflow-y: auto;
+  background: var(--white);
+  padding: 40px 28px;
+  position: relative;
+  animation: cartSlide .3s ease;
+}
+
+@keyframes cartSlide {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.cart-close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  border: none;
+  background: transparent;
+  font-size: 30px;
+}
+
+.cart-panel h2 {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 400;
+}
+
+.cart-subtitle {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 30px;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 85px 1fr auto;
+  gap: 15px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-item img {
+  width: 85px;
+  height: 110px;
+  object-fit: cover;
+  background: #eee9df;
+}
+
+.cart-item h3 {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.cart-item p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.cart-item-price {
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.cart-remove {
+  border: none;
+  background: transparent;
+  color: #9b4d3d;
+  font-size: 11px;
+  margin-top: 10px;
+}
+
+.cart-empty {
+  text-align: center;
+  padding: 50px 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.cart-summary {
+  display: flex;
+  justify-content: space-between;
+  padding: 25px 0;
+  margin-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.cart-summary strong {
+  color: var(--brown);
+  font-size: 18px;
+}
+
+.checkout-button {
+  width: 100%;
+  padding: 17px;
+  border: none;
+  background: var(--black);
+  color: white;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.checkout-button:hover {
+  background: var(--brown);
+}
+
+.checkout-button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
   background: var(--cream);
   color: var(--black);
   font-family: var(--sans);
