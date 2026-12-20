@@ -224,3 +224,17 @@
     save(); applyLang();
   })();
 })();
+window.addEventListener('DOMContentLoaded', async () => {
+  try {
+    const r = await fetch('/api/products', { cache: 'no-store' });
+    const d = await r.json();
+    const list = Array.isArray(d) ? d : (d?.products || d?.items || []);
+    if (list.length) {
+      products = list;
+      save();
+      renderChips();
+      renderGrid();
+      renderCart();
+    }
+  } catch {}
+});
