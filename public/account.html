@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f1e8">
   <title>VINTORA | My Account</title>
 
   <style>
@@ -20,6 +21,10 @@
       margin:0;
       padding:0;
       box-sizing:border-box;
+    }
+
+    [hidden] {
+      display:none !important;
     }
 
     body {
@@ -73,6 +78,98 @@
       font-size:13px;
     }
 
+    .auth-card {
+      max-width:430px;
+      margin:65px auto;
+      background:var(--white);
+      border:1px solid var(--border);
+      padding:35px;
+    }
+
+    .auth-card h1 {
+      font-family:Georgia,serif;
+      font-size:30px;
+      font-weight:400;
+      margin-bottom:12px;
+    }
+
+    .auth-card > p {
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.7;
+      margin-bottom:25px;
+    }
+
+    .field {
+      margin-bottom:18px;
+    }
+
+    label {
+      display:block;
+      font-size:11px;
+      letter-spacing:1px;
+      margin-bottom:9px;
+    }
+
+    input {
+      width:100%;
+      padding:14px;
+      border:1px solid var(--border);
+      background:white;
+      font-size:13px;
+      outline:none;
+    }
+
+    input:focus {
+      border-color:var(--brown);
+    }
+
+    input:disabled {
+      background:#f2eee7;
+      color:var(--muted);
+    }
+
+    .primary {
+      width:100%;
+      padding:16px;
+      background:var(--black);
+      color:white;
+      border:none;
+      cursor:pointer;
+      letter-spacing:2px;
+      font-size:11px;
+    }
+
+    .primary:hover {
+      background:var(--brown);
+    }
+
+    .primary:disabled {
+      opacity:.6;
+      cursor:wait;
+    }
+
+    .switch {
+      text-align:center;
+      margin-top:20px;
+      font-size:12px;
+    }
+
+    .switch button {
+      background:none;
+      border:none;
+      color:var(--brown);
+      cursor:pointer;
+      text-decoration:underline;
+    }
+
+    .notice {
+      font-size:12px;
+      line-height:1.7;
+      margin-top:18px;
+      color:var(--brown);
+    }
+
     .account-layout {
       display:grid;
       grid-template-columns:240px 1fr;
@@ -107,7 +204,7 @@
 
     .nav-button.active,.nav-button:hover {
       color:var(--brown);
-      background:#f5f1e8;
+      background:var(--cream);
     }
 
     .account-section {
@@ -131,45 +228,6 @@
       font-size:13px;
     }
 
-    .field {
-      margin-bottom:18px;
-    }
-
-    label {
-      display:block;
-      font-size:11px;
-      letter-spacing:1px;
-      margin-bottom:9px;
-    }
-
-    input {
-      width:100%;
-      padding:14px;
-      border:1px solid var(--border);
-      background:white;
-      font-size:13px;
-      outline:none;
-    }
-
-    input:focus {
-      border-color:var(--brown);
-    }
-
-    .primary {
-      width:100%;
-      padding:16px;
-      background:var(--black);
-      color:white;
-      border:none;
-      cursor:pointer;
-      letter-spacing:2px;
-      font-size:11px;
-    }
-
-    .primary:hover {
-      background:var(--brown);
-    }
-
     .empty {
       padding:30px 10px;
       text-align:center;
@@ -178,47 +236,12 @@
       line-height:1.8;
     }
 
-    .auth-card {
-      max-width:430px;
-      margin:65px auto;
-      background:var(--white);
-      border:1px solid var(--border);
-      padding:35px;
-    }
-
-    .auth-card h1 {
-      font-family:Georgia,serif;
-      font-size:30px;
-      font-weight:400;
-      margin-bottom:12px;
-    }
-
-    .auth-card p {
-      color:var(--muted);
-      font-size:13px;
-      line-height:1.7;
-      margin-bottom:25px;
-    }
-
-    .switch {
-      text-align:center;
-      margin-top:20px;
+    .status {
       font-size:12px;
-    }
-
-    .switch button {
-      background:none;
-      border:none;
-      color:var(--brown);
-      cursor:pointer;
-      text-decoration:underline;
-    }
-
-    .notice {
-      font-size:11px;
-      color:var(--muted);
       line-height:1.7;
       margin-top:15px;
+      color:var(--brown);
+      overflow-wrap:anywhere;
     }
 
     @media(max-width:700px) {
@@ -236,6 +259,11 @@
 
       .sidebar {
         padding:18px;
+      }
+
+      .auth-card {
+        margin:35px auto;
+        padding:25px;
       }
     }
   </style>
@@ -255,31 +283,54 @@
     <p>VINTORA alışveriş deneyimini buradan yönet.</p>
   </div>
 
+  <!-- GİRİŞ VE KAYIT -->
   <div class="auth-card" id="authCard">
+
     <h1 id="authTitle">Hesabına Giriş Yap</h1>
+
     <p id="authDescription">
       Siparişlerini ve hesabını yönetmek için giriş yap.
     </p>
 
     <form id="authForm">
+
       <div class="field" id="nameField" hidden>
         <label>AD SOYAD</label>
-        <input type="text" id="fullName" placeholder="Ad Soyad">
+        <input
+          type="text"
+          id="fullName"
+          placeholder="Ad Soyad"
+          autocomplete="name"
+        >
       </div>
 
       <div class="field">
         <label>E-POSTA</label>
-        <input type="email" id="email" placeholder="ornek@email.com" required>
+        <input
+          type="email"
+          id="email"
+          placeholder="ornek@email.com"
+          autocomplete="email"
+          required
+        >
       </div>
 
       <div class="field">
         <label>ŞİFRE</label>
-        <input type="password" id="password" placeholder="Şifren" required minlength="8">
+        <input
+          type="password"
+          id="password"
+          placeholder="En az 8 karakter"
+          minlength="8"
+          autocomplete="current-password"
+          required
+        >
       </div>
 
       <button type="submit" class="primary" id="authSubmit">
         GİRİŞ YAP
       </button>
+
     </form>
 
     <div class="switch">
@@ -287,17 +338,17 @@
       <button type="button" id="switchButton">Kayıt Ol</button>
     </div>
 
-    <p class="notice">
-      Güvenli hesap oluşturma ve giriş sistemi bir sonraki aşamada
-      sunucu tarafına bağlanacaktır.
-    </p>
+    <div class="status" id="authMessage" role="status"></div>
+
   </div>
 
+  <!-- MÜŞTERİ HESABI -->
   <div id="accountArea" hidden>
 
     <div class="account-layout">
 
       <aside class="sidebar">
+
         <h3>My Account</h3>
 
         <button class="nav-button active" data-page="overview">
@@ -319,27 +370,35 @@
         <button class="nav-button" id="logoutButton">
           ↪ Çıkış Yap
         </button>
+
       </aside>
 
       <section class="content">
 
         <div class="account-section active" id="overview">
-          <h2>Hoş Geldin!</h2>
+
+          <h2 id="welcomeTitle">Hoş Geldin!</h2>
+
           <p class="welcome">
             VINTORA hesabına hoş geldin.
             Siparişlerini, kişisel bilgilerini ve adreslerini
             buradan yönetebilirsin.
           </p>
+
         </div>
 
         <div class="account-section" id="orders">
+
           <h2>Siparişlerim</h2>
+
           <div class="empty">
             Henüz siparişin bulunmuyor.
           </div>
+
         </div>
 
         <div class="account-section" id="profile">
+
           <h2>Profilim</h2>
 
           <div class="field">
@@ -355,62 +414,250 @@
           <button class="primary" id="saveProfile">
             DEĞİŞİKLİKLERİ KAYDET
           </button>
+
+          <div class="status" id="profileMessage" role="status"></div>
+
         </div>
 
         <div class="account-section" id="addresses">
+
           <h2>Adreslerim</h2>
 
           <div class="field">
             <label>TESLİMAT ADRESİ</label>
-            <input id="address" type="text" placeholder="Adresini gir">
+            <input
+              id="address"
+              type="text"
+              placeholder="Teslimat adresini gir"
+            >
           </div>
 
           <button class="primary" id="saveAddress">
             ADRESİ KAYDET
           </button>
+
+          <div class="status" id="addressMessage" role="status"></div>
+
         </div>
 
       </section>
 
     </div>
+
   </div>
 
 </main>
 
+<!-- SUPABASE KÜTÜPHANESİ -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+  // VINTORA SUPABASE CONNECTION
+
+  const SUPABASE_URL = "https://agodohlornyuzjfbagff.supabase.co";
+
+  const SUPABASE_KEY = "sb_publishable_7YRwl94e8MspGwGWN2ClKg_cAnJI9-O";
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  // ELEMENTS
+
   const authForm = document.getElementById("authForm");
   const authCard = document.getElementById("authCard");
   const accountArea = document.getElementById("accountArea");
+
+  const authTitle = document.getElementById("authTitle");
+  const authDescription = document.getElementById("authDescription");
+  const authSubmit = document.getElementById("authSubmit");
+
   const switchButton = document.getElementById("switchButton");
+  const switchText = document.getElementById("switchText");
+
+  const nameField = document.getElementById("nameField");
+  const fullNameInput = document.getElementById("fullName");
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
 
   let isRegister = false;
+  let currentUser = null;
+
+  // MESSAGE
+
+  function showMessage(elementId, message) {
+    document.getElementById(elementId).textContent = message;
+  }
+
+  // LOGIN / REGISTER SWITCH
 
   switchButton.addEventListener("click", () => {
+
     isRegister = !isRegister;
 
-    document.getElementById("authTitle").textContent =
-      isRegister ? "Yeni Hesap Oluştur" : "Hesabına Giriş Yap";
+    authTitle.textContent = isRegister
+      ? "Yeni Hesap Oluştur"
+      : "Hesabına Giriş Yap";
 
-    document.getElementById("authSubmit").textContent =
-      isRegister ? "KAYIT OL" : "GİRİŞ YAP";
+    authDescription.textContent = isRegister
+      ? "VINTORA ailesine katıl ve hesabını oluştur."
+      : "Siparişlerini ve hesabını yönetmek için giriş yap.";
 
-    document.getElementById("switchText").textContent =
-      isRegister ? "Zaten hesabın var mı?" : "Hesabın yok mu?";
+    authSubmit.textContent = isRegister
+      ? "KAYIT OL"
+      : "GİRİŞ YAP";
 
-    switchButton.textContent =
-      isRegister ? "Giriş Yap" : "Kayıt Ol";
+    switchText.textContent = isRegister
+      ? "Zaten hesabın var mı?"
+      : "Hesabın yok mu?";
 
-    document.getElementById("nameField").hidden = !isRegister;
+    switchButton.textContent = isRegister
+      ? "Giriş Yap"
+      : "Kayıt Ol";
+
+    nameField.hidden = !isRegister;
+    fullNameInput.required = isRegister;
+
+    passwordInput.autocomplete = isRegister
+      ? "new-password"
+      : "current-password";
+
+    showMessage("authMessage", "");
   });
 
-  authForm.addEventListener("submit", event => {
+  // SHOW ACCOUNT
+
+  async function showAccount(user) {
+
+    currentUser = user;
+
+    authCard.hidden = true;
+    accountArea.hidden = false;
+
+    document.getElementById("profileEmail").value =
+      user.email || "";
+
+    await loadProfile();
+
+  }
+
+  // LOAD PROFILE
+
+  async function loadProfile() {
+
+    if (!currentUser) return;
+
+    const { data, error } = await supabaseClient
+      .from("profiles")
+      .select("full_name, address")
+      .eq("id", currentUser.id)
+      .maybeSingle();
+
+    if (error) {
+      showMessage("profileMessage", error.message);
+      return;
+    }
+
+    const name = data?.full_name || "";
+    const address = data?.address || "";
+
+    document.getElementById("profileName").value = name;
+    document.getElementById("address").value = address;
+
+    document.getElementById("welcomeTitle").textContent =
+      name ? "Hoş Geldin, " + name + "!" : "Hoş Geldin!";
+
+  }
+
+  // LOGIN AND REGISTER
+
+  authForm.addEventListener("submit", async (event) => {
+
     event.preventDefault();
 
-    alert("Üyelik ve giriş sistemi henüz güvenli sunucu bağlantısına bağlanmadı.");
+    authSubmit.disabled = true;
+    authSubmit.textContent = "LÜTFEN BEKLE...";
+
+    showMessage("authMessage", "");
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    try {
+
+      if (isRegister) {
+
+        const fullName = fullNameInput.value.trim();
+
+        if (!fullName) {
+          throw new Error("Lütfen adını ve soyadını gir.");
+        }
+
+        const { data, error } = await supabaseClient.auth.signUp({
+
+          email: email,
+          password: password,
+
+          options: {
+            data: {
+              full_name: fullName
+            }
+          }
+
+        });
+
+        if (error) throw error;
+
+        if (data.session) {
+
+          await showAccount(data.user);
+
+        } else {
+
+          showMessage(
+            "authMessage",
+            "Kayıt başarılı! E-posta adresine gelen doğrulama bağlantısına tıkla. Ardından giriş yapabilirsin."
+          );
+
+        }
+
+      } else {
+
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+
+          email: email,
+          password: password
+
+        });
+
+        if (error) throw error;
+
+        await showAccount(data.user);
+
+      }
+
+    } catch (error) {
+
+      showMessage("authMessage", error.message);
+
+    } finally {
+
+      authSubmit.disabled = false;
+      authSubmit.textContent = isRegister
+        ? "KAYIT OL"
+        : "GİRİŞ YAP";
+
+    }
+
   });
 
+  // NAVIGATION
+
   document.querySelectorAll("[data-page]").forEach(button => {
+
     button.addEventListener("click", () => {
+
       document.querySelectorAll("[data-page]")
         .forEach(item => item.classList.remove("active"));
 
@@ -421,21 +668,168 @@
 
       document.getElementById(button.dataset.page)
         .classList.add("active");
+
     });
+
   });
 
-  document.getElementById("logoutButton").addEventListener("click", () => {
-    authCard.hidden = false;
+  // SAVE PROFILE
+
+  document.getElementById("saveProfile").addEventListener("click", async () => {
+
+    if (!currentUser) return;
+
+    const name = document.getElementById("profileName").value.trim();
+
+    if (!name) {
+      showMessage("profileMessage", "Ad soyad alanı boş bırakılamaz.");
+      return;
+    }
+
+    const button = document.getElementById("saveProfile");
+
+    button.disabled = true;
+    button.textContent = "KAYDEDİLİYOR...";
+
+    try {
+
+      const { error } = await supabaseClient
+        .from("profiles")
+        .update({
+          full_name: name,
+          updated_at: new Date().toISOString()
+        })
+        .eq("id", currentUser.id);
+
+      if (error) throw error;
+
+      document.getElementById("welcomeTitle").textContent =
+        "Hoş Geldin, " + name + "!";
+
+      showMessage("profileMessage", "Profil bilgilerin kaydedildi.");
+
+    } catch (error) {
+
+      showMessage("profileMessage", error.message);
+
+    } finally {
+
+      button.disabled = false;
+      button.textContent = "DEĞİŞİKLİKLERİ KAYDET";
+
+    }
+
+  });
+
+  // SAVE ADDRESS
+
+  document.getElementById("saveAddress").addEventListener("click", async () => {
+
+    if (!currentUser) return;
+
+    const address = document.getElementById("address").value.trim();
+
+    if (!address) {
+      showMessage("addressMessage", "Lütfen adresini gir.");
+      return;
+    }
+
+    const button = document.getElementById("saveAddress");
+
+    button.disabled = true;
+    button.textContent = "KAYDEDİLİYOR...";
+
+    try {
+
+      const { error } = await supabaseClient
+        .from("profiles")
+        .update({
+          address: address,
+          updated_at: new Date().toISOString()
+        })
+        .eq("id", currentUser.id);
+
+      if (error) throw error;
+
+      showMessage("addressMessage", "Adresin başarıyla kaydedildi.");
+
+    } catch (error) {
+
+      showMessage("addressMessage", error.message);
+
+    } finally {
+
+      button.disabled = false;
+      button.textContent = "ADRESİ KAYDET";
+
+    }
+
+  });
+
+  // LOGOUT
+
+  document.getElementById("logoutButton").addEventListener("click", async () => {
+
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+      alert(error.message);
+      return;
+    }
+
+    currentUser = null;
+
     accountArea.hidden = true;
+    authCard.hidden = false;
+
+    authForm.reset();
+
+    isRegister = false;
+    nameField.hidden = true;
+    fullNameInput.required = false;
+
+    authTitle.textContent = "Hesabına Giriş Yap";
+    authSubmit.textContent = "GİRİŞ YAP";
+    switchText.textContent = "Hesabın yok mu?";
+    switchButton.textContent = "Kayıt Ol";
+
+    showMessage("authMessage", "Başarıyla çıkış yaptın.");
+
   });
 
-  document.getElementById("saveProfile").addEventListener("click", () => {
-    alert("Profil kaydetme sistemi henüz etkinleştirilmedi.");
+  // CHECK EXISTING SESSION
+
+  async function initializeAccount() {
+
+    const { data, error } = await supabaseClient.auth.getSession();
+
+    if (error) {
+      showMessage("authMessage", error.message);
+      return;
+    }
+
+    if (data.session) {
+      await showAccount(data.session.user);
+    }
+
+  }
+
+  // LISTEN FOR AUTH CHANGES
+
+  supabaseClient.auth.onAuthStateChange((event, session) => {
+
+    if (event === "SIGNED_OUT") {
+
+      currentUser = null;
+      accountArea.hidden = true;
+      authCard.hidden = false;
+
+    }
+
   });
 
-  document.getElementById("saveAddress").addEventListener("click", () => {
-    alert("Adres kaydetme sistemi henüz etkinleştirilmedi.");
-  });
+  initializeAccount();
+
 </script>
 
 </body>
