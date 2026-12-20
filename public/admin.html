@@ -1,28 +1,34 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f1e8">
 <title>VINTORA | Seller Dashboard</title>
 
 <style>
-:root {
+:root{
   --cream:#f5f1e8;
   --white:#fffdf8;
   --black:#171614;
   --brown:#80634d;
   --muted:#888176;
   --border:#e8e1d6;
+  --green:#456b4d;
+  --red:#a34d42;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--cream);color:var(--black);font-family:Arial,sans-serif}
-.layout{display:flex;min-height:100vh}
+.layout{display:none;min-height:100vh}
+.layout.ready{display:flex}
 .sidebar{width:250px;background:var(--black);color:white;padding:35px 22px;flex-shrink:0}
 .logo{font-family:Georgia,serif;font-size:30px;letter-spacing:4px;margin-bottom:8px}
 .subtitle{color:#b9ad9d;font-size:10px;letter-spacing:3px;margin-bottom:55px}
 .nav-title{color:#9b9184;font-size:10px;letter-spacing:2px;margin:30px 0 15px}
 .nav button{display:block;width:100%;padding:14px;margin-bottom:7px;border:none;background:transparent;color:#d5cec4;text-align:left;cursor:pointer;font-size:13px;border-radius:4px}
 .nav button.active,.nav button:hover{background:#39332c;color:white}
+.logout{margin-top:30px;color:#d5cec4;background:#39332c;border:0;padding:14px;width:100%;cursor:pointer;text-align:left}
 .main{flex:1;min-width:0;padding:35px}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:35px}
 .topbar h1{font-family:Georgia,serif;font-weight:400;font-size:30px}
@@ -42,159 +48,202 @@ body{background:var(--cream);color:var(--black);font-family:Arial,sans-serif}
 .field{margin-bottom:18px}
 .field.full{grid-column:1/-1}
 label{display:block;font-size:11px;letter-spacing:1px;margin-bottom:9px}
-input,select,textarea{width:100%;padding:14px;border:1px solid var(--border);background:white;outline:none;font:inherit;font-size:13px}
+input,select,textarea{width:100%;padding:14px;border:1px solid var(--border);background:white;outline:none;font:inherit;font-size:13px;border-radius:2px}
 textarea{min-height:110px;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:var(--brown)}
-.primary-button{background:var(--black);color:white;border:none;padding:15px 24px;cursor:pointer;font-size:11px;letter-spacing:2px}
+.primary-button,.secondary-button,.danger-button,.small-button{
+  border:0;padding:13px 18px;cursor:pointer;font-size:11px;letter-spacing:1px
+}
+.primary-button{background:var(--black);color:white}
 .primary-button:hover{background:var(--brown)}
+.secondary-button{background:#e8e1d6;color:var(--black)}
+.danger-button{background:#f3e4e0;color:var(--red)}
+.small-button{padding:9px 11px;margin:3px}
 .notice{color:var(--muted);font-size:12px;line-height:1.7;margin-top:15px}
 .empty{padding:35px 10px;text-align:center;color:var(--muted);font-size:13px}
 .preview{width:130px;height:150px;object-fit:cover;display:none;margin-top:12px;border:1px solid var(--border)}
+.status{font-size:12px;margin-top:14px;line-height:1.6}
+.status.error{color:var(--red)}
+.status.success{color:var(--green)}
+.product-list{display:grid;gap:12px}
+.product-item{display:grid;grid-template-columns:85px 1fr auto;align-items:center;gap:17px;padding:14px;border:1px solid var(--border);background:white}
+.product-item img{width:85px;height:100px;object-fit:cover;background:var(--cream)}
+.product-info h3{font-family:Georgia,serif;font-size:17px;font-weight:400;margin-bottom:7px}
+.product-info p{font-size:12px;color:var(--muted);line-height:1.7}
+.product-actions{display:flex;flex-wrap:wrap;justify-content:flex-end}
+.tag{display:inline-block;font-size:10px;padding:5px 8px;background:#eee8dc;margin-top:5px}
+.tag.active{background:#e4eee3;color:var(--green)}
+.tag.inactive{background:#f3e4e0;color:var(--red)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.toolbar input{max-width:280px}
 #accessLoading{padding:50px;text-align:center;font-size:14px;color:var(--muted)}
+button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:750px){
-.layout{display:block}
-.sidebar{width:100%;padding:22px}
-.subtitle{margin-bottom:20px}
-.nav-title{display:none}
-.nav{display:flex;gap:5px;overflow-x:auto}
-.nav button{width:auto;white-space:nowrap;padding:12px}
-.main{padding:22px 15px}
-.stats{grid-template-columns:1fr}
-.form-grid{grid-template-columns:1fr}
-.field.full{grid-column:auto}
-.topbar h1{font-size:23px}
+  .layout.ready{display:block}
+  .sidebar{width:100%;padding:22px}
+  .subtitle{margin-bottom:20px}
+  .nav-title{display:none}
+  .nav{display:flex;gap:5px;overflow-x:auto}
+  .nav button{width:auto;white-space:nowrap;padding:12px}
+  .main{padding:22px 15px}
+  .stats{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .topbar h1{font-size:23px}
+  .product-item{grid-template-columns:65px 1fr}
+  .product-item img{width:65px;height:80px}
+  .product-actions{grid-column:1/-1;justify-content:flex-start}
+  .toolbar{align-items:stretch;flex-direction:column}
+  .toolbar input{max-width:none}
+  .panel{padding:19px}
 }
 </style>
 </head>
 
-<body style="display:none">
+<body>
 
 <div id="accessLoading">VINTORA güvenli giriş kontrolü yapılıyor...</div>
 
-<div class="layout">
+<div class="layout" id="appLayout">
 
 <aside class="sidebar">
-<div class="logo">VINTORA</div>
-<div class="subtitle">SELLER STUDIO</div>
-<div class="nav-title">YÖNETİM</div>
+  <div class="logo">VINTORA</div>
+  <div class="subtitle">SELLER STUDIO</div>
+  <div class="nav-title">YÖNETİM</div>
 
-<nav class="nav">
-<button class="active" data-section="dashboard">◈ Genel Bakış</button>
-<button data-section="products">◇ Ürünlerim</button>
-<button data-section="addProduct">＋ Ürün Ekle</button>
-<button data-section="orders">▤ Siparişler</button>
-<button data-section="reports">▥ Satış Raporları</button>
-</nav>
+  <nav class="nav">
+    <button class="active" data-section="dashboard">◈ Genel Bakış</button>
+    <button data-section="products">◇ Ürünlerim</button>
+    <button data-section="addProduct">＋ Ürün Ekle</button>
+    <button data-section="orders">▤ Siparişler</button>
+    <button data-section="reports">▥ Satış Raporları</button>
+  </nav>
 
-<button id="logoutButton" class="nav button" style="margin-top:30px;color:#d5cec4;background:#39332c;border:0;padding:14px;width:100%;cursor:pointer;text-align:left">
-Çıkış Yap
-</button>
+  <button id="logoutButton" class="logout">Çıkış Yap</button>
 </aside>
 
 <main class="main">
 
 <header class="topbar">
-<h1>Seller Dashboard</h1>
-<span class="seller">VINTORA Yönetimi</span>
+  <h1>Seller Dashboard</h1>
+  <span class="seller">VINTORA Yönetimi</span>
 </header>
 
 <section class="section active" id="dashboard">
-<div class="welcome">
-<h2>Hoş Geldin!</h2>
-<p>VINTORA mağazanı buradan yönetebilirsin.</p>
-</div>
+  <div class="welcome">
+    <h2>Hoş Geldin!</h2>
+    <p>VINTORA mağazanı buradan yönetebilirsin.</p>
+  </div>
 
-<div class="stats">
-<div class="stat-card"><span>TOPLAM ÜRÜN</span><h3>—</h3></div>
-<div class="stat-card"><span>TOPLAM SİPARİŞ</span><h3>—</h3></div>
-<div class="stat-card"><span>TOPLAM SATIŞ</span><h3>—</h3></div>
-</div>
+  <div class="stats">
+    <div class="stat-card">
+      <span>TOPLAM ÜRÜN</span>
+      <h3 id="totalProducts">—</h3>
+    </div>
+    <div class="stat-card">
+      <span>SATIŞTAKİ ÜRÜN</span>
+      <h3 id="activeProducts">—</h3>
+    </div>
+    <div class="stat-card">
+      <span>TOPLAM STOK</span>
+      <h3 id="totalStock">—</h3>
+    </div>
+  </div>
 
-<div class="panel">
-<h2>Mağaza Yönetimi</h2>
-<p class="notice">Ürünlerini ekleyebilir, stoklarını düzenleyebilir ve siparişlerini takip edebilirsin. Gerçek veriler sonraki aşamada bağlanacak.</p>
-</div>
+  <div class="panel">
+    <h2>Mağaza Yönetimi</h2>
+    <p class="notice">Ürünlerini ekleyebilir, fotoğraflarını yükleyebilir, stoklarını düzenleyebilir ve satış durumlarını yönetebilirsin.</p>
+  </div>
 </section>
 
 <section class="section" id="products">
-<div class="panel">
-<h2>Ürünlerim</h2>
-<div class="empty">Ürün listesi veritabanı bağlantısından sonra burada görünecek.</div>
-</div>
+  <div class="panel">
+    <div class="toolbar">
+      <h2>Ürünlerim</h2>
+      <input type="search" id="searchProducts" placeholder="Ürün ara...">
+    </div>
+    <div id="productList" class="product-list">
+      <div class="empty">Ürünler yükleniyor...</div>
+    </div>
+  </div>
 </section>
 
 <section class="section" id="addProduct">
-<div class="panel">
-<h2>Yeni Ürün Ekle</h2>
+  <div class="panel">
+    <h2 id="formTitle">Yeni Ürün Ekle</h2>
 
-<form id="productForm">
-<div class="form-grid">
+    <form id="productForm">
+      <input type="hidden" id="editProductId">
 
-<div class="field">
-<label>ÜRÜN ADI</label>
-<input type="text" placeholder="Vintage Denim Jacket" required>
-</div>
+      <div class="form-grid">
 
-<div class="field">
-<label>FİYAT (₺)</label>
-<input type="number" min="0" step="0.01" placeholder="899" required>
-</div>
+        <div class="field">
+          <label for="productName">ÜRÜN ADI</label>
+          <input id="productName" type="text" placeholder="Vintage Denim Jacket" required>
+        </div>
 
-<div class="field">
-<label>KATEGORİ</label>
-<select required>
-<option value="">Kategori seç</option>
-<option>Mont & Ceket</option>
-<option>Gömlek</option>
-<option>Tişört</option>
-<option>Pantolon</option>
-<option>Sweatshirt</option>
-<option>Aksesuar</option>
-<option>Diğer</option>
-</select>
-</div>
+        <div class="field">
+          <label for="productPrice">FİYAT (₺)</label>
+          <input id="productPrice" type="number" min="0" step="0.01" placeholder="899" required>
+        </div>
 
-<div class="field">
-<label>STOK ADEDİ</label>
-<input type="number" min="0" placeholder="10" required>
-</div>
+        <div class="field">
+          <label for="productCategory">KATEGORİ</label>
+          <select id="productCategory" required>
+            <option value="">Kategori seç</option>
+            <option>Mont & Ceket</option>
+            <option>Gömlek</option>
+            <option>Tişört</option>
+            <option>Pantolon</option>
+            <option>Sweatshirt</option>
+            <option>Aksesuar</option>
+            <option>Diğer</option>
+          </select>
+        </div>
 
-<div class="field">
-<label>BEDEN</label>
-<input type="text" placeholder="S, M, L, XL">
-</div>
+        <div class="field">
+          <label for="productStock">STOK ADEDİ</label>
+          <input id="productStock" type="number" min="0" step="1" placeholder="10" required>
+        </div>
 
-<div class="field">
-<label>ÜRÜN FOTOĞRAFI</label>
-<input type="file" id="productImage" accept="image/*">
-<img id="imagePreview" class="preview" alt="Ürün önizlemesi">
-</div>
+        <div class="field">
+          <label for="productSize">BEDEN</label>
+          <input id="productSize" type="text" placeholder="S, M, L, XL">
+        </div>
 
-<div class="field full">
-<label>ÜRÜN AÇIKLAMASI</label>
-<textarea placeholder="Ürün hakkında bilgi yaz..."></textarea>
-</div>
+        <div class="field">
+          <label for="productImage">ÜRÜN FOTOĞRAFI</label>
+          <input type="file" id="productImage" accept="image/jpeg,image/png,image/webp">
+          <img id="imagePreview" class="preview" alt="Ürün önizlemesi">
+          <p class="notice">JPG, PNG veya WEBP. En fazla 5 MB.</p>
+        </div>
 
-</div>
+        <div class="field full">
+          <label for="productDescription">ÜRÜN AÇIKLAMASI</label>
+          <textarea id="productDescription" placeholder="Ürün hakkında bilgi yaz..."></textarea>
+        </div>
 
-<button class="primary-button" type="submit">ÜRÜNÜ KAYDET</button>
-<p class="notice">Ürün kayıt sistemi henüz veritabanına bağlanmadı.</p>
-</form>
-</div>
+      </div>
+
+      <button class="primary-button" id="saveButton" type="submit">ÜRÜNÜ KAYDET</button>
+      <button class="secondary-button" id="cancelEditButton" type="button" style="display:none">DÜZENLEMEYİ İPTAL ET</button>
+      <p id="formStatus" class="status"></p>
+    </form>
+  </div>
 </section>
 
 <section class="section" id="orders">
-<div class="panel">
-<h2>Siparişler</h2>
-<div class="empty">Sipariş bağlantısı henüz yapılmadı.</div>
-</div>
+  <div class="panel">
+    <h2>Siparişler</h2>
+    <div class="empty">Sipariş sistemi henüz Shopier'e bağlanmadı.</div>
+  </div>
 </section>
 
 <section class="section" id="reports">
-<div class="panel">
-<h2>Satış Raporları</h2>
-<div class="empty">Satış raporları bağlantıdan sonra burada gösterilecek.</div>
-</div>
+  <div class="panel">
+    <h2>Satış Raporları</h2>
+    <div class="empty">Satış raporları sipariş sistemi bağlandıktan sonra gösterilecek.</div>
+  </div>
 </section>
 
 </main>
@@ -211,54 +260,181 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-async function checkAdmin() {
-  const { data: { session }, error } =
-    await supabaseClient.auth.getSession();
+let products = [];
+let currentUser = null;
+let currentImageUrl = "";
 
-  if (error || !session) {
-    window.location.replace("/account.html");
-    return;
-  }
+const $ = id => document.getElementById(id);
 
-  const { data: profile, error: profileError } =
-    await supabaseClient
-      .from("profiles")
-      .select("role")
-      .eq("id", session.user.id)
-      .single();
-
-  if (profileError || !profile || profile.role !== "admin") {
-    alert("Bu sayfaya erişim yetkiniz yok.");
-    await supabaseClient.auth.signOut();
-    window.location.replace("/account.html");
-    return;
-  }
-
-  document.getElementById("accessLoading").style.display = "none";
-  document.body.style.display = "block";
+function showStatus(message, type = "") {
+  $("formStatus").textContent = message;
+  $("formStatus").className = "status " + type;
 }
 
-checkAdmin();
+async function checkAdmin() {
+  try {
+    const { data: { session }, error } =
+      await supabaseClient.auth.getSession();
 
-const navButtons = document.querySelectorAll("[data-section]");
-const sections = document.querySelectorAll(".section");
+    if (error || !session) {
+      window.location.replace("/account.html");
+      return;
+    }
 
-navButtons.forEach(button => {
+    currentUser = session.user;
+
+    const { data: profile, error: profileError } =
+      await supabaseClient
+        .from("profiles")
+        .select("role")
+        .eq("id", session.user.id)
+        .single();
+
+    if (profileError || !profile || profile.role !== "admin") {
+      alert("Bu sayfaya erişim yetkiniz yok.");
+      await supabaseClient.auth.signOut();
+      window.location.replace("/account.html");
+      return;
+    }
+
+    $("accessLoading").style.display = "none";
+    $("appLayout").classList.add("ready");
+
+    await loadProducts();
+
+  } catch (error) {
+    console.error(error);
+    $("accessLoading").textContent =
+      "Giriş kontrolünde hata oluştu. Sayfayı yenileyin.";
+  }
+}
+
+// Menü geçişleri
+document.querySelectorAll("[data-section]").forEach(button => {
   button.addEventListener("click", () => {
-    navButtons.forEach(item => item.classList.remove("active"));
-    sections.forEach(section => section.classList.remove("active"));
+    document.querySelectorAll("[data-section]").forEach(item =>
+      item.classList.remove("active")
+    );
+
+    document.querySelectorAll(".section").forEach(section =>
+      section.classList.remove("active")
+    );
+
     button.classList.add("active");
 
-    const target = document.getElementById(button.dataset.section);
+    const target = $(button.dataset.section);
     if (target) target.classList.add("active");
+
+    if (button.dataset.section === "products") {
+      loadProducts();
+    }
   });
 });
 
-const imageInput = document.getElementById("productImage");
-const preview = document.getElementById("imagePreview");
+// Ürünleri yükle
+async function loadProducts() {
+  $("productList").innerHTML =
+    '<div class="empty">Ürünler yükleniyor...</div>';
 
-imageInput.addEventListener("change", () => {
-  const file = imageInput.files[0];
+  const { data, error } = await supabaseClient
+    .from("products")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error(error);
+    $("productList").innerHTML =
+      '<div class="empty">Ürünler yüklenemedi: ' +
+      escapeHTML(error.message) + '</div>';
+    return;
+  }
+
+  products = data || [];
+
+  updateStats();
+  renderProducts();
+}
+
+// Güvenli metin gösterimi
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+// Ürün istatistikleri
+function updateStats() {
+  $("totalProducts").textContent = products.length;
+
+  $("activeProducts").textContent =
+    products.filter(product => product.is_active).length;
+
+  $("totalStock").textContent =
+    products.reduce((total, product) =>
+      total + Number(product.stock || 0), 0);
+}
+
+// Ürünleri ekranda göster
+function renderProducts() {
+  const search = $("searchProducts").value.trim().toLocaleLowerCase("tr");
+
+  const filtered = products.filter(product =>
+    String(product.name || "").toLocaleLowerCase("tr").includes(search)
+  );
+
+  if (!filtered.length) {
+    $("productList").innerHTML =
+      '<div class="empty">Henüz ürün yok. Ürün ekleyerek başlayabilirsin.</div>';
+    return;
+  }
+
+  $("productList").innerHTML = filtered.map(product => `
+    <article class="product-item">
+      <img
+        src="${escapeHTML(product.image || "")}"
+        alt="${escapeHTML(product.name)}"
+        onerror="this.style.visibility='hidden'"
+      >
+
+      <div class="product-info">
+        <h3>${escapeHTML(product.name)}</h3>
+        <p>
+          Fiyat: ${Number(product.price || 0).toLocaleString("tr-TR")} ₺<br>
+          Kategori: ${escapeHTML(product.category || "Belirtilmemiş")}<br>
+          Beden: ${escapeHTML(product.size || "Belirtilmemiş")}<br>
+          Stok: ${Number(product.stock || 0)}
+        </p>
+        <span class="tag ${product.is_active ? "active" : "inactive"}">
+          ${product.is_active ? "Satışta" : "Satış dışı"}
+        </span>
+      </div>
+
+      <div class="product-actions">
+        <button class="small-button secondary-button"
+          onclick="editProduct('${product.id}')">DÜZENLE</button>
+
+        <button class="small-button secondary-button"
+          onclick="toggleProduct('${product.id}')">
+          ${product.is_active ? "SATIŞI KAPAT" : "SATIŞA AÇ"}
+        </button>
+
+        <button class="small-button danger-button"
+          onclick="deleteProduct('${product.id}')">SİL</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+$("searchProducts").addEventListener("input", renderProducts);
+
+// Fotoğraf önizleme
+$("productImage").addEventListener("change", () => {
+  const file = $("productImage").files[0];
+  const preview = $("imagePreview");
 
   if (!file) {
     preview.style.display = "none";
@@ -266,19 +442,239 @@ imageInput.addEventListener("change", () => {
     return;
   }
 
+  if (file.size > 5 * 1024 * 1024) {
+    alert("Fotoğraf en fazla 5 MB olabilir.");
+    $("productImage").value = "";
+    preview.style.display = "none";
+    return;
+  }
+
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    alert("Lütfen JPG, PNG veya WEBP fotoğraf seç.");
+    $("productImage").value = "";
+    preview.style.display = "none";
+    return;
+  }
+
   preview.src = URL.createObjectURL(file);
   preview.style.display = "block";
 });
 
-document.getElementById("productForm").addEventListener("submit", event => {
+// Fotoğraf yükle
+async function uploadImage(file) {
+  const extension = file.name.split(".").pop().toLowerCase();
+  const fileName =
+    currentUser.id + "/" + crypto.randomUUID() + "." + extension;
+
+  const { error } = await supabaseClient.storage
+    .from("product-images")
+    .upload(fileName, file, {
+      cacheControl: "3600",
+      upsert: false,
+      contentType: file.type
+    });
+
+  if (error) throw error;
+
+  const { data } = supabaseClient.storage
+    .from("product-images")
+    .getPublicUrl(fileName);
+
+  return data.publicUrl;
+}
+
+// Formu temizle
+function resetForm() {
+  $("productForm").reset();
+  $("editProductId").value = "";
+  $("formTitle").textContent = "Yeni Ürün Ekle";
+  $("saveButton").textContent = "ÜRÜNÜ KAYDET";
+  $("cancelEditButton").style.display = "none";
+  $("imagePreview").style.display = "none";
+  $("imagePreview").removeAttribute("src");
+  currentImageUrl = "";
+  showStatus("");
+}
+
+// Ürün ekle / güncelle
+$("productForm").addEventListener("submit", async event => {
   event.preventDefault();
-  alert("Ürün kayıt sistemi henüz bağlanmadı.");
+
+  const saveButton = $("saveButton");
+  const editId = $("editProductId").value;
+  const file = $("productImage").files[0];
+
+  const name = $("productName").value.trim();
+  const price = Number($("productPrice").value);
+  const category = $("productCategory").value;
+  const stock = Number($("productStock").value);
+  const size = $("productSize").value.trim();
+  const description = $("productDescription").value.trim();
+
+  if (!name || !category || !Number.isFinite(price) ||
+      price < 0 || !Number.isInteger(stock) || stock < 0) {
+    showStatus("Lütfen ürün bilgilerini kontrol et.", "error");
+    return;
+  }
+
+  if (file && file.size > 5 * 1024 * 1024) {
+    showStatus("Fotoğraf en fazla 5 MB olabilir.", "error");
+    return;
+  }
+
+  saveButton.disabled = true;
+  saveButton.textContent = "KAYDEDİLİYOR...";
+  showStatus("Ürün kaydediliyor...");
+
+  try {
+    let imageUrl = currentImageUrl;
+
+    if (file) {
+      imageUrl = await uploadImage(file);
+    }
+
+    const productData = {
+      name,
+      price,
+      category,
+      stock,
+      size,
+      description,
+      image: imageUrl || null,
+      updated_at: new Date().toISOString()
+    };
+
+    let result;
+
+    if (editId) {
+      result = await supabaseClient
+        .from("products")
+        .update(productData)
+        .eq("id", editId);
+    } else {
+      productData.is_active = true;
+
+      result = await supabaseClient
+        .from("products")
+        .insert(productData);
+    }
+
+    if (result.error) throw result.error;
+
+    showStatus(
+      editId ? "Ürün başarıyla güncellendi!" : "Ürün başarıyla eklendi!",
+      "success"
+    );
+
+    resetForm();
+    await loadProducts();
+
+    document.querySelector('[data-section="products"]').click();
+
+  } catch (error) {
+    console.error(error);
+    showStatus("İşlem başarısız: " + error.message, "error");
+  } finally {
+    saveButton.disabled = false;
+    saveButton.textContent = $("editProductId").value
+      ? "DEĞİŞİKLİKLERİ KAYDET"
+      : "ÜRÜNÜ KAYDET";
+  }
 });
 
-document.getElementById("logoutButton").addEventListener("click", async () => {
-  await supabaseClient.auth.signOut();
+// Ürün düzenle
+window.editProduct = function(id) {
+  const product = products.find(item => item.id === id);
+  if (!product) return;
+
+  $("editProductId").value = product.id;
+  $("productName").value = product.name || "";
+  $("productPrice").value = product.price || 0;
+  $("productCategory").value = product.category || "";
+  $("productStock").value = product.stock ?? 0;
+  $("productSize").value = product.size || "";
+  $("productDescription").value = product.description || "";
+
+  currentImageUrl = product.image || "";
+
+  if (currentImageUrl) {
+    $("imagePreview").src = currentImageUrl;
+    $("imagePreview").style.display = "block";
+  } else {
+    $("imagePreview").style.display = "none";
+  }
+
+  $("formTitle").textContent = "Ürünü Düzenle";
+  $("saveButton").textContent = "DEĞİŞİKLİKLERİ KAYDET";
+  $("cancelEditButton").style.display = "inline-block";
+
+  showStatus("");
+
+  document.querySelector('[data-section="addProduct"]').click();
+};
+
+// Düzenlemeyi iptal et
+$("cancelEditButton").addEventListener("click", resetForm);
+
+// Satış durumunu değiştir
+window.toggleProduct = async function(id) {
+  const product = products.find(item => item.id === id);
+  if (!product) return;
+
+  const newStatus = !product.is_active;
+
+  const { error } = await supabaseClient
+    .from("products")
+    .update({
+      is_active: newStatus,
+      updated_at: new Date().toISOString()
+    })
+    .eq("id", id);
+
+  if (error) {
+    alert("İşlem başarısız: " + error.message);
+    return;
+  }
+
+  await loadProducts();
+};
+
+// Ürün sil
+window.deleteProduct = async function(id) {
+  const product = products.find(item => item.id === id);
+  if (!product) return;
+
+  if (!confirm('"' + product.name + '" ürününü silmek istediğine emin misin?')) {
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("products")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    alert("Ürün silinemedi: " + error.message);
+    return;
+  }
+
+  await loadProducts();
+};
+
+// Çıkış
+$("logoutButton").addEventListener("click", async () => {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert("Çıkış yapılamadı: " + error.message);
+    return;
+  }
+
   window.location.href = "/account.html";
 });
+
+// Başlat
+checkAdmin();
 </script>
 
 </body>
