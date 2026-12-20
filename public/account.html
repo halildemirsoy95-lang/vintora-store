@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VINTORA | My Account</title>
+
+  <style>
+    :root {
+      --cream:#f5f1e8;
+      --white:#fffdf8;
+      --black:#171614;
+      --brown:#80634d;
+      --muted:#888176;
+      --border:#e8e1d6;
+    }
+
+    * {
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body {
+      background:var(--cream);
+      color:var(--black);
+      font-family:Arial,sans-serif;
+    }
+
+    header {
+      background:var(--white);
+      padding:25px 6%;
+      border-bottom:1px solid var(--border);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo {
+      font-family:Georgia,serif;
+      font-size:29px;
+      letter-spacing:5px;
+      text-decoration:none;
+      color:var(--black);
+    }
+
+    header a:last-child {
+      color:var(--brown);
+      text-decoration:none;
+      font-size:12px;
+    }
+
+    .container {
+      max-width:1050px;
+      margin:55px auto;
+      padding:0 20px;
+    }
+
+    .heading {
+      margin-bottom:30px;
+    }
+
+    .heading h1 {
+      font-family:Georgia,serif;
+      font-size:36px;
+      font-weight:400;
+      margin-bottom:10px;
+    }
+
+    .heading p {
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .account-layout {
+      display:grid;
+      grid-template-columns:240px 1fr;
+      gap:25px;
+    }
+
+    .sidebar,.content {
+      background:var(--white);
+      border:1px solid var(--border);
+      padding:28px;
+    }
+
+    .sidebar h3 {
+      font-family:Georgia,serif;
+      font-weight:400;
+      font-size:21px;
+      margin-bottom:25px;
+    }
+
+    .nav-button {
+      width:100%;
+      display:block;
+      text-align:left;
+      background:none;
+      border:none;
+      padding:15px 10px;
+      border-bottom:1px solid var(--border);
+      cursor:pointer;
+      font-size:13px;
+      color:var(--black);
+    }
+
+    .nav-button.active,.nav-button:hover {
+      color:var(--brown);
+      background:#f5f1e8;
+    }
+
+    .account-section {
+      display:none;
+    }
+
+    .account-section.active {
+      display:block;
+    }
+
+    .content h2 {
+      font-family:Georgia,serif;
+      font-size:25px;
+      font-weight:400;
+      margin-bottom:22px;
+    }
+
+    .welcome {
+      line-height:1.8;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .field {
+      margin-bottom:18px;
+    }
+
+    label {
+      display:block;
+      font-size:11px;
+      letter-spacing:1px;
+      margin-bottom:9px;
+    }
+
+    input {
+      width:100%;
+      padding:14px;
+      border:1px solid var(--border);
+      background:white;
+      font-size:13px;
+      outline:none;
+    }
+
+    input:focus {
+      border-color:var(--brown);
+    }
+
+    .primary {
+      width:100%;
+      padding:16px;
+      background:var(--black);
+      color:white;
+      border:none;
+      cursor:pointer;
+      letter-spacing:2px;
+      font-size:11px;
+    }
+
+    .primary:hover {
+      background:var(--brown);
+    }
+
+    .empty {
+      padding:30px 10px;
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.8;
+    }
+
+    .auth-card {
+      max-width:430px;
+      margin:65px auto;
+      background:var(--white);
+      border:1px solid var(--border);
+      padding:35px;
+    }
+
+    .auth-card h1 {
+      font-family:Georgia,serif;
+      font-size:30px;
+      font-weight:400;
+      margin-bottom:12px;
+    }
+
+    .auth-card p {
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.7;
+      margin-bottom:25px;
+    }
+
+    .switch {
+      text-align:center;
+      margin-top:20px;
+      font-size:12px;
+    }
+
+    .switch button {
+      background:none;
+      border:none;
+      color:var(--brown);
+      cursor:pointer;
+      text-decoration:underline;
+    }
+
+    .notice {
+      font-size:11px;
+      color:var(--muted);
+      line-height:1.7;
+      margin-top:15px;
+    }
+
+    @media(max-width:700px) {
+      .account-layout {
+        grid-template-columns:1fr;
+      }
+
+      .container {
+        margin:30px auto;
+      }
+
+      .heading h1 {
+        font-size:29px;
+      }
+
+      .sidebar {
+        padding:18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="/" class="logo">VINTORA</a>
+  <a href="/">MAĞAZAYA DÖN</a>
+</header>
+
+<main class="container">
+
+  <div class="heading">
+    <h1>My Account</h1>
+    <p>VINTORA alışveriş deneyimini buradan yönet.</p>
+  </div>
+
+  <div class="auth-card" id="authCard">
+    <h1 id="authTitle">Hesabına Giriş Yap</h1>
+    <p id="authDescription">
+      Siparişlerini ve hesabını yönetmek için giriş yap.
+    </p>
+
+    <form id="authForm">
+      <div class="field" id="nameField" hidden>
+        <label>AD SOYAD</label>
+        <input type="text" id="fullName" placeholder="Ad Soyad">
+      </div>
+
+      <div class="field">
+        <label>E-POSTA</label>
+        <input type="email" id="email" placeholder="ornek@email.com" required>
+      </div>
+
+      <div class="field">
+        <label>ŞİFRE</label>
+        <input type="password" id="password" placeholder="Şifren" required minlength="8">
+      </div>
+
+      <button type="submit" class="primary" id="authSubmit">
+        GİRİŞ YAP
+      </button>
+    </form>
+
+    <div class="switch">
+      <span id="switchText">Hesabın yok mu?</span>
+      <button type="button" id="switchButton">Kayıt Ol</button>
+    </div>
+
+    <p class="notice">
+      Güvenli hesap oluşturma ve giriş sistemi bir sonraki aşamada
+      sunucu tarafına bağlanacaktır.
+    </p>
+  </div>
+
+  <div id="accountArea" hidden>
+
+    <div class="account-layout">
+
+      <aside class="sidebar">
+        <h3>My Account</h3>
+
+        <button class="nav-button active" data-page="overview">
+          ◈ Genel Bakış
+        </button>
+
+        <button class="nav-button" data-page="orders">
+          ▤ Siparişlerim
+        </button>
+
+        <button class="nav-button" data-page="profile">
+          ◇ Profilim
+        </button>
+
+        <button class="nav-button" data-page="addresses">
+          ⌖ Adreslerim
+        </button>
+
+        <button class="nav-button" id="logoutButton">
+          ↪ Çıkış Yap
+        </button>
+      </aside>
+
+      <section class="content">
+
+        <div class="account-section active" id="overview">
+          <h2>Hoş Geldin!</h2>
+          <p class="welcome">
+            VINTORA hesabına hoş geldin.
+            Siparişlerini, kişisel bilgilerini ve adreslerini
+            buradan yönetebilirsin.
+          </p>
+        </div>
+
+        <div class="account-section" id="orders">
+          <h2>Siparişlerim</h2>
+          <div class="empty">
+            Henüz siparişin bulunmuyor.
+          </div>
+        </div>
+
+        <div class="account-section" id="profile">
+          <h2>Profilim</h2>
+
+          <div class="field">
+            <label>AD SOYAD</label>
+            <input id="profileName" type="text" placeholder="Ad Soyad">
+          </div>
+
+          <div class="field">
+            <label>E-POSTA</label>
+            <input id="profileEmail" type="email" disabled>
+          </div>
+
+          <button class="primary" id="saveProfile">
+            DEĞİŞİKLİKLERİ KAYDET
+          </button>
+        </div>
+
+        <div class="account-section" id="addresses">
+          <h2>Adreslerim</h2>
+
+          <div class="field">
+            <label>TESLİMAT ADRESİ</label>
+            <input id="address" type="text" placeholder="Adresini gir">
+          </div>
+
+          <button class="primary" id="saveAddress">
+            ADRESİ KAYDET
+          </button>
+        </div>
+
+      </section>
+
+    </div>
+  </div>
+
+</main>
+
+<script>
+  const authForm = document.getElementById("authForm");
+  const authCard = document.getElementById("authCard");
+  const accountArea = document.getElementById("accountArea");
+  const switchButton = document.getElementById("switchButton");
+
+  let isRegister = false;
+
+  switchButton.addEventListener("click", () => {
+    isRegister = !isRegister;
+
+    document.getElementById("authTitle").textContent =
+      isRegister ? "Yeni Hesap Oluştur" : "Hesabına Giriş Yap";
+
+    document.getElementById("authSubmit").textContent =
+      isRegister ? "KAYIT OL" : "GİRİŞ YAP";
+
+    document.getElementById("switchText").textContent =
+      isRegister ? "Zaten hesabın var mı?" : "Hesabın yok mu?";
+
+    switchButton.textContent =
+      isRegister ? "Giriş Yap" : "Kayıt Ol";
+
+    document.getElementById("nameField").hidden = !isRegister;
+  });
+
+  authForm.addEventListener("submit", event => {
+    event.preventDefault();
+
+    alert("Üyelik ve giriş sistemi henüz güvenli sunucu bağlantısına bağlanmadı.");
+  });
+
+  document.querySelectorAll("[data-page]").forEach(button => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll("[data-page]")
+        .forEach(item => item.classList.remove("active"));
+
+      document.querySelectorAll(".account-section")
+        .forEach(item => item.classList.remove("active"));
+
+      button.classList.add("active");
+
+      document.getElementById(button.dataset.page)
+        .classList.add("active");
+    });
+  });
+
+  document.getElementById("logoutButton").addEventListener("click", () => {
+    authCard.hidden = false;
+    accountArea.hidden = true;
+  });
+
+  document.getElementById("saveProfile").addEventListener("click", () => {
+    alert("Profil kaydetme sistemi henüz etkinleştirilmedi.");
+  });
+
+  document.getElementById("saveAddress").addEventListener("click", () => {
+    alert("Adres kaydetme sistemi henüz etkinleştirilmedi.");
+  });
+</script>
+
+</body>
+</html>
