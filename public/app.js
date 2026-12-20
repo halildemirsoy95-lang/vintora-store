@@ -4,61 +4,15 @@
   const FAV_KEY = 'vintora_fav_v1';
   const PIN_KEY = 'vintora_admin_pin_v1';
   const LANG_KEY = 'vintora_lang_v1';
-
   const WA_PHONE = '905418280560';
   const IBAN_OWNER = 'Halil Demirsoy';
   const IBAN_NO = 'TR49 0001 0090 1081 1617 3050 04';
   const SHOPIER_URL = 'https://www.shopier.com/vintoraa';
 
   const I18N = {
-    tr: {
-      ann: 'Ücretsiz Kargo Seçenekleri · Güvenli Alışveriş', cMode: 'Müşteri Vitrini', sMode: 'Satıcı Modu',
-      locked: 'Panel Kilitli — PIN Gerekli', open: 'Yönetici Paneli (Açık)', search: 'Ürün, kategori veya parça ara...',
-      fav: 'Favori', cart: 'Sepet', panel: 'Panel', store: 'Vitrin', add: '+ Ürün Ekle', link: 'Müşteri Linki',
-      lock: 'Kilitle', kicker: 'VINTORA ARCHIVE', h1: 'FROM THE PAST, FOR TODAY.',
-      sub: 'JI BORÎ, JI BO ÎRO · Kürasyonlu parça, net stok, hızlı yönlendirme.', cta: 'Koleksiyonu İncele',
-      all: 'Tümü', sort: ['Önerilen', 'Fiyat: Düşükten Yükseğe', 'Fiyat: Yüksekten Düşüğe', 'Stok: Çoktan Aza'],
-      item: 'ürün', empty: 'Filtreye uygun ürün bulunamadı.', reset: 'Filtreleri Sıfırla',
-      noProducts: 'Henüz yayınlanmış ürün bulunamadı.', out: 'Tükendi', stock: 'Stok', addCart: 'Sepete Ekle',
-      detail: 'Detay', edit: 'Düzenle', cTitle: 'Sepetim', cEmpty: 'Sepetiniz boş.', subtot: 'Ara Toplam',
-      name: 'Ad Soyad (opsiyonel)', note: 'Beden / adres notu (opsiyonel)', ibanT: 'Havale / EFT IBAN',
-      copy: 'Kopyala', owner: 'Hesap Sahibi', ibanN: 'Açıklamaya ad-soyad ve ürün adını yazın.',
-      sum: 'Sipariş Özetini Kopyala', wa: 'WhatsApp ile Sipariş Oluştur', shopier: 'Shopier Mağazasına Git',
-      copied: 'Kopyalandı.', added: 'Sepete eklendi.', updated: 'Güncellendi.',
-      hi: 'Merhaba VINTORA, sipariş oluşturmak istiyorum:', cust: 'Müşteri', tot: 'Toplam', nLabel: 'Not'
-    },
-    en: {
-      ann: 'Free Shipping Options · Secure Shopping', cMode: 'Storefront', sMode: 'Seller Mode',
-      locked: 'Panel Locked — PIN Required', open: 'Admin Panel (Unlocked)', search: 'Search product, category, or piece...',
-      fav: 'Favorites', cart: 'Cart', panel: 'Panel', store: 'Store', add: '+ Add Product', link: 'Customer Link',
-      lock: 'Lock', kicker: 'VINTORA ARCHIVE', h1: 'FROM THE PAST, FOR TODAY.',
-      sub: 'JI BORÎ, JI BO ÎRO · Curated pieces, clear stock, fast checkout.', cta: 'Explore Collection',
-      all: 'All', sort: ['Featured', 'Price: Low to High', 'Price: High to Low', 'Stock: High to Low'],
-      item: 'items', empty: 'No products match your filter.', reset: 'Reset Filters',
-      noProducts: 'No published products found yet.', out: 'Sold Out', stock: 'Stock', addCart: 'Add to Cart',
-      detail: 'Details', edit: 'Edit', cTitle: 'My Cart', cEmpty: 'Your cart is empty.', subtot: 'Subtotal',
-      name: 'Full Name (optional)', note: 'Size / address note (optional)', ibanT: 'Bank Transfer IBAN',
-      copy: 'Copy', owner: 'Account Holder', ibanN: 'Include your full name and product name in the note.',
-      sum: 'Copy Order Summary', wa: 'Order via WhatsApp', shopier: 'Go to Shopier Store',
-      copied: 'Copied.', added: 'Added to cart.', updated: 'Updated.',
-      hi: 'Hello VINTORA, I would like to place an order:', cust: 'Customer', tot: 'Total', nLabel: 'Note'
-    },
-    ku: {
-      ann: 'Vebijarkên Şandina Belaş · Kirîna Ewle', cMode: 'Vîrîna Kiriyar', sMode: 'Moda Firoşkar',
-      locked: 'Panel Girtî ye — PIN Pêwîst e', open: 'Panela Rêveberiyê (Vekirî)', search: 'Berhem, beş an parçeyekê bigere...',
-      fav: 'Bijare', cart: 'Selik', panel: 'Panel', store: 'Vîrîn', add: '+ Berhemê Zêde Bike', link: 'Lînka Kiriyar',
-      lock: 'Kilît Bike', kicker: 'VINTORA ARCHIVE', h1: 'JI BORÎ, JI BO ÎRO.',
-      sub: 'Parçeyên hilbijartî, stoka zelal, rêvekirina bilez.', cta: 'Koleksiyonê Bibîne',
-      all: 'Hemû', sort: ['Pêşniyarî', 'Biha: Kêm-Zêde', 'Biha: Zêde-Kêm', 'Stok: Zêde-Kêm'],
-      item: 'berhem', empty: 'Tu berhem nehatin dîtin.', reset: 'Parzûnan Betal Bike',
-      noProducts: 'Hêj tu berhem nehatine weşandin.', out: 'Qediya', stock: 'Stok', addCart: 'Bixe Selikê',
-      detail: 'Hûrgilî', edit: 'Biguherîne', cTitle: 'Selika Min', cEmpty: 'Selika te vala ye.', subtot: 'Komê Binî',
-      name: 'Nav û Paşnav', note: 'Mezinahî / navnîşan', ibanT: 'IBANa Hawaleyê',
-      copy: 'Kopî Bike', owner: 'Xwediyê Hesabî', ibanN: 'Nav û berhemê binivîsin.',
-      sum: 'Kurteyê Kopî Bike', wa: 'Bi WhatsAppê Siparîşê Bide', shopier: 'Biçe Dikanê Shopier',
-      copied: 'Hat kopîkirin.', added: 'Li selikê hat zêdekirin.', updated: 'Hat nûkirin.',
-      hi: 'Silav VINTORA, siparîş:', cust: 'Kiriyar', tot: 'Giştî', nLabel: 'Têbînî'
-    }
+    tr: { ann: 'Ücretsiz Kargo Seçenekleri · Güvenli Alışveriş', cMode: 'Müşteri Vitrini', sMode: 'Satıcı Modu', locked: 'Panel Kilitli — PIN Gerekli', open: 'Yönetici Paneli (Açık)', search: 'Ürün, kategori veya parça ara...', fav: 'Favori', cart: 'Sepet', panel: 'Panel', store: 'Vitrin', add: '+ Ürün Ekle', link: 'Müşteri Linki', lock: 'Kilitle', kicker: 'VINTORA ARCHIVE', h1: 'FROM THE PAST, FOR TODAY.', sub: 'JI BORÎ, JI BO ÎRO · Kürasyonlu parça, net stok, hızlı yönlendirme.', cta: 'Koleksiyonu İncele', all: 'Tümü', sort: ['Önerilen', 'Fiyat: Düşükten Yükseğe', 'Fiyat: Yüksekten Düşüğe', 'Stok: Çoktan Aza'], item: 'ürün', empty: 'Filtreye uygun ürün bulunamadı.', reset: 'Filtreleri Sıfırla', noProducts: 'Henüz yayınlanmış ürün bulunamadı.', out: 'Tükendi', stock: 'Stok', addCart: 'Sepete Ekle', detail: 'Detay', edit: 'Düzenle', cTitle: 'Sepetim', cEmpty: 'Sepetiniz boş.', subtot: 'Ara Toplam', name: 'Ad Soyad (opsiyonel)', note: 'Beden / adres notu (opsiyonel)', ibanT: 'Havale / EFT IBAN', copy: 'Kopyala', owner: 'Hesap Sahibi', ibanN: 'Açıklamaya ad-soyad ve ürün adını yazın.', sum: 'Sipariş Özetini Kopyala', wa: 'WhatsApp ile Sipariş Oluştur', shopier: 'Shopier Mağazasına Git', copied: 'Kopyalandı.', added: 'Sepete eklendi.', updated: 'Güncellendi.', hi: 'Merhaba VINTORA, sipariş oluşturmak istiyorum:', cust: 'Müşteri', tot: 'Toplam', nLabel: 'Not' },
+    en: { ann: 'Free Shipping Options · Secure Shopping', cMode: 'Storefront', sMode: 'Seller Mode', locked: 'Panel Locked — PIN Required', open: 'Admin Panel (Unlocked)', search: 'Search product, category, or piece...', fav: 'Favorites', cart: 'Cart', panel: 'Panel', store: 'Store', add: '+ Add Product', link: 'Customer Link', lock: 'Lock', kicker: 'VINTORA ARCHIVE', h1: 'FROM THE PAST, FOR TODAY.', sub: 'JI BORÎ, JI BO ÎRO · Curated pieces, clear stock, fast checkout.', cta: 'Explore Collection', all: 'All', sort: ['Featured', 'Price: Low to High', 'Price: High to Low', 'Stock: High to Low'], item: 'items', empty: 'No products match your filter.', reset: 'Reset Filters', noProducts: 'No published products found yet.', out: 'Sold Out', stock: 'Stock', addCart: 'Add to Cart', detail: 'Details', edit: 'Edit', cTitle: 'My Cart', cEmpty: 'Your cart is empty.', subtot: 'Subtotal', name: 'Full Name (optional)', note: 'Size / address note (optional)', ibanT: 'Bank Transfer IBAN', copy: 'Copy', owner: 'Account Holder', ibanN: 'Include your full name and product name in the note.', sum: 'Copy Order Summary', wa: 'Order via WhatsApp', shopier: 'Go to Shopier Store', copied: 'Copied.', added: 'Added to cart.', updated: 'Updated.', hi: 'Hello VINTORA, I would like to place an order:', cust: 'Customer', tot: 'Total', nLabel: 'Note' },
+    ku: { ann: 'Vebijarkên Şandina Belaş · Kirîna Ewle', cMode: 'Vîrîna Kiriyar', sMode: 'Moda Firoşkar', locked: 'Panel Girtî ye — PIN Pêwîst e', open: 'Panela Rêveberiyê (Vekirî)', search: 'Berhem, beş an parçeyekê bigere...', fav: 'Bijare', cart: 'Selik', panel: 'Panel', store: 'Vîrîn', add: '+ Berhemê Zêde Bike', link: 'Lînka Kiriyar', lock: 'Kilît Bike', kicker: 'VINTORA ARCHIVE', h1: 'JI BORÎ, JI BO ÎRO.', sub: 'Parçeyên hilbijartî, stoka zelal, rêvekirina bilez.', cta: 'Koleksiyonê Bibîne', all: 'Hemû', sort: ['Pêşniyarî', 'Biha: Kêm-Zêde', 'Biha: Zêde-Kêm', 'Stok: Zêde-Kêm'], item: 'berhem', empty: 'Tu berhem nehatin dîtin.', reset: 'Parzûnan Betal Bike', noProducts: 'Hêj tu berhem nehatine weşandin.', out: 'Qediya', stock: 'Stok', addCart: 'Bixe Selikê', detail: 'Hûrgilî', edit: 'Biguherîne', cTitle: 'Selika Min', cEmpty: 'Selika te vala ye.', subtot: 'Komê Binî', name: 'Nav û Paşnav', note: 'Mezinahî / navnîşan', ibanT: 'IBANa Hawaleyê', copy: 'Kopî Bike', owner: 'Xwediyê Hesabî', ibanN: 'Nav û berhemê binivîsin.', sum: 'Kurteyê Kopî Bike', wa: 'Bi WhatsAppê Siparîşê Bide', shopier: 'Biçe Dikanê Shopier', copied: 'Hat kopîkirin.', added: 'Li selikê hat zêdekirin.', updated: 'Hat nûkirin.', hi: 'Silav VINTORA, siparîş:', cust: 'Kiriyar', tot: 'Giştî', nLabel: 'Têbînî' }
   };
 
   const qP = new URLSearchParams(location.search), isAdmin = qP.get('admin') === '1', focusId = (qP.get('product') || '').trim();
@@ -82,7 +36,24 @@
     ['openAddProductBtn', 'copyCustomerLinkBtn', 'shareBar', 'exportJsonBtn', 'importJsonLabel', 'lockAdminBtn'].forEach((id) => { if ($(id)) $(id).hidden = !canEdit(); });
     if ($('modeBadge')) $('modeBadge').textContent = canEdit() ? t('open') : isAdmin ? t('locked') : t('cMode');
     if ($('announceMode')) $('announceMode').textContent = canEdit() ? t('sMode') : t('cMode');
-    if ($('customerLinkInput')) $('customerLinkInput').value = `${location.origin}/`; const sw = $('adminSwitchLink'); if (sw) { sw.textContent = isAdmin ? t('store') : t('panel'); sw.href = isAdmin ? '/' : '/?admin=1'; } if ($('ibanHolder')) $('ibanHolder').textContent = `${t('owner')}: ${IBAN_OWNER}`; if ($('ibanValue')) $('ibanValue').textContent = IBAN_NO; } function openPin() { if (!$('pinModal')) return false; if ($('loginPinInput')) $('loginPinInput').value = ''; if ($('loginPinStatus')) $('loginPinStatus').textContent = ''; $('pinModal').hidden = false; return false; } function lockPanel() { pin = ''; try { sessionStorage.removeItem(PIN_KEY); } catch {} updateMode(); renderGrid(); toast(t('locked')); if (isAdmin) openPin(); }  function applyLang() { document.documentElement.lang = lang; document.querySelectorAll('.v-lang-btn').forEach((b) => b.classList.toggle('active', b.dataset.lang === lang)); const set = (sel, val) => { const el = document.querySelector(sel); if (el) el.textContent = val; }; set('.v-announce span:first-child', t('ann')); set('.v-kicker', t('kicker')); set('.v-hero h1', t('h1')); set('.v-sub', t('sub')); set('.v-hero-cta .v-btn', t('cta')); set('#cartDrawer .v-box-top h3', t('cTitle')); set('.v-cart-total span', t('subtot')); set('.v-iban-head span', t('ibanT')); set('.v-iban-card small', t('ibanN')); if ($('searchInput')) $('searchInput').placeholder = t('search'); if ($('copyCustomerLinkBtn')) $('copyCustomerLinkBtn').textContent = t('link'); if ($('openAddProductBtn')) $('openAddProductBtn').textContent = t('add'); if ($('lockAdminBtn')) $('lockAdminBtn').textContent = t('lock'); if ($('openFavBtn')) $('openFavBtn').innerHTML = `${t('fav')} (<span id="favCount">${favs.length}</span>)`; if ($('openCartBtn')) $('openCartBtn').innerHTML = `${t('cart')} (<span id="cartCount">${cart.reduce((s, i) => s + i.qty, 0)}</span>)`;
+    if ($('customerLinkInput')) $('customerLinkInput').value = `${location.origin}/`;
+    const sw = $('adminSwitchLink'); if (sw) { sw.textContent = isAdmin ? t('store') : t('panel'); sw.href = isAdmin ? '/' : '/?admin=1'; }
+    if ($('ibanHolder')) $('ibanHolder').textContent = `${t('owner')}: ${IBAN_OWNER}`;
+    if ($('ibanValue')) $('ibanValue').textContent = IBAN_NO;
+  }
+  function openPin() { if (!$('pinModal')) return false; if ($('loginPinInput')) $('loginPinInput').value = ''; if ($('loginPinStatus')) $('loginPinStatus').textContent = ''; $('pinModal').hidden = false; return false; }
+  function lockPanel() { pin = ''; try { sessionStorage.removeItem(PIN_KEY); } catch {} updateMode(); renderGrid(); toast(t('locked')); if (isAdmin) openPin(); }
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.v-lang-btn').forEach((b) => b.classList.toggle('active', b.dataset.lang === lang));
+    const set = (sel, val) => { const el = document.querySelector(sel); if (el) el.textContent = val; };
+    set('.v-announce span:first-child', t('ann')); set('.v-kicker', t('kicker')); set('.v-hero h1', t('h1')); set('.v-sub', t('sub')); set('.v-hero-cta .v-btn', t('cta'));
+    set('#cartDrawer .v-box-top h3', t('cTitle')); set('.v-cart-total span', t('subtot')); set('.v-iban-head span', t('ibanT')); set('.v-iban-card small', t('ibanN'));
+    if ($('searchInput')) $('searchInput').placeholder = t('search'); if ($('copyCustomerLinkBtn')) $('copyCustomerLinkBtn').textContent = t('link');
+    if ($('openAddProductBtn')) $('openAddProductBtn').textContent = t('add'); if ($('lockAdminBtn')) $('lockAdminBtn').textContent = t('lock');
+    if ($('openFavBtn')) $('openFavBtn').innerHTML = `${t('fav')} (<span id="favCount">${favs.length}</span>)`;
+    if ($('openCartBtn')) $('openCartBtn').innerHTML = `${t('cart')} (<span id="cartCount">${cart.reduce((s, i) => s + i.qty, 0)}</span>)`;
     if ($('buyerNameInput')) $('buyerNameInput').placeholder = t('name'); if ($('buyerNoteInput')) $('buyerNoteInput').placeholder = t('note');
     if ($('copyIbanBtn')) $('copyIbanBtn').textContent = t('copy'); if ($('copyOrderSummaryBtn')) $('copyOrderSummaryBtn').textContent = t('sum');
     if ($('whatsappOrderBtn')) $('whatsappOrderBtn').textContent = t('wa'); if ($('shopierCheckoutLink')) $('shopierCheckoutLink').textContent = t('shopier');
@@ -95,7 +66,7 @@
     if (focusId) { const m = list.filter((p) => String(p.id || '') === focusId); if (m.length) list = m; }
     if (onlyFav) list = list.filter((p) => favs.includes(p.id));
     if (cat !== 'Tümü' && cat !== 'All') list = list.filter((p) => (p.category || 'Koleksiyon') === cat);
-    if (qText.trim()) { const q = qText.toLowerCase(); list = list.filter((p) => `${p.name}${p.category} ${p.description}${p.badge || ''}`.toLowerCase().includes(q)); }
+    if (qText.trim()) { const q = qText.toLowerCase(); list = list.filter((p) => `${p.name} ${p.category} ${p.description} ${p.badge || ''}`.toLowerCase().includes(q)); }
     if (minP !== null && !Number.isNaN(minP)) list = list.filter((p) => priceOf(p) >= minP);
     if (maxP !== null && !Number.isNaN(maxP)) list = list.filter((p) => priceOf(p) <= maxP);
     if (sortBy === 'price-asc') list.sort((a, b) => priceOf(a) - priceOf(b));
@@ -107,8 +78,33 @@
   function renderChips() {
     const w = $('categoryChips'); if (!w) return;
     const cats = ['Tümü', ...new Set(products.map((p) => p.category || 'Koleksiyon'))];
-    w.innerHTML = cats.map((c) => `<button type="button" class="v-chip ${cat === c && !onlyFav ? 'active' : ''}" data-cat="${esc(c)}">${esc(c === 'Tümü' ? t('all') : c)}</button>`).join(''); w.querySelectorAll('[data-cat]').forEach((b) => b.addEventListener('click', () => { onlyFav = false; cat = b.dataset.cat; renderChips(); renderGrid(); })); }  function renderGrid() { const edit = canEdit(), list = filtered(), g = $('productsGrid'); if ($('prodCount')) $('prodCount').textContent = `${list.length
-       function addCart(id) {
+    w.innerHTML = cats.map((c) => `<button type="button" class="v-chip ${cat === c && !onlyFav ? 'active' : ''}" data-cat="${esc(c)}">${esc(c === 'Tümü' ? t('all') : c)}</button>`).join('');
+    w.querySelectorAll('[data-cat]').forEach((b) => b.addEventListener('click', () => { onlyFav = false; cat = b.dataset.cat; renderChips(); renderGrid(); }));
+  }
+
+  function renderGrid() {
+    const edit = canEdit(), list = filtered(), g = $('productsGrid');
+    if ($('prodCount')) $('prodCount').textContent = `${list.length} ${t('item')}`;
+    if ($('favCount')) $('favCount').textContent = String(favs.length);
+    if (!g) return;
+    if (!products.length) { g.innerHTML = `<div class="v-empty-box"><strong>${esc(t('noProducts'))}</strong><a href="/?admin=1" class="v-btn">${esc(t('add'))}</a></div>`; return; }
+    if (!list.length) {
+      g.innerHTML = `<div class="v-empty-box"><strong>${esc(t('empty'))}</strong><button type="button" class="v-btn-ghost" id="resetFiltersBtn">${esc(t('reset'))}</button></div>`;
+      $('resetFiltersBtn')?.addEventListener('click', () => { cat = 'Tümü'; onlyFav = false; qText = ''; minP = maxP = null; sortBy = 'featured'; ['searchInput', 'minPriceInput', 'maxPriceInput'].forEach((id) => { if ($(id)) $(id).value = ''; }); if ($('sortSelect')) $('sortSelect').value = 'featured'; renderChips(); renderGrid(); });
+      return;
+    }
+    g.innerHTML = list.map((p, i) => {
+      const imgs = imgsOf(p), st = Number(p.stock ?? 0), out = st <= 0, sale = Number(p.salePrice || 0), pr = Number(p.price || 0), hasSale = sale > 0 && sale < pr, link = `${location.origin}/?product=${encodeURIComponent(p.id)}`;
+      return `<article class="v-card" style="animation-delay:${Math.min(i * 45, 360)}ms"><div class="v-media" data-detail="${esc(p.id)}">${imgs[0] ? `<img src="${esc(imgs[0])}" alt="${esc(p.name)}" />` : '<span class="v-ph">VINTORA</span>'}${p.badge ? `<span class="v-badge-tag">${esc(p.badge)}</span>` : ''}<span class="v-badge-stock">${out ? t('out') : `${t('stock')}: ${st}`}</span><button type="button" class="v-fav-btn" data-fav="${esc(p.id)}">${favs.includes(p.id) ? '♥' : '♡'}</button></div><div class="v-body"><span class="v-cat">${esc(p.category || 'Koleksiyon')}${p.size ? ` · ${esc(p.size)}` : ''}</span><h3 class="v-title" data-detail="${esc(p.id)}">${esc(p.name)}</h3><div class="v-price-row"><span class="v-price">${tl(hasSale ? sale : pr)}</span>${hasSale ? `<span class="v-price-old">${tl(pr)}</span>` : ''}</div><p class="v-desc">${esc(p.description || '')}</p><div class="v-card-actions"><button type="button" class="v-btn" data-add="${esc(p.id)}" ${out ? 'disabled' : ''}>${out ? t('out') : t('addCart')}</button><button type="button" class="v-btn-ghost" data-detail="${esc(p.id)}">${t('detail')}</button>${edit ? `<div class="v-admin-row"><button type="button" class="v-btn-ghost v-full" data-edit="${esc(p.id)}">${t('edit')}</button>${i > 0 ? `<button type="button" class="v-btn-ghost" data-up="${esc(p.id)}">↑</button>` : ''}<button type="button" class="v-btn-ghost" data-share="${esc(link)}">Link</button></div>` : ''}</div></div></article>`;
+    }).join('');
+    g.querySelectorAll('[data-detail]').forEach((e) => e.addEventListener('click', (ev) => { if (!ev.target.closest('[data-fav]')) openDetail(e.dataset.detail); }));
+    g.querySelectorAll('[data-fav]').forEach((b) => b.addEventListener('click', (ev) => { ev.stopPropagation(); const id = b.dataset.fav; favs = favs.includes(id) ? favs.filter((x) => x !== id) : [...favs, id]; save(); renderGrid(); }));
+    g.querySelectorAll('[data-add]').forEach((b) => b.addEventListener('click', () => addCart(b.dataset.add)));
+    g.querySelectorAll('[data-edit]').forEach((b) => b.addEventListener('click', () => openModal(b.dataset.edit)));
+    g.querySelectorAll('[data-up]').forEach((b) => b.addEventListener('click', () => moveUp(b.dataset.up)));
+    g.querySelectorAll('[data-share]').forEach((b) => b.addEventListener('click', () => copyText(b.dataset.share)));
+  }
+    function addCart(id) {
     const p = products.find((x) => x.id === id); if (!p) return;
     const max = Number(p.stock ?? 0); if (max <= 0) return toast(t('out'));
     const ex = cart.find((c) => c.id === id), next = (ex ? ex.qty : 0) + 1;
@@ -194,11 +190,7 @@
     if (isAdmin && !pin) openPin();
     $('pinForm')?.addEventListener('submit', async (e) => {
       e.preventDefault(); const v = ($('loginPinInput')?.value || '').trim(); if (!v) return;
-      try {
-        const r = await fetch('/api/products', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'verify', pin: v }) });
-        if (!r.ok) { if ($('loginPinStatus')) $('loginPinStatus').textContent = 'PIN hatalı.'; return; }
-        pin = v; try { sessionStorage.setItem(PIN_KEY, pin); } catch {} if ($('pinModal')) $('pinModal').hidden = true; updateMode(); renderGrid(); toast(t('open'));
-      } catch { if ($('loginPinStatus')) $('loginPinStatus').textContent = 'Bağlantı hatası.'; }
+      try { const r = await fetch('/api/products', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'verify', pin: v }) }); if (!r.ok) { if ($('loginPinStatus')) $('loginPinStatus').textContent = 'PIN hatalı.'; return; } pin = v; try { sessionStorage.setItem(PIN_KEY, pin); } catch {} if ($('pinModal')) $('pinModal').hidden = true; updateMode(); renderGrid(); toast(t('open')); } catch { if ($('loginPinStatus')) $('loginPinStatus').textContent = 'Bağlantı hatası.'; }
     });
     $('whatsappOrderBtn')?.addEventListener('click', async () => {
       if (!cart.length) return toast(t('cEmpty'));
@@ -231,4 +223,4 @@
     if (!products.length) { try { products = extractList(JSON.parse(localStorage.getItem(PROD_KEY) || 'null')); } catch { products = []; } }
     save(); applyLang();
   })();
-})();                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+})();
