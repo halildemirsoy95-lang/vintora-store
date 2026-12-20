@@ -1,498 +1,285 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VINTORA | Seller Dashboard</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VINTORA | Seller Dashboard</title>
 
-  <style>
-    :root {
-      --cream: #f5f1e8;
-      --white: #fffdf8;
-      --black: #171614;
-      --brown: #80634d;
-      --muted: #888176;
-      --border: #e8e1d6;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      background: var(--cream);
-      color: var(--black);
-      font-family: Arial, sans-serif;
-    }
-
-    .layout {
-      display: flex;
-      min-height: 100vh;
-    }
-
-    .sidebar {
-      width: 250px;
-      background: var(--black);
-      color: white;
-      padding: 35px 22px;
-      flex-shrink: 0;
-    }
-
-    .logo {
-      font-family: Georgia, serif;
-      font-size: 30px;
-      letter-spacing: 4px;
-      margin-bottom: 8px;
-    }
-
-    .subtitle {
-      color: #b9ad9d;
-      font-size: 10px;
-      letter-spacing: 3px;
-      margin-bottom: 55px;
-    }
-
-    .nav-title {
-      color: #9b9184;
-      font-size: 10px;
-      letter-spacing: 2px;
-      margin: 30px 0 15px;
-    }
-
-    .nav button {
-      display: block;
-      width: 100%;
-      padding: 14px;
-      margin-bottom: 7px;
-      border: none;
-      background: transparent;
-      color: #d5cec4;
-      text-align: left;
-      cursor: pointer;
-      font-size: 13px;
-      border-radius: 4px;
-    }
-
-    .nav button.active,
-    .nav button:hover {
-      background: #39332c;
-      color: white;
-    }
-
-    .main {
-      flex: 1;
-      min-width: 0;
-      padding: 35px;
-    }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      margin-bottom: 35px;
-    }
-
-    .topbar h1 {
-      font-family: Georgia, serif;
-      font-weight: 400;
-      font-size: 30px;
-    }
-
-    .seller {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .section {
-      display: none;
-    }
-
-    .section.active {
-      display: block;
-    }
-
-    .welcome {
-      margin-bottom: 25px;
-    }
-
-    .welcome h2 {
-      font-family: Georgia, serif;
-      font-weight: 400;
-      font-size: 27px;
-      margin-bottom: 8px;
-    }
-
-    .welcome p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-bottom: 30px;
-    }
-
-    .stat-card {
-      background: var(--white);
-      padding: 25px;
-      border: 1px solid var(--border);
-    }
-
-    .stat-card span {
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: 1px;
-    }
-
-    .stat-card h3 {
-      font-family: Georgia, serif;
-      font-size: 27px;
-      font-weight: 400;
-      margin-top: 15px;
-    }
-
-    .panel {
-      background: var(--white);
-      border: 1px solid var(--border);
-      padding: 28px;
-      margin-bottom: 22px;
-    }
-
-    .panel h2 {
-      font-family: Georgia, serif;
-      font-size: 23px;
-      font-weight: 400;
-      margin-bottom: 22px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    .field {
-      margin-bottom: 18px;
-    }
-
-    .field.full {
-      grid-column: 1 / -1;
-    }
-
-    label {
-      display: block;
-      font-size: 11px;
-      letter-spacing: 1px;
-      margin-bottom: 9px;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 14px;
-      border: 1px solid var(--border);
-      background: white;
-      outline: none;
-      font: inherit;
-      font-size: 13px;
-    }
-
-    textarea {
-      min-height: 110px;
-      resize: vertical;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--brown);
-    }
-
-    .primary-button {
-      background: var(--black);
-      color: white;
-      border: none;
-      padding: 15px 24px;
-      cursor: pointer;
-      font-size: 11px;
-      letter-spacing: 2px;
-    }
-
-    .primary-button:hover {
-      background: var(--brown);
-    }
-
-    .notice {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.7;
-      margin-top: 15px;
-    }
-
-    .empty {
-      padding: 35px 10px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .preview {
-      width: 130px;
-      height: 150px;
-      object-fit: cover;
-      display: none;
-      margin-top: 12px;
-      border: 1px solid var(--border);
-    }
-
-    @media(max-width: 750px) {
-      .layout {
-        display: block;
-      }
-
-      .sidebar {
-        width: 100%;
-        padding: 22px;
-      }
-
-      .subtitle {
-        margin-bottom: 20px;
-      }
-
-      .nav-title {
-        display: none;
-      }
-
-      .nav {
-        display: flex;
-        gap: 5px;
-        overflow-x: auto;
-      }
-
-      .nav button {
-        width: auto;
-        white-space: nowrap;
-        padding: 12px;
-      }
-
-      .main {
-        padding: 22px 15px;
-      }
-
-      .stats {
-        grid-template-columns: 1fr;
-      }
-
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .field.full {
-        grid-column: auto;
-      }
-
-      .topbar h1 {
-        font-size: 23px;
-      }
-    }
-  </style>
+<style>
+:root {
+  --cream:#f5f1e8;
+  --white:#fffdf8;
+  --black:#171614;
+  --brown:#80634d;
+  --muted:#888176;
+  --border:#e8e1d6;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--cream);color:var(--black);font-family:Arial,sans-serif}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:250px;background:var(--black);color:white;padding:35px 22px;flex-shrink:0}
+.logo{font-family:Georgia,serif;font-size:30px;letter-spacing:4px;margin-bottom:8px}
+.subtitle{color:#b9ad9d;font-size:10px;letter-spacing:3px;margin-bottom:55px}
+.nav-title{color:#9b9184;font-size:10px;letter-spacing:2px;margin:30px 0 15px}
+.nav button{display:block;width:100%;padding:14px;margin-bottom:7px;border:none;background:transparent;color:#d5cec4;text-align:left;cursor:pointer;font-size:13px;border-radius:4px}
+.nav button.active,.nav button:hover{background:#39332c;color:white}
+.main{flex:1;min-width:0;padding:35px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:35px}
+.topbar h1{font-family:Georgia,serif;font-weight:400;font-size:30px}
+.seller{font-size:12px;color:var(--muted)}
+.section{display:none}
+.section.active{display:block}
+.welcome{margin-bottom:25px}
+.welcome h2{font-family:Georgia,serif;font-weight:400;font-size:27px;margin-bottom:8px}
+.welcome p{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:30px}
+.stat-card{background:var(--white);padding:25px;border:1px solid var(--border)}
+.stat-card span{color:var(--muted);font-size:11px;letter-spacing:1px}
+.stat-card h3{font-family:Georgia,serif;font-size:27px;font-weight:400;margin-top:15px}
+.panel{background:var(--white);border:1px solid var(--border);padding:28px;margin-bottom:22px}
+.panel h2{font-family:Georgia,serif;font-size:23px;font-weight:400;margin-bottom:22px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{margin-bottom:18px}
+.field.full{grid-column:1/-1}
+label{display:block;font-size:11px;letter-spacing:1px;margin-bottom:9px}
+input,select,textarea{width:100%;padding:14px;border:1px solid var(--border);background:white;outline:none;font:inherit;font-size:13px}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--brown)}
+.primary-button{background:var(--black);color:white;border:none;padding:15px 24px;cursor:pointer;font-size:11px;letter-spacing:2px}
+.primary-button:hover{background:var(--brown)}
+.notice{color:var(--muted);font-size:12px;line-height:1.7;margin-top:15px}
+.empty{padding:35px 10px;text-align:center;color:var(--muted);font-size:13px}
+.preview{width:130px;height:150px;object-fit:cover;display:none;margin-top:12px;border:1px solid var(--border)}
+#accessLoading{padding:50px;text-align:center;font-size:14px;color:var(--muted)}
+@media(max-width:750px){
+.layout{display:block}
+.sidebar{width:100%;padding:22px}
+.subtitle{margin-bottom:20px}
+.nav-title{display:none}
+.nav{display:flex;gap:5px;overflow-x:auto}
+.nav button{width:auto;white-space:nowrap;padding:12px}
+.main{padding:22px 15px}
+.stats{grid-template-columns:1fr}
+.form-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.topbar h1{font-size:23px}
+}
+</style>
 </head>
 
-<body>
-  <div class="layout">
+<body style="display:none">
 
-    <aside class="sidebar">
-      <div class="logo">VINTORA</div>
-      <div class="subtitle">SELLER STUDIO</div>
+<div id="accessLoading">VINTORA güvenli giriş kontrolü yapılıyor...</div>
 
-      <div class="nav-title">YÖNETİM</div>
+<div class="layout">
 
-      <nav class="nav">
-        <button class="active" data-section="dashboard">◈ Genel Bakış</button>
-        <button data-section="products">◇ Ürünlerim</button>
-        <button data-section="addProduct">＋ Ürün Ekle</button>
-        <button data-section="orders">▤ Siparişler</button>
-        <button data-section="reports">▥ Satış Raporları</button>
-      </nav>
-    </aside>
+<aside class="sidebar">
+<div class="logo">VINTORA</div>
+<div class="subtitle">SELLER STUDIO</div>
+<div class="nav-title">YÖNETİM</div>
 
-    <main class="main">
+<nav class="nav">
+<button class="active" data-section="dashboard">◈ Genel Bakış</button>
+<button data-section="products">◇ Ürünlerim</button>
+<button data-section="addProduct">＋ Ürün Ekle</button>
+<button data-section="orders">▤ Siparişler</button>
+<button data-section="reports">▥ Satış Raporları</button>
+</nav>
 
-      <header class="topbar">
-        <h1>Seller Dashboard</h1>
-        <span class="seller">VINTORA Yönetimi</span>
-      </header>
+<button id="logoutButton" class="nav button" style="margin-top:30px;color:#d5cec4;background:#39332c;border:0;padding:14px;width:100%;cursor:pointer;text-align:left">
+Çıkış Yap
+</button>
+</aside>
 
-      <section class="section active" id="dashboard">
-        <div class="welcome">
-          <h2>Hoş Geldin!</h2>
-          <p>VINTORA mağazanı buradan yönetebilirsin.</p>
-        </div>
+<main class="main">
 
-        <div class="stats">
-          <div class="stat-card">
-            <span>TOPLAM ÜRÜN</span>
-            <h3>—</h3>
-          </div>
+<header class="topbar">
+<h1>Seller Dashboard</h1>
+<span class="seller">VINTORA Yönetimi</span>
+</header>
 
-          <div class="stat-card">
-            <span>TOPLAM SİPARİŞ</span>
-            <h3>—</h3>
-          </div>
+<section class="section active" id="dashboard">
+<div class="welcome">
+<h2>Hoş Geldin!</h2>
+<p>VINTORA mağazanı buradan yönetebilirsin.</p>
+</div>
 
-          <div class="stat-card">
-            <span>TOPLAM SATIŞ</span>
-            <h3>—</h3>
-          </div>
-        </div>
+<div class="stats">
+<div class="stat-card"><span>TOPLAM ÜRÜN</span><h3>—</h3></div>
+<div class="stat-card"><span>TOPLAM SİPARİŞ</span><h3>—</h3></div>
+<div class="stat-card"><span>TOPLAM SATIŞ</span><h3>—</h3></div>
+</div>
 
-        <div class="panel">
-          <h2>Mağaza Yönetimi</h2>
-          <p class="notice">
-            Ürünlerini ekleyebilir, stoklarını düzenleyebilir
-            ve siparişlerini takip edebilirsin.
-            Bu göstergeler veritabanı bağlantısı yapıldığında
-            gerçek verilerle doldurulacak.
-          </p>
-        </div>
-      </section>
+<div class="panel">
+<h2>Mağaza Yönetimi</h2>
+<p class="notice">Ürünlerini ekleyebilir, stoklarını düzenleyebilir ve siparişlerini takip edebilirsin. Gerçek veriler sonraki aşamada bağlanacak.</p>
+</div>
+</section>
 
-      <section class="section" id="products">
-        <div class="panel">
-          <h2>Ürünlerim</h2>
-          <div class="empty">
-            Ürün listesi veritabanı bağlantısından sonra burada görünecek.
-          </div>
-        </div>
-      </section>
+<section class="section" id="products">
+<div class="panel">
+<h2>Ürünlerim</h2>
+<div class="empty">Ürün listesi veritabanı bağlantısından sonra burada görünecek.</div>
+</div>
+</section>
 
-      <section class="section" id="addProduct">
-        <div class="panel">
-          <h2>Yeni Ürün Ekle</h2>
+<section class="section" id="addProduct">
+<div class="panel">
+<h2>Yeni Ürün Ekle</h2>
 
-          <form id="productForm">
-            <div class="form-grid">
+<form id="productForm">
+<div class="form-grid">
 
-              <div class="field">
-                <label>ÜRÜN ADI</label>
-                <input type="text" placeholder="Vintage Denim Jacket" required>
-              </div>
+<div class="field">
+<label>ÜRÜN ADI</label>
+<input type="text" placeholder="Vintage Denim Jacket" required>
+</div>
 
-              <div class="field">
-                <label>FİYAT (₺)</label>
-                <input type="number" min="0" step="0.01" placeholder="899" required>
-              </div>
+<div class="field">
+<label>FİYAT (₺)</label>
+<input type="number" min="0" step="0.01" placeholder="899" required>
+</div>
 
-              <div class="field">
-                <label>KATEGORİ</label>
-                <select required>
-                  <option value="">Kategori seç</option>
-                  <option>Mont & Ceket</option>
-                  <option>Gömlek</option>
-                  <option>Tişört</option>
-                  <option>Pantolon</option>
-                  <option>Sweatshirt</option>
-                  <option>Aksesuar</option>
-                  <option>Diğer</option>
-                </select>
-              </div>
+<div class="field">
+<label>KATEGORİ</label>
+<select required>
+<option value="">Kategori seç</option>
+<option>Mont & Ceket</option>
+<option>Gömlek</option>
+<option>Tişört</option>
+<option>Pantolon</option>
+<option>Sweatshirt</option>
+<option>Aksesuar</option>
+<option>Diğer</option>
+</select>
+</div>
 
-              <div class="field">
-                <label>STOK ADEDİ</label>
-                <input type="number" min="0" placeholder="10" required>
-              </div>
+<div class="field">
+<label>STOK ADEDİ</label>
+<input type="number" min="0" placeholder="10" required>
+</div>
 
-              <div class="field">
-                <label>BEDEN</label>
-                <input type="text" placeholder="S, M, L, XL">
-              </div>
+<div class="field">
+<label>BEDEN</label>
+<input type="text" placeholder="S, M, L, XL">
+</div>
 
-              <div class="field">
-                <label>ÜRÜN FOTOĞRAFI</label>
-                <input type="file" id="productImage" accept="image/*">
-                <img id="imagePreview" class="preview" alt="Ürün önizlemesi">
-              </div>
+<div class="field">
+<label>ÜRÜN FOTOĞRAFI</label>
+<input type="file" id="productImage" accept="image/*">
+<img id="imagePreview" class="preview" alt="Ürün önizlemesi">
+</div>
 
-              <div class="field full">
-                <label>ÜRÜN AÇIKLAMASI</label>
-                <textarea placeholder="Ürün hakkında bilgi yaz..."></textarea>
-              </div>
+<div class="field full">
+<label>ÜRÜN AÇIKLAMASI</label>
+<textarea placeholder="Ürün hakkında bilgi yaz..."></textarea>
+</div>
 
-            </div>
+</div>
 
-            <button class="primary-button" type="submit">
-              ÜRÜNÜ KAYDET
-            </button>
+<button class="primary-button" type="submit">ÜRÜNÜ KAYDET</button>
+<p class="notice">Ürün kayıt sistemi henüz veritabanına bağlanmadı.</p>
+</form>
+</div>
+</section>
 
-            <p class="notice">
-              Ürün kaydetme ve fotoğraf yükleme işlemleri henüz
-              veritabanına bağlanmadı. Bu form şu an arayüz taslağıdır.
-            </p>
-          </form>
-        </div>
-      </section>
+<section class="section" id="orders">
+<div class="panel">
+<h2>Siparişler</h2>
+<div class="empty">Sipariş bağlantısı henüz yapılmadı.</div>
+</div>
+</section>
 
-      <section class="section" id="orders">
-        <div class="panel">
-          <h2>Siparişler</h2>
-          <div class="empty">
-            Henüz sipariş bağlantısı yapılmadı.
-          </div>
-        </div>
-      </section>
+<section class="section" id="reports">
+<div class="panel">
+<h2>Satış Raporları</h2>
+<div class="empty">Satış raporları bağlantıdan sonra burada gösterilecek.</div>
+</div>
+</section>
 
-      <section class="section" id="reports">
-        <div class="panel">
-          <h2>Satış Raporları</h2>
-          <div class="empty">
-            Satış raporları veritabanı bağlantısından sonra burada gösterilecek.
-          </div>
-        </div>
-      </section>
+</main>
+</div>
 
-    </main>
-  </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <script>
-    const navButtons = document.querySelectorAll("[data-section]");
-    const sections = document.querySelectorAll(".section");
+<script>
+const SUPABASE_URL = "https://agodohlornyuzjfbagff.supabase.co";
+const SUPABASE_KEY = "sb_publishable_7YRwl94e8MspGwGWN2ClKg_cAnJI9-O";
 
-    navButtons.forEach(button => {
-      button.addEventListener("click", () => {
-        navButtons.forEach(item => item.classList.remove("active"));
-        sections.forEach(section => section.classList.remove("active"));
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
-        button.classList.add("active");
+async function checkAdmin() {
+  const { data: { session }, error } =
+    await supabaseClient.auth.getSession();
 
-        const target = document.getElementById(button.dataset.section);
-        if (target) target.classList.add("active");
-      });
-    });
+  if (error || !session) {
+    window.location.replace("/account.html");
+    return;
+  }
 
-    const imageInput = document.getElementById("productImage");
-    const preview = document.getElementById("imagePreview");
+  const { data: profile, error: profileError } =
+    await supabaseClient
+      .from("profiles")
+      .select("role")
+      .eq("id", session.user.id)
+      .single();
 
-    imageInput.addEventListener("change", () => {
-      const file = imageInput.files[0];
+  if (profileError || !profile || profile.role !== "admin") {
+    alert("Bu sayfaya erişim yetkiniz yok.");
+    await supabaseClient.auth.signOut();
+    window.location.replace("/account.html");
+    return;
+  }
 
-      if (!file) {
-        preview.style.display = "none";
-        preview.removeAttribute("src");
-        return;
-      }
+  document.getElementById("accessLoading").style.display = "none";
+  document.body.style.display = "block";
+}
 
-      preview.src = URL.createObjectURL(file);
-      preview.style.display = "block";
-    });
+checkAdmin();
 
-    document.getElementById("productForm")
-      .addEventListener("submit", event => {
-        event.preventDefault();
-        alert("Ürün kayıt sistemi henüz bağlanmadı. Bir sonraki aşamada etkinleştireceğiz.");
-      });
-  </script>
+const navButtons = document.querySelectorAll("[data-section]");
+const sections = document.querySelectorAll(".section");
+
+navButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    navButtons.forEach(item => item.classList.remove("active"));
+    sections.forEach(section => section.classList.remove("active"));
+    button.classList.add("active");
+
+    const target = document.getElementById(button.dataset.section);
+    if (target) target.classList.add("active");
+  });
+});
+
+const imageInput = document.getElementById("productImage");
+const preview = document.getElementById("imagePreview");
+
+imageInput.addEventListener("change", () => {
+  const file = imageInput.files[0];
+
+  if (!file) {
+    preview.style.display = "none";
+    preview.removeAttribute("src");
+    return;
+  }
+
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+});
+
+document.getElementById("productForm").addEventListener("submit", event => {
+  event.preventDefault();
+  alert("Ürün kayıt sistemi henüz bağlanmadı.");
+});
+
+document.getElementById("logoutButton").addEventListener("click", async () => {
+  await supabaseClient.auth.signOut();
+  window.location.href = "/account.html";
+});
+</script>
+
 </body>
 </html>
