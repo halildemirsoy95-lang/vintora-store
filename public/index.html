@@ -1,213 +1,176 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VINTORA — Seçkin Koleksiyon</title>
-  <link rel="stylesheet" href="/styles.css" />
-</head>
-<body>
-  <div id="scrollBar" class="v-scroll-bar" aria-hidden="true"></div>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f1e8">
+  <meta name="description" content="VINTORA - From the past, for today. Özenle seçilmiş vintage moda koleksiyonu.">
 
-    <div class="v-announce">
-    <span></span>
-    <span id="announceMode">Müşteri Vitrini</span>
+  <title>VINTORA | Vintage Store</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+  <div class="announcement">
+    FROM THE PAST, FOR TODAY.
+    <span>JI BORÎ, JI BO ÎRO.</span>
   </div>
 
-  <header class="v-top">
-    <a href="/" class="v-brand" aria-label="VINTORA Ana Sayfa">
-      <img id="brandLogoImg" src="/logo.png" alt="VINTORA" class="v-logo-img" onerror="this.style.display='none'" />
-      <span id="brandLogoFallback" class="v-logo-mark" aria-hidden="true">
-        <svg viewBox="0 0 36 36" width="28" height="28" fill="none">
-          <defs>
-            <linearGradient id="vintoraSun" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#ff6b2b" />
-              <stop offset="100%" stop-color="#b83b2a" />
-            </linearGradient>
-          </defs>
-          <circle cx="18" cy="18" r="15" fill="url(#vintoraSun)" opacity="0.14" />
-          <circle cx="18" cy="18" r="6.2" stroke="url(#vintoraSun)" stroke-width="2.1" />
-          <path d="M18 3.5v4M18 28.5v4M3.5 18h4M28.5 18h4M7.7 7.7l2.9 2.9M25.4 25.4l2.9 2.9M28.3 7.7l-2.9 2.9M10.6 25.4l-2.9 2.9" stroke="url(#vintoraSun)" stroke-width="1.9" stroke-linecap="round" />
-          <path d="M13.3 14.5 18 24.5l4.7-10" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </span>
-      <span class="v-logo-text">VINTORA</span>
+  <header class="header">
+    <button class="menu-button" id="menuButton" aria-label="Menüyü aç">☰</button>
+
+    <a href="/" class="brand">
+      <span class="brand-symbol">V</span>
+      <span class="brand-name">VINTORA</span>
+      <span class="brand-caption">VINTAGE COLLECTION</span>
     </a>
 
-    <div class="v-search-wrap">
-      <input id="searchInput" type="search" placeholder="Ürün, kategori veya parça ara..." />
-    </div>
+    <nav class="desktop-nav">
+      <a href="#home" data-i18n="home">Ana Sayfa</a>
+      <a href="#shop" data-i18n="shop">Mağaza</a>
+      <a href="#categories" data-i18n="categories">Kategoriler</a>
+      <a href="#about" data-i18n="about">Hakkımızda</a>
+      <a href="#contact" data-i18n="contact">İletişim</a>
+    </nav>
 
-    <div class="v-top-actions">      <div class="v-lang-switch" role="group" aria-label="Dil seçimi">
-        <button type="button" class="v-lang-btn active" data-lang="tr">TR</button>
-        <button type="button" class="v-lang-btn" data-lang="en">EN</button>
-        <button type="button" class="v-lang-btn" data-lang="ku">KU</button>
-      </div>
-      <button id="copyCustomerLinkBtn" type="button" class="v-btn-ghost" hidden>Müşteri Linki</button>
-      <button id="openAddProductBtn" type="button" class="v-btn" hidden>+ Ürün Ekle</button>
-      <button id="exportJsonBtn" type="button" class="v-btn-ghost" hidden>JSON İndir</button>
-      <label id="importJsonLabel" class="v-btn-ghost" hidden>
-        JSON Yükle <input id="importJsonInput" type="file" accept="application/json,.json" hidden />
-      </label>
-      <button id="lockAdminBtn" type="button" class="v-btn-ghost" hidden>Kilitle</button>
-      <button id="openFavBtn" type="button" class="v-btn-ghost">Favori (<span id="favCount">0</span>)</button>
-      <button id="openCartBtn" type="button" class="v-btn">Sepet (<span id="cartCount">0</span>)</button>
-      <a id="adminSwitchLink" href="/?admin=1" class="v-btn-ghost">Panel</a>
+    <div class="header-actions">
+      <select id="languageSelect" aria-label="Language">
+        <option value="tr">TR</option>
+        <option value="en">EN</option>
+        <option value="ku">KU</option>
+      </select>
+
+      <button id="searchButton" aria-label="Ara">⌕</button>
+      <button id="favoritesButton" aria-label="Favoriler">♡</button>
+      <button id="cartButton" aria-label="Sepet">
+        ♧ <span id="cartCount">0</span>
+      </button>
     </div>
   </header>
 
-  <section class="v-hero">
-    <div class="v-hero-inner">
-      <span class="v-kicker">VINTORA ARCHIVE</span>
-      <h1>FROM THE PAST, FOR TODAY.</h1>
-      <p class="v-sub">JI BORÎ, JI BO ÎRO · Kürasyonlu parça, net stok, hızlı yönlendirme.</p>
-      <div class="v-hero-cta">
-        <a href="#catalogSection" class="v-btn">Koleksiyonu İncele</a>
-        <span id="modeBadge" class="v-mode-badge">Müşteri Vitrini</span>
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="#home" data-i18n="home">Ana Sayfa</a>
+    <a href="#shop" data-i18n="shop">Mağaza</a>
+    <a href="#categories" data-i18n="categories">Kategoriler</a>
+    <a href="#about" data-i18n="about">Hakkımızda</a>
+    <a href="#contact" data-i18n="contact">İletişim</a>
+  </nav>
+
+  <main>
+
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">TIMELESS STYLE · UNIQUE FINDS</p>
+
+        <h1>
+          The beauty<br>
+          of <em>the past.</em>
+        </h1>
+
+        <p class="hero-description">
+          Geçmişin ruhunu bugünün tarzıyla keşfet.
+          Her parça kendine özgü bir hikâye taşır.
+        </p>
+
+        <a href="#shop" class="primary-button" data-i18n="shop">
+          Koleksiyonu Keşfet
+        </a>
       </div>
-    </div>
-    <div class="v-trust-strip">
-      <div><strong>Orijinal Seçki</strong><span>Tekil &amp; sınırlı stok</span></div>
-      <div><strong>Şeffaf Fiyat</strong><span>Anlık TL görünümü</span></div>
-      <div><strong>Paylaşılabilir Link</strong><span>Ürün bazlı müşteri URL</span></div>
-      <div><strong>Satıcı Kontrolü</strong><span>PIN korumalı yönetim</span></div>
-    </div>
-  </section>
 
-  <main id="catalogSection" class="v-wrap">
-    <div id="shareBar" class="v-share-bar" hidden>
-      <input id="customerLinkInput" type="text" readonly />
-      <button id="copyCustomerLinkInlineBtn" type="button" class="v-btn">Kopyala</button>
-    </div>
-
-    <div class="v-toolbar">
-      <div id="categoryChips" class="v-chips"></div>
-      <div class="v-sort-wrap">
-        <input id="minPriceInput" type="number" min="0" step="1" placeholder="Min TL" aria-label="Minimum fiyat" />
-        <input id="maxPriceInput" type="number" min="0" step="1" placeholder="Max TL" aria-label="Maksimum fiyat" />
-        <select id="sortSelect" aria-label="Sıralama">
-          <option value="featured">Önerilen</option>
-          <option value="price-asc">Fiyat: Düşükten Yükseğe</option>
-          <option value="price-desc">Fiyat: Yüksekten Düşüğe</option>
-          <option value="stock-desc">Stok: Çoktan Aza</option>
-        </select>
-        <span id="prodCount" class="v-count">0 ürün</span>
+      <div class="hero-image">
+        <img
+          src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=85"
+          alt="Vintage moda koleksiyonu"
+        >
+        <span class="image-label">VINTORA ARCHIVE — 001</span>
       </div>
-    </div>
+    </section>
 
-    <div id="productsGrid" class="v-grid"></div>
+    <section class="categories-section" id="categories">
+      <div class="section-heading">
+        <p class="eyebrow">CURATED FOR YOU</p>
+        <h2>Discover Our World</h2>
+      </div>
+
+      <div class="category-grid">
+        <a href="#shop" class="category-card">
+          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=80" alt="Vintage giyim">
+          <span>VINTAGE CLOTHING</span>
+        </a>
+
+        <a href="#shop" class="category-card">
+          <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=700&q=80" alt="Vintage çantalar">
+          <span>ACCESSORIES</span>
+        </a>
+
+        <a href="#shop" class="category-card">
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=700&q=80" alt="Vintage kombinler">
+          <span>RARE FINDS</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="products-section" id="shop">
+      <div class="section-heading">
+        <p class="eyebrow">THE VINTORA SELECTION</p>
+        <h2 data-i18n="newArrivals">Yeni Gelenler</h2>
+        <p>Carefully selected. Individually unique.</p>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <p class="loading-message">Koleksiyon yükleniyor...</p>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <p class="eyebrow">OUR PHILOSOPHY</p>
+      <h2>From the past,<br><em>for today.</em></h2>
+      <p>
+        VINTORA, geçmişin zamansız parçalarını
+        bugünün modasıyla buluşturmak için doğdu.
+        Her parça farklı, her hikâye özel.
+      </p>
+    </section>
+
+    <section class="newsletter-section">
+      <p class="eyebrow">STAY IN THE LOOP</p>
+      <h2>Be part of our story.</h2>
+
+      <form id="newsletterForm">
+        <input type="email" placeholder="E-posta adresiniz" required>
+        <button type="submit">Abone Ol</button>
+      </form>
+      <p id="newsletterMessage"></p>
+    </section>
+
   </main>
 
-  <footer class="v-footer">
-    <div class="v-footer-inner">
-      <div>
-        <strong>VINTORA</strong>
-        <p>Kürasyonlu seçki · Havale/EFT &amp; WhatsApp sipariş hattı</p>
-      </div>
-      <div class="v-footer-meta">
-        <span>WhatsApp: 0541 828 05 60</span>
-        <span>IBAN: TR49 0001 0090 1081 1617 3050 04 (Halil Demirsoy)</span>
-        <a href="https://www.shopier.com/vintoraa" target="_blank" rel="noopener">Shopier</a>
-      </div>
+  <footer id="contact">
+    <a href="#home" class="footer-brand">VINTORA</a>
+    <p>FROM THE PAST, FOR TODAY.</p>
+
+    <div class="footer-links">
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
     </div>
+
+    <p class="copyright">
+      © <span id="currentYear"></span> VINTORA. All rights reserved.
+    </p>
   </footer>
 
-  <div id="detailModal" class="v-modal" hidden>
-    <div class="v-box v-box-wide">
-      <div class="v-box-top">
-        <h3 id="detailTitle">Ürün Detayı</h3>
-        <button id="closeDetailBtn" type="button" aria-label="Kapat">✕</button>
-      </div>
-      <div id="detailBody" class="v-detail-grid"></div>
-    </div>
-  </div>
+  <div id="toast" class="toast" role="status"></div>
 
-  <aside id="cartDrawer" class="v-drawer" hidden>
-    <div class="v-drawer-panel">
-      <div class="v-box-top">
-        <h3>Sepetim</h3>
-        <button id="closeCartBtn" type="button" aria-label="Kapat">✕</button>
-      </div>
-      <div id="cartItems" class="v-cart-items"></div>
-      <div class="v-cart-footer">
-        <div class="v-cart-total">
-          <span>Ara Toplam</span>
-          <strong id="cartTotal">0 TL</strong>
-        </div>
+  <script src="/language.js" defer></script>
+  <script src="/app.js" defer></script>
 
-        <input id="buyerNameInput" type="text" placeholder="Ad Soyad (opsiyonel)" />
-        <input id="buyerNoteInput" type="text" placeholder="Beden / adres notu (opsiyonel)" />
-
-        <div class="v-iban-card">
-          <div class="v-iban-head">
-            <span>Havale / EFT IBAN</span>
-            <button id="copyIbanBtn" type="button" class="v-btn-ghost">Kopyala</button>
-          </div>
-          <strong id="ibanHolder">Hesap Sahibi: Halil Demirsoy</strong>
-          <code id="ibanValue">TR49 0001 0090 1081 1617 3050 04</code>
-          <small>Açıklamaya ad-soyad ve ürün adını yazmayı unutmayın.</small>
-        </div>
-
-        <button id="copyOrderSummaryBtn" type="button" class="v-btn-ghost v-full">Sipariş Özetini Kopyala</button>
-        <button id="whatsappOrderBtn" type="button" class="v-btn v-full">WhatsApp ile Sipariş Oluştur</button>
-        <a id="shopierCheckoutLink" href="https://www.shopier.com/vintoraa" target="_blank" rel="noopener" class="v-btn-ghost v-full v-center">Shopier Mağazasına Git</a>
-      </div>
-    </div>
-  </aside>
-
-  <div id="pinModal" class="v-modal" hidden>
-    <div class="v-box">
-      <div class="v-box-top">
-        <h3>Satıcı Paneli Girişi</h3>
-        <button id="closePinModalBtn" type="button" aria-label="Kapat">✕</button>
-      </div>
-      <form id="pinForm" class="v-form">
-        <label>Yönetici PIN Kodu
-          <input id="loginPinInput" type="password" required placeholder="PIN girin" />
-        </label>
-        <button type="submit" class="v-btn">Panele Gir</button>
-        <p id="loginPinStatus" class="v-status"></p>
-      </form>
-    </div>
-  </div>
-
-  <div id="productModal" class="v-modal" hidden>
-    <div class="v-box">
-      <div class="v-box-top">
-        <h3 id="productModalTitle">Yeni Ürün Ekle</h3>
-        <button id="closeProductModalBtn" type="button" aria-label="Kapat">✕</button>
-      </div>
-      <form id="productForm" class="v-form">
-        <input type="hidden" id="prodId" />
-        <label>Ürün Adı <input id="prodName" type="text" required /></label>
-        <div class="v-2col">
-          <label>Fiyat (TL) <input id="prodPrice" type="number" min="0" step="1" required /></label>
-          <label>İndirimli Fiyat (TL, opsiyonel) <input id="prodSalePrice" type="number" min="0" step="1" /></label>
-        </div>
-        <div class="v-2col">
-          <label>Stok <input id="prodStock" type="number" min="0" step="1" value="1" /></label>
-          <label>Etiket <input id="prodBadge" type="text" placeholder="Yeni / Son 1 Adet" /></label>
-        </div>
-        <div class="v-2col">
-          <label>Kategori <input id="prodCategory" type="text" value="Koleksiyon" /></label>
-          <label>Beden / Varyant <input id="prodSize" type="text" placeholder="Standart / M-L" /></label>
-        </div>
-        <label>Açıklama <textarea id="prodDesc" rows="3"></textarea></label>
-        <label>Fotoğraf Yükle (Çoklu) <input id="prodFile" type="file" accept="image/*" multiple /></label>
-        <label>Görsel URL'leri (virgül veya satırla) <textarea id="prodImageUrl" rows="2" placeholder="https://..."></textarea></label>
-        <div id="prodPreviewList" class="v-prev-list"></div>
-        <label>Shopier Linki <input id="prodCheckout" type="url" value="https://www.shopier.com/vintoraa" /></label>
-        <div class="v-actions">
-          <button type="submit" class="v-btn">Kaydet</button>
-          <button type="button" id="moveUpBtn" class="v-btn-ghost" hidden>Yukarı Taşı</button>
-          <button type="button" id="deleteProductBtn" class="v-del" hidden>Sil</button>
-        </div>
-        <p id="prodStatus" class="v-status"></p>
-      </form>
-    </div>
-  </div>
-
-  <div id="toast" class="v-toast" hidden></div>
-  <script src="/app.js"></script>
 </body>
 </html>
