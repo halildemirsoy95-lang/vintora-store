@@ -1,14 +1,15 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f5f1e8">
-<title>VINTORA | Seller Dashboard</title>
+<title>VINTORA | Seller Studio</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root{
+:root {
   --cream:#f5f1e8;
   --white:#fffdf8;
   --black:#171614;
@@ -18,84 +19,81 @@
   --green:#456b4d;
   --red:#a34d42;
 }
-*{margin:0;padding:0;box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--cream);color:var(--black);font-family:Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+#accessLoading{padding:60px 20px;text-align:center;color:var(--muted)}
 .layout{display:none;min-height:100vh}
 .layout.ready{display:flex}
-.sidebar{width:250px;background:var(--black);color:white;padding:35px 22px;flex-shrink:0}
-.logo{font-family:Georgia,serif;font-size:30px;letter-spacing:4px;margin-bottom:8px}
-.subtitle{color:#b9ad9d;font-size:10px;letter-spacing:3px;margin-bottom:55px}
-.nav-title{color:#9b9184;font-size:10px;letter-spacing:2px;margin:30px 0 15px}
-.nav button{display:block;width:100%;padding:14px;margin-bottom:7px;border:none;background:transparent;color:#d5cec4;text-align:left;cursor:pointer;font-size:13px;border-radius:4px}
-.nav button.active,.nav button:hover{background:#39332c;color:white}
-.logout{margin-top:30px;color:#d5cec4;background:#39332c;border:0;padding:14px;width:100%;cursor:pointer;text-align:left}
+.sidebar{width:250px;background:var(--black);color:white;padding:30px 22px;flex-shrink:0}
+.logo{font-family:Georgia,serif;font-size:30px;letter-spacing:4px}
+.subtitle{color:#b9ad9d;font-size:10px;letter-spacing:3px;margin:8px 0 45px}
+.nav-title{color:#9b9184;font-size:10px;letter-spacing:2px;margin-bottom:15px}
+.nav button,.logout{display:block;width:100%;padding:14px;margin-bottom:7px;border:0;background:transparent;color:#d5cec4;text-align:left;font-size:13px;border-radius:4px}
+.nav button.active,.nav button:hover,.logout:hover{background:#39332c;color:white}
+.logout{margin-top:30px;background:#39332c}
 .main{flex:1;min-width:0;padding:35px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:35px}
-.topbar h1{font-family:Georgia,serif;font-weight:400;font-size:30px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}
+.topbar h1{font-family:Georgia,serif;font-size:30px;font-weight:400}
 .seller{font-size:12px;color:var(--muted)}
 .section{display:none}
 .section.active{display:block}
-.welcome{margin-bottom:25px}
-.welcome h2{font-family:Georgia,serif;font-weight:400;font-size:27px;margin-bottom:8px}
-.welcome p{color:var(--muted);font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:30px}
-.stat-card{background:var(--white);padding:25px;border:1px solid var(--border)}
-.stat-card span{color:var(--muted);font-size:11px;letter-spacing:1px}
-.stat-card h3{font-family:Georgia,serif;font-size:27px;font-weight:400;margin-top:15px}
-.panel{background:var(--white);border:1px solid var(--border);padding:28px;margin-bottom:22px}
-.panel h2{font-family:Georgia,serif;font-size:23px;font-weight:400;margin-bottom:22px}
+.welcome,.panel,.stat-card{background:var(--white);border:1px solid var(--border);padding:25px;margin-bottom:20px}
+.welcome h2,.panel h2{font-family:Georgia,serif;font-weight:400;margin-bottom:12px}
+.welcome p,.notice{font-size:13px;color:var(--muted);line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:20px}
+.stat-card span{font-size:10px;letter-spacing:1px;color:var(--muted)}
+.stat-card h3{font-size:28px;margin-top:12px;font-weight:400}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.toolbar input{max-width:280px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.field{margin-bottom:18px}
+.field{margin-bottom:5px}
 .field.full{grid-column:1/-1}
 label{display:block;font-size:11px;letter-spacing:1px;margin-bottom:9px}
-input,select,textarea{width:100%;padding:14px;border:1px solid var(--border);background:white;outline:none;font:inherit;font-size:13px;border-radius:2px}
-textarea{min-height:110px;resize:vertical}
+input,select,textarea{width:100%;padding:14px;border:1px solid var(--border);background:white;outline:none;font-size:13px;border-radius:2px}
 input:focus,select:focus,textarea:focus{border-color:var(--brown)}
-.primary-button,.secondary-button,.danger-button,.small-button{
-  border:0;padding:13px 18px;cursor:pointer;font-size:11px;letter-spacing:1px
-}
+textarea{min-height:110px;resize:vertical}
+.primary-button,.secondary-button,.danger-button,.small-button{border:0;padding:13px 18px;font-size:11px;letter-spacing:1px}
 .primary-button{background:var(--black);color:white}
 .primary-button:hover{background:var(--brown)}
 .secondary-button{background:#e8e1d6;color:var(--black)}
 .danger-button{background:#f3e4e0;color:var(--red)}
 .small-button{padding:9px 11px;margin:3px}
-.notice{color:var(--muted);font-size:12px;line-height:1.7;margin-top:15px}
-.empty{padding:35px 10px;text-align:center;color:var(--muted);font-size:13px}
+button:disabled{opacity:.55;cursor:not-allowed}
 .preview{width:130px;height:150px;object-fit:cover;display:none;margin-top:12px;border:1px solid var(--border)}
 .status{font-size:12px;margin-top:14px;line-height:1.6}
 .status.error{color:var(--red)}
 .status.success{color:var(--green)}
+.notice{margin-top:12px}
 .product-list{display:grid;gap:12px}
 .product-item{display:grid;grid-template-columns:85px 1fr auto;align-items:center;gap:17px;padding:14px;border:1px solid var(--border);background:white}
 .product-item img{width:85px;height:100px;object-fit:cover;background:var(--cream)}
 .product-info h3{font-family:Georgia,serif;font-size:17px;font-weight:400;margin-bottom:7px}
-.product-info p{font-size:12px;color:var(--muted);line-height:1.7}
+.product-info p{font-size:12px;color:var(--muted);line-height:1.8}
 .product-actions{display:flex;flex-wrap:wrap;justify-content:flex-end}
 .tag{display:inline-block;font-size:10px;padding:5px 8px;background:#eee8dc;margin-top:5px}
 .tag.active{background:#e4eee3;color:var(--green)}
 .tag.inactive{background:#f3e4e0;color:var(--red)}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
-.toolbar input{max-width:280px}
-#accessLoading{padding:50px;text-align:center;font-size:14px;color:var(--muted)}
-button:disabled{opacity:.55;cursor:not-allowed}
+.empty{padding:30px;text-align:center;color:var(--muted);font-size:13px}
 @media(max-width:750px){
-  .layout.ready{display:block}
-  .sidebar{width:100%;padding:22px}
-  .subtitle{margin-bottom:20px}
-  .nav-title{display:none}
-  .nav{display:flex;gap:5px;overflow-x:auto}
-  .nav button{width:auto;white-space:nowrap;padding:12px}
-  .main{padding:22px 15px}
-  .stats{grid-template-columns:1fr}
-  .form-grid{grid-template-columns:1fr}
-  .field.full{grid-column:auto}
-  .topbar h1{font-size:23px}
-  .product-item{grid-template-columns:65px 1fr}
-  .product-item img{width:65px;height:80px}
-  .product-actions{grid-column:1/-1;justify-content:flex-start}
-  .toolbar{align-items:stretch;flex-direction:column}
-  .toolbar input{max-width:none}
-  .panel{padding:19px}
+.layout.ready{display:block}
+.sidebar{width:100%;padding:22px}
+.subtitle{margin-bottom:20px}
+.nav-title{display:none}
+.nav{display:flex;gap:5px;overflow-x:auto}
+.nav button{width:auto;white-space:nowrap;padding:12px}
+.main{padding:22px 15px}
+.stats{grid-template-columns:1fr}
+.form-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.topbar h1{font-size:23px}
+.product-item{grid-template-columns:65px 1fr}
+.product-item img{width:65px;height:80px}
+.product-actions{grid-column:1/-1;justify-content:flex-start}
+.toolbar{align-items:stretch;flex-direction:column}
+.toolbar input{max-width:none}
+.panel{padding:19px}
 }
 </style>
 </head>
@@ -249,8 +247,6 @@ button:disabled{opacity:.55;cursor:not-allowed}
 </main>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
 const SUPABASE_URL = "https://agodohlornyuzjfbagff.supabase.co";
 const SUPABASE_KEY = "sb_publishable_7YRwl94e8MspGwGWN2ClKg_cAnJI9-O";
@@ -265,6 +261,16 @@ let currentUser = null;
 let currentImageUrl = "";
 
 const $ = id => document.getElementById(id);
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
 
 function showStatus(message, type = "") {
   $("formStatus").textContent = message;
@@ -287,7 +293,7 @@ async function checkAdmin() {
       await supabaseClient
         .from("profiles")
         .select("role")
-        .eq("id", session.user.id)
+        .eq("id", currentUser.id)
         .single();
 
     if (profileError || !profile || profile.role !== "admin") {
@@ -350,23 +356,11 @@ async function loadProducts() {
   }
 
   products = data || [];
-
   updateStats();
   renderProducts();
 }
 
-// Güvenli metin gösterimi
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  })[char]);
-}
-
-// Ürün istatistikleri
+// İstatistikler
 function updateStats() {
   $("totalProducts").textContent = products.length;
 
@@ -378,12 +372,16 @@ function updateStats() {
       total + Number(product.stock || 0), 0);
 }
 
-// Ürünleri ekranda göster
+// Ürünleri göster
 function renderProducts() {
-  const search = $("searchProducts").value.trim().toLocaleLowerCase("tr");
+  const search = $("searchProducts").value
+    .trim()
+    .toLocaleLowerCase("tr");
 
   const filtered = products.filter(product =>
-    String(product.name || "").toLocaleLowerCase("tr").includes(search)
+    String(product.name || "")
+      .toLocaleLowerCase("tr")
+      .includes(search)
   );
 
   if (!filtered.length) {
@@ -463,6 +461,7 @@ $("productImage").addEventListener("change", () => {
 // Fotoğraf yükle
 async function uploadImage(file) {
   const extension = file.name.split(".").pop().toLowerCase();
+
   const fileName =
     currentUser.id + "/" + crypto.randomUUID() + "." + extension;
 
@@ -568,12 +567,12 @@ $("productForm").addEventListener("submit", async event => {
 
     resetForm();
     await loadProducts();
-
     document.querySelector('[data-section="products"]').click();
 
   } catch (error) {
     console.error(error);
     showStatus("İşlem başarısız: " + error.message, "error");
+
   } finally {
     saveButton.disabled = false;
     saveButton.textContent = $("editProductId").value
@@ -609,7 +608,6 @@ window.editProduct = function(id) {
   $("cancelEditButton").style.display = "inline-block";
 
   showStatus("");
-
   document.querySelector('[data-section="addProduct"]').click();
 };
 
