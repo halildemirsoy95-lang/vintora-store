@@ -1,25 +1,15 @@
 (() => {
-  const PROD_KEY = 'vintora_products_v1';
-  const CART_KEY = 'vintora_cart_v1';
-  const FAV_KEY = 'vintora_fav_v1';
-  const PIN_KEY = 'vintora_admin_pin_v1';
-  const LANG_KEY = 'vintora_lang_v1';
-  const WA_PHONE = '905418280560';
-  const IBAN_OWNER = 'Halil Demirsoy';
-  const IBAN_NO = 'TR49 0001 0090 1081 1617 3050 04';
-  const SHOPIER_URL = 'https://www.shopier.com/vintoraa';
-
+  const PROD_KEY = 'vintora_products_v1', CART_KEY = 'vintora_cart_v1', FAV_KEY = 'vintora_fav_v1', PIN_KEY = 'vintora_admin_pin_v1', LANG_KEY = 'vintora_lang_v1';
+  const WA_PHONE = '905418280560', IBAN_OWNER = 'Halil Demirsoy', IBAN_NO = 'TR49 0001 0090 1081 1617 3050 04', SHOPIER_URL = 'https://www.shopier.com/vintoraa';
   const I18N = {
     tr: { ann: 'Ücretsiz Kargo Seçenekleri · Güvenli Alışveriş', cMode: 'Müşteri Vitrini', sMode: 'Satıcı Modu', locked: 'Panel Kilitli — PIN Gerekli', open: 'Yönetici Paneli (Açık)', search: 'Ürün, kategori veya parça ara...', fav: 'Favori', cart: 'Sepet', panel: 'Panel', store: 'Vitrin', add: '+ Ürün Ekle', link: 'Müşteri Linki', lock: 'Kilitle', kicker: 'VINTORA ARCHIVE', h1: 'FROM THE PAST, FOR TODAY.', sub: 'JI BORÎ, JI BO ÎRO · Kürasyonlu parça, net stok, hızlı yönlendirme.', cta: 'Koleksiyonu İncele', all: 'Tümü', sort: ['Önerilen', 'Fiyat: Düşükten Yükseğe', 'Fiyat: Yüksekten Düşüğe', 'Stok: Çoktan Aza'], item: 'ürün', empty: 'Filtreye uygun ürün bulunamadı.', reset: 'Filtreleri Sıfırla', noProducts: 'Henüz yayınlanmış ürün bulunamadı.', out: 'Tükendi', stock: 'Stok', addCart: 'Sepete Ekle', detail: 'Detay', edit: 'Düzenle', cTitle: 'Sepetim', cEmpty: 'Sepetiniz boş.', subtot: 'Ara Toplam', name: 'Ad Soyad (opsiyonel)', note: 'Beden / adres notu (opsiyonel)', ibanT: 'Havale / EFT IBAN', copy: 'Kopyala', owner: 'Hesap Sahibi', ibanN: 'Açıklamaya ad-soyad ve ürün adını yazın.', sum: 'Sipariş Özetini Kopyala', wa: 'WhatsApp ile Sipariş Oluştur', shopier: 'Shopier Mağazasına Git', copied: 'Kopyalandı.', added: 'Sepete eklendi.', updated: 'Güncellendi.', hi: 'Merhaba VINTORA, sipariş oluşturmak istiyorum:', cust: 'Müşteri', tot: 'Toplam', nLabel: 'Not' },
     en: { ann: 'Free Shipping Options · Secure Shopping', cMode: 'Storefront', sMode: 'Seller Mode', locked: 'Panel Locked — PIN Required', open: 'Admin Panel (Unlocked)', search: 'Search product, category, or piece...', fav: 'Favorites', cart: 'Cart', panel: 'Panel', store: 'Store', add: '+ Add Product', link: 'Customer Link', lock: 'Lock', kicker: 'VINTORA ARCHIVE', h1: 'FROM THE PAST, FOR TODAY.', sub: 'JI BORÎ, JI BO ÎRO · Curated pieces, clear stock, fast checkout.', cta: 'Explore Collection', all: 'All', sort: ['Featured', 'Price: Low to High', 'Price: High to Low', 'Stock: High to Low'], item: 'items', empty: 'No products match your filter.', reset: 'Reset Filters', noProducts: 'No published products found yet.', out: 'Sold Out', stock: 'Stock', addCart: 'Add to Cart', detail: 'Details', edit: 'Edit', cTitle: 'My Cart', cEmpty: 'Your cart is empty.', subtot: 'Subtotal', name: 'Full Name (optional)', note: 'Size / address note (optional)', ibanT: 'Bank Transfer IBAN', copy: 'Copy', owner: 'Account Holder', ibanN: 'Include your full name and product name in the note.', sum: 'Copy Order Summary', wa: 'Order via WhatsApp', shopier: 'Go to Shopier Store', copied: 'Copied.', added: 'Added to cart.', updated: 'Updated.', hi: 'Hello VINTORA, I would like to place an order:', cust: 'Customer', tot: 'Total', nLabel: 'Note' },
     ku: { ann: 'Vebijarkên Şandina Belaş · Kirîna Ewle', cMode: 'Vîrîna Kiriyar', sMode: 'Moda Firoşkar', locked: 'Panel Girtî ye — PIN Pêwîst e', open: 'Panela Rêveberiyê (Vekirî)', search: 'Berhem, beş an parçeyekê bigere...', fav: 'Bijare', cart: 'Selik', panel: 'Panel', store: 'Vîrîn', add: '+ Berhemê Zêde Bike', link: 'Lînka Kiriyar', lock: 'Kilît Bike', kicker: 'VINTORA ARCHIVE', h1: 'JI BORÎ, JI BO ÎRO.', sub: 'Parçeyên hilbijartî, stoka zelal, rêvekirina bilez.', cta: 'Koleksiyonê Bibîne', all: 'Hemû', sort: ['Pêşniyarî', 'Biha: Kêm-Zêde', 'Biha: Zêde-Kêm', 'Stok: Zêde-Kêm'], item: 'berhem', empty: 'Tu berhem nehatin dîtin.', reset: 'Parzûnan Betal Bike', noProducts: 'Hêj tu berhem nehatine weşandin.', out: 'Qediya', stock: 'Stok', addCart: 'Bixe Selikê', detail: 'Hûrgilî', edit: 'Biguherîne', cTitle: 'Selika Min', cEmpty: 'Selika te vala ye.', subtot: 'Komê Binî', name: 'Nav û Paşnav', note: 'Mezinahî / navnîşan', ibanT: 'IBANa Hawaleyê', copy: 'Kopî Bike', owner: 'Xwediyê Hesabî', ibanN: 'Nav û berhemê binivîsin.', sum: 'Kurteyê Kopî Bike', wa: 'Bi WhatsAppê Siparîşê Bide', shopier: 'Biçe Dikanê Shopier', copied: 'Hat kopîkirin.', added: 'Li selikê hat zêdekirin.', updated: 'Hat nûkirin.', hi: 'Silav VINTORA, siparîş:', cust: 'Kiriyar', tot: 'Giştî', nLabel: 'Têbînî' }
   };
-
   const qP = new URLSearchParams(location.search), isAdmin = qP.get('admin') === '1', focusId = (qP.get('product') || '').trim();
   let products = [], cart = [], favs = [], cat = 'Tümü', onlyFav = false, qText = '', minP = null, maxP = null, sortBy = 'featured', editId = null, imgsBuf = [], pin = '', lang = 'tr';
   try { pin = sessionStorage.getItem(PIN_KEY) || ''; } catch {}
   try { const l = localStorage.getItem(LANG_KEY); if (I18N[l]) lang = l; } catch {}
-
   const $ = (id) => document.getElementById(id), t = (k) => (I18N[lang] && I18N[lang][k]) || I18N.tr[k] || k;
   const esc = (s) => String(s || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   const tl = (n) => `${Number(n || 0).toLocaleString('tr-TR')} TL`;
@@ -27,21 +17,20 @@
   const imgsOf = (p) => (Array.isArray(p.images) && p.images.length ? p.images.filter(Boolean) : (p.image ? [p.image] : []));
   const canEdit = () => isAdmin && Boolean(pin);
   const extractList = (d) => Array.isArray(d) ? d : (d?.products || d?.items || []);
-    function toast(m) { const e = $('toast'); if (!e) return; e.textContent = m; e.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => { e.hidden = true; }, 2200); }
+  function toast(m) { const e = $('toast'); if (!e) return; e.textContent = m; e.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => { e.hidden = true; }, 2200); }
   function save() { try { localStorage.setItem(PROD_KEY, JSON.stringify(products)); localStorage.setItem(CART_KEY, JSON.stringify(cart)); localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch {} }
   function load() { try { cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]') || []; } catch { cart = []; } try { favs = JSON.parse(localStorage.getItem(FAV_KEY) || '[]') || []; } catch { favs = []; } }
   function updateMode() {
-    ['openAddProductBtn', 'copyCustomerLinkBtn', 'shareBar', 'exportJsonBtn', 'importJsonLabel', 'lockAdminBtn'].forEach((id) => { if ($(id)) $(id).hidden = !canEdit(); });
-    if ($('modeBadge')) $('modeBadge').textContent = canEdit() ? t('open') : isAdmin ? t('locked') : t('cMode');
-    if ($('announceMode')) $('announceMode').textContent = canEdit() ? t('sMode') : t('cMode');
-    if ($('customerLinkInput')) $('customerLinkInput').value = `${location.origin}/`;
-    const sw = $('adminSwitchLink'); if (sw) { sw.textContent = isAdmin ? t('store') : t('panel'); sw.href = isAdmin ? '/' : '/?admin=1'; }
-    if ($('ibanHolder')) $('ibanHolder').textContent = `${t('owner')}: ${IBAN_OWNER}`;
-    if ($('ibanValue')) $('ibanValue').textContent = IBAN_NO;
+    ['openAddProductBtn', 'copyCustomerLinkBtn', 'shareBar', 'exportJsonBtn', 'importJsonLabel', 'lockAdminBtn'].forEach((id) => { if ($(id))$(id).hidden = !canEdit(); });
+    if ($('modeBadge'))$('modeBadge').textContent = canEdit() ? t('open') : isAdmin ? t('locked') : t('cMode');
+    if ($('announceMode'))$('announceMode').textContent = canEdit() ? t('sMode') : t('cMode');
+    if ($('customerLinkInput'))$('customerLinkInput').value = `${location.origin}/`;
+    const sw = $('adminSwitchLink'); if (sw) { sw.hidden = !isAdmin; sw.textContent = t('store'); sw.href = '/'; }
+    if ($('ibanHolder'))$('ibanHolder').textContent = `${t('owner')}: ${IBAN_OWNER}`;
+    if ($('ibanValue'))$('ibanValue').textContent = IBAN_NO;
   }
-  function openPin() { if (!$('pinModal')) return false; if ($('loginPinInput')) $('loginPinInput').value = ''; if ($('loginPinStatus')) $('loginPinStatus').textContent = ''; $('pinModal').hidden = false; return false; }
-  function lockPanel() { pin = ''; try { sessionStorage.removeItem(PIN_KEY); } catch {} updateMode(); renderGrid(); toast(t('locked')); if (isAdmin) openPin(); }
-  function applyLang() {
+  function openPin() { if (!isAdmin || !$('pinModal')) return false; if ($('loginPinInput')) $('loginPinInput').value = ''; if ($('loginPinStatus')) $('loginPinStatus').textContent = '';$('pinModal').hidden = false; return false; }
+  function lockPanel() { pin = ''; try { sessionStorage.removeItem(PIN_KEY); } catch {} updateMode(); renderGrid(); toast(t('locked')); if (isAdmin)   function applyLang() {
     document.documentElement.lang = lang;
     document.querySelectorAll('.v-lang-btn').forEach((b) => b.classList.toggle('active', b.dataset.lang === lang));
     const set = (sel, val) => { const el = document.querySelector(sel); if (el) el.textContent = val; };
@@ -81,12 +70,8 @@
     if ($('prodCount')) $('prodCount').textContent = `${list.length} ${t('item')}`;
     if ($('favCount')) $('favCount').textContent = String(favs.length);
     if (!g) return;
-    if (!products.length) { g.innerHTML = `<div class="v-empty-box"><strong>${esc(t('noProducts'))}</strong><a href="/?admin=1" class="v-btn">${esc(t('add'))}</a></div>`; return; }
-    if (!list.length) {
-      g.innerHTML = `<div class="v-empty-box"><strong>${esc(t('empty'))}</strong><button type="button" class="v-btn-ghost" id="resetFiltersBtn">${esc(t('reset'))}</button></div>`;
-      $('resetFiltersBtn')?.addEventListener('click', () => { cat = 'Tümü'; onlyFav = false; qText = ''; minP = maxP = null; sortBy = 'featured'; ['searchInput', 'minPriceInput', 'maxPriceInput'].forEach((id) => { if ($(id)) $(id).value = ''; }); if ($('sortSelect')) $('sortSelect').value = 'featured'; renderChips(); renderGrid(); });
-      return;
-    }
+    if (!products.length) { g.innerHTML = `<div class="v-empty-box"><strong>${esc(t('noProducts'))}</strong>${isAdmin ? `<a href="/?admin=1" class="v-btn">${esc(t('add'))}</a>` : ''}</div>`; return; }
+    if (!list.length) { g.innerHTML = `<div class="v-empty-box"><strong>${esc(t('empty'))}</strong><button type="button" class="v-btn-ghost" id="resetFiltersBtn">${esc(t('reset'))}</button></div>`; $('resetFiltersBtn')?.addEventListener('click', () => { cat = 'Tümü'; onlyFav = false; qText = ''; minP = maxP = null; sortBy = 'featured'; ['searchInput', 'minPriceInput', 'maxPriceInput'].forEach((id) => { if ($(id)) $(id).value = ''; }); if ($('sortSelect')) $('sortSelect').value = 'featured'; renderChips(); renderGrid(); }); return; }
     g.innerHTML = list.map((p, i) => {
       const imgs = imgsOf(p), st = Number(p.stock ?? 0), out = st <= 0, sale = Number(p.salePrice || 0), pr = Number(p.price || 0), hasSale = sale > 0 && sale < pr, link = `${location.origin}/?product=${encodeURIComponent(p.id)}`;
       return `<article class="v-card" style="animation-delay:${Math.min(i * 45, 360)}ms"><div class="v-media" data-detail="${esc(p.id)}">${imgs[0] ? `<img src="${esc(imgs[0])}" alt="${esc(p.name)}" />` : '<span class="v-ph">VINTORA</span>'}${p.badge ? `<span class="v-badge-tag">${esc(p.badge)}</span>` : ''}<span class="v-badge-stock">${out ? t('out') : `${t('stock')}: ${st}`}</span><button type="button" class="v-fav-btn" data-fav="${esc(p.id)}">${favs.includes(p.id) ? '♥' : '♡'}</button></div><div class="v-body"><span class="v-cat">${esc(p.category || 'Koleksiyon')}${p.size ? ` · ${esc(p.size)}` : ''}</span><h3 class="v-title" data-detail="${esc(p.id)}">${esc(p.name)}</h3><div class="v-price-row"><span class="v-price">${tl(hasSale ? sale : pr)}</span>${hasSale ? `<span class="v-price-old">${tl(pr)}</span>` : ''}</div><p class="v-desc">${esc(p.description || '')}</p><div class="v-card-actions"><button type="button" class="v-btn" data-add="${esc(p.id)}" ${out ? 'disabled' : ''}>${out ? t('out') : t('addCart')}</button><button type="button" class="v-btn-ghost" data-detail="${esc(p.id)}">${t('detail')}</button>${edit ? `<div class="v-admin-row"><button type="button" class="v-btn-ghost v-full" data-edit="${esc(p.id)}">${t('edit')}</button>${i > 0 ? `<button type="button" class="v-btn-ghost" data-up="${esc(p.id)}">↑</button>` : ''}<button type="button" class="v-btn-ghost" data-share="${esc(link)}">Link</button></div>` : ''}</div></div></article>`;
