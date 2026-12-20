@@ -636,3 +636,168 @@ footer > p {
     font-size: 17px;
   }
 }
+
+/* =================================
+   VINTORA - PRODUCT DETAIL MODAL
+================================= */
+
+.product-card {
+  cursor: pointer;
+}
+
+.product-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.product-image img {
+  transition: transform .4s;
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.04);
+}
+
+.favorite-button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--brown);
+  font-size: 23px;
+  z-index: 2;
+}
+
+.product-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, .65);
+}
+
+.product-modal.active {
+  display: flex;
+}
+
+.product-modal-content {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  max-width: 850px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--white);
+}
+
+.product-modal-image {
+  min-height: 450px;
+  background: #eee9df;
+}
+
+.product-modal-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-modal-info {
+  padding: 45px 35px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.product-modal-info h2 {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+.product-modal-price {
+  color: var(--brown);
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.product-modal-stock {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+.product-modal-info label {
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-bottom: 9px;
+}
+
+.product-size-select,
+.product-quantity {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  background: white;
+}
+
+.product-modal-add {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  background: var(--black);
+  color: white;
+  letter-spacing: 2px;
+  font-size: 11px;
+}
+
+.product-modal-add:hover {
+  background: var(--brown);
+}
+
+.product-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  z-index: 3;
+  border: none;
+  background: var(--white);
+  font-size: 28px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+
+@media (max-width: 600px) {
+  .product-modal {
+    padding: 10px;
+  }
+
+  .product-modal-content {
+    grid-template-columns: 1fr;
+    max-height: 92vh;
+  }
+
+  .product-modal-image {
+    min-height: 260px;
+    height: 300px;
+  }
+
+  .product-modal-info {
+    padding: 25px 20px;
+  }
+
+  .product-modal-info h2 {
+    font-size: 25px;
+  }
+}
