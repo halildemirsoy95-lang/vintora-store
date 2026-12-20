@@ -3,6 +3,11 @@ const CART_KEY = 'vintora_cart_v1';
 const FAV_KEY = 'vintora_fav_v1';
 const PIN_SESSION_KEY = 'vintora_admin_pin_v1';
 const LANG_KEY = 'vintora_lang_v1';
+
+const WHATSAPP_PHONE = '905418280560';
+const IBAN_HOLDER = 'Halil Demirsoy';
+const IBAN_NUMBER = 'TR49 0001 0090 1081 1617 3050 04';
+
 const I18N = {
   tr: {
     announce: 'Ücretsiz Kargo Seçenekleri · Güvenli Alışveriş',
@@ -29,6 +34,7 @@ const I18N = {
     sortStockDesc: 'Stok: Çoktan Aza',
     itemSuffix: 'ürün',
     emptyFilter: 'Filtreye uygun ürün bulunamadı.',
+    resetFilters: 'Filtreleri Sıfırla',
     soldOut: 'Tükendi',
     stockPrefix: 'Stok',
     addToCart: 'Sepete Ekle',
@@ -78,6 +84,7 @@ const I18N = {
     sortStockDesc: 'Stock: High to Low',
     itemSuffix: 'items',
     emptyFilter: 'No products match your filter.',
+    resetFilters: 'Reset Filters',
     soldOut: 'Sold Out',
     stockPrefix: 'Stock',
     addToCart: 'Add to Cart',
@@ -127,6 +134,7 @@ const I18N = {
     sortStockDesc: 'Stok: Ji Zêde ber bi Kêm',
     itemSuffix: 'berhem',
     emptyFilter: 'Tu berhem li gorî parzûnê nehatin dîtin.',
+    resetFilters: 'Parzûnan Betal Bike',
     soldOut: 'Qediya',
     stockPrefix: 'Stok',
     addToCart: 'Bixe Selikê',
@@ -153,68 +161,6 @@ const I18N = {
   }
 };
 
-let currentLang = 'tr';
-try {
-  const savedLang = localStorage.getItem(LANG_KEY);
-  if (savedLang && I18N[savedLang]) currentLang = savedLang;
-} catch {}
-
-const t = (key) => (I18N[currentLang] && I18N[currentLang][key]) || I18N.tr[key] || key;
-
-function applyTranslations() {
-  document.documentElement.lang = currentLang === 'ku' ? 'ku' : currentLang;
-  document.querySelectorAll('.v-lang-btn').forEach((btn) => {
-    btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
-  });
-  const announceSpan = document.querySelector('.v-announce span:first-child');
-  if (announceSpan) announceSpan.textContent = t('announce');
-  if ($('searchInput')) $('searchInput').placeholder = t('search');
-  if ($('copyCustomerLinkBtn')) $('copyCustomerLinkBtn').textContent = t('customerLink');
-  if ($('openAddProductBtn')) $('openAddProductBtn').textContent = t('addProduct');
-  if ($('lockAdminBtn')) $('lockAdminBtn').textContent = t('lock');
-  const favBtn = $('openFavBtn');
-  if (favBtn) favBtn.innerHTML = `${t('fav')} (<span id="favCount">${favs.length}</span>)`;
-  const cartBtn = $('openCartBtn');
-  if (cartBtn) cartBtn.innerHTML = `${t('cart')} (<span id="cartCount">${cart.reduce((s, i) => s + i.qty, 0)}</span>)`;
-  const kicker = document.querySelector('.v-kicker');
-  if (kicker) kicker.textContent = t('kicker');
-  const h1 = document.querySelector('.v-hero h1');
-  if (h1) h1.textContent = t('heroTitle');
-  const sub = document.querySelector('.v-sub');
-  if (sub) sub.textContent = t('heroSub');
-  const cta = document.querySelector('.v-hero-cta .v-btn');
-  if (cta) cta.textContent = t('cta');
-  const sortEl = $('sortSelect');
-  if (sortEl && sortEl.options.length >= 4) {
-    sortEl.options[0].textContent = t('sortFeatured');
-    sortEl.options[1].textContent = t('sortPriceAsc');
-    sortEl.options[2].textContent = t('sortPriceDesc');
-    sortEl.options[3].textContent = t('sortStockDesc');
-  }
-  const cartTitle = document.querySelector('#cartDrawer .v-box-top h3');
-  if (cartTitle) cartTitle.textContent = t('cartTitle');
-  const subtotalLabel = document.querySelector('.v-cart-total span');
-  if (subtotalLabel) subtotalLabel.textContent = t('subtotal');
-  if ($('buyerNameInput')) $('buyerNameInput').placeholder = t('buyerName');
-  if ($('buyerNoteInput')) $('buyerNoteInput').placeholder = t('buyerNote');
-  const ibanTitle = document.querySelector('.v-iban-head span');
-  if (ibanTitle) ibanTitle.textContent = t('ibanTitle');
-  if ($('copyIbanBtn')) $('copyIbanBtn').textContent = t('copy');
-  if ($('ibanHolder')) $('ibanHolder').textContent = `${t('holderPrefix')}: ${IBAN_HOLDER}`;
-  const ibanNote = document.querySelector('.v-iban-card small');
-  if (ibanNote) ibanNote.textContent = t('ibanNote');
-  if ($('copyOrderSummaryBtn')) $('copyOrderSummaryBtn').textContent = t('copySummary');
-  if ($('whatsappOrderBtn')) $('whatsappOrderBtn').textContent = t('waOrder');
-  if ($('shopierCheckoutLink')) $('shopierCheckoutLink').textContent = t('shopierGo');
-  setupModeUI();
-  renderChips();
-  renderGrid();
-  renderCart();
-}
-const WHATSAPP_PHONE = '905418280560';
-const IBAN_HOLDER = 'Halil Demirsoy';
-const IBAN_NUMBER = 'TR49 0001 0090 1081 1617 3050 04';
-
 const params = new URLSearchParams(window.location.search);
 const isAdmin = params.get('admin') === '1';
 const focusProductId = params.get('product') || '';
@@ -231,10 +177,16 @@ let sortBy = 'featured';
 let editingId = null;
 let galleryImages = [];
 let verifiedPin = '';
+let currentLang = 'tr';
 
 try { verifiedPin = sessionStorage.getItem(PIN_SESSION_KEY) || ''; } catch {}
+try {
+  const savedLang = localStorage.getItem(LANG_KEY);
+  if (savedLang && I18N[savedLang]) currentLang = savedLang;
+} catch {}
 
 const $ = (id) => document.getElementById(id);
+const t = (key) => (I18N[currentLang] && I18N[currentLang][key]) || I18N.tr[key] || key;
 
 function esc(s) {
   return String(s || '').replace(/[&<>"']/g, (m) => ({
@@ -286,19 +238,19 @@ function updateAdminAccessUI() {
   ['openAddProductBtn', 'copyCustomerLinkBtn', 'shareBar', 'exportJsonBtn', 'importJsonLabel', 'lockAdminBtn']
     .forEach((id) => { if ($(id)) $(id).hidden = !canEdit; });
   if ($('modeBadge')) {
-    $('modeBadge').textContent = canEdit ? 'Yönetici Paneli (Açık)' : isAdmin ? 'Panel Kilitli — PIN Gerekli' : 'Müşteri Vitrini';
+    $('modeBadge').textContent = canEdit ? t('panelOpen') : isAdmin ? t('panelLocked') : t('customerMode');
   }
-  if ($('announceMode')) $('announceMode').textContent = canEdit ? 'Satıcı Modu' : 'Müşteri Vitrini';
+  if ($('announceMode')) $('announceMode').textContent = canEdit ? t('sellerMode') : t('customerMode');
 }
 
 function setupModeUI() {
   if ($('customerLinkInput')) $('customerLinkInput').value = `${window.location.origin}/`;
   const sw = $('adminSwitchLink');
   if (sw) {
-    sw.textContent = isAdmin ? 'Vitrin' : 'Panel';
+    sw.textContent = isAdmin ? t('storefront') : t('panel');
     sw.href = isAdmin ? '/' : '/?admin=1';
   }
-  if ($('ibanHolder')) $('ibanHolder').textContent = `Hesap Sahibi: ${IBAN_HOLDER}`;
+  if ($('ibanHolder')) $('ibanHolder').textContent = `${t('holderPrefix')}: ${IBAN_HOLDER}`;
   if ($('ibanValue')) $('ibanValue').textContent = IBAN_NUMBER;
   updateAdminAccessUI();
 }
@@ -316,15 +268,68 @@ function lockAdminPanel() {
   try { sessionStorage.removeItem(PIN_SESSION_KEY); } catch {}
   updateAdminAccessUI();
   renderGrid();
-  toast('Panel kilitlendi.');
+  toast(t('panelLocked'));
   if (isAdmin) openPinModal();
+}
+
+function applyTranslations() {
+  document.documentElement.lang = currentLang === 'ku' ? 'ku' : currentLang;
+  document.querySelectorAll('.v-lang-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+  });
+  const announceSpan = document.querySelector('.v-announce span:first-child');
+  if (announceSpan) announceSpan.textContent = t('announce');
+  if ($('searchInput')) $('searchInput').placeholder = t('search');
+  if ($('copyCustomerLinkBtn')) $('copyCustomerLinkBtn').textContent = t('customerLink');
+  if ($('openAddProductBtn')) $('openAddProductBtn').textContent = t('addProduct');
+  if ($('lockAdminBtn')) $('lockAdminBtn').textContent = t('lock');
+  const favBtn = $('openFavBtn');
+  if (favBtn) favBtn.innerHTML = `${t('fav')} (<span id="favCount">${favs.length}</span>)`;
+  const cartBtn = $('openCartBtn');
+  if (cartBtn) cartBtn.innerHTML = `${t('cart')} (<span id="cartCount">${cart.reduce((s, i) => s + i.qty, 0)}</span>)`;
+  const kicker = document.querySelector('.v-kicker');
+  if (kicker) kicker.textContent = t('kicker');
+  const h1 = document.querySelector('.v-hero h1');
+  if (h1) h1.textContent = t('heroTitle');
+  const sub = document.querySelector('.v-sub');
+  if (sub) sub.textContent = t('heroSub');
+  const cta = document.querySelector('.v-hero-cta .v-btn');
+  if (cta) cta.textContent = t('cta');
+  const sortEl = $('sortSelect');
+  if (sortEl && sortEl.options.length >= 4) {
+    sortEl.options[0].textContent = t('sortFeatured');
+    sortEl.options[1].textContent = t('sortPriceAsc');
+    sortEl.options[2].textContent = t('sortPriceDesc');
+    sortEl.options[3].textContent = t('sortStockDesc');
+  }
+  const cartTitle = document.querySelector('#cartDrawer .v-box-top h3');
+  if (cartTitle) cartTitle.textContent = t('cartTitle');
+  const subtotalLabel = document.querySelector('.v-cart-total span');
+  if (subtotalLabel) subtotalLabel.textContent = t('subtotal');
+  if ($('buyerNameInput')) $('buyerNameInput').placeholder = t('buyerName');
+  if ($('buyerNoteInput')) $('buyerNoteInput').placeholder = t('buyerNote');
+  const ibanTitle = document.querySelector('.v-iban-head span');
+  if (ibanTitle) ibanTitle.textContent = t('ibanTitle');
+  if ($('copyIbanBtn')) $('copyIbanBtn').textContent = t('copy');
+  if ($('ibanHolder')) $('ibanHolder').textContent = `${t('holderPrefix')}: ${IBAN_HOLDER}`;
+  const ibanNote = document.querySelector('.v-iban-card small');
+  if (ibanNote) ibanNote.textContent = t('ibanNote');
+  if ($('copyOrderSummaryBtn')) $('copyOrderSummaryBtn').textContent = t('copySummary');
+  if ($('whatsappOrderBtn')) $('whatsappOrderBtn').textContent = t('waOrder');
+  if ($('shopierCheckoutLink')) $('shopierCheckoutLink').textContent = t('shopierGo');
+  setupModeUI();
+  renderChips();
+  renderGrid();
+  renderCart();
 }
 
 function getFilteredProducts() {
   let list = [...products];
   if (focusProductId) list = list.filter((p) => p.id === focusProductId);
   if (onlyFavs) list = list.filter((p) => favs.includes(p.id));
-  if (activeCategory !== 'Tümü') list = list.filter((p) => (p.category || 'Koleksiyon') === activeCategory);
+  if (activeCategory !== 'Tümü' && activeCategory !== I18N.tr.allCats) {
+    list = list.filter((p) => (p.category || 'Koleksiyon') === activeCategory);
+  }
   if (searchQuery.trim()) {
     const q = searchQuery.toLowerCase();
     list = list.filter((p) => `${p.name} ${p.category} ${p.description} ${p.badge || ''}`.toLowerCase().includes(q));
@@ -341,9 +346,10 @@ function renderChips() {
   const wrap = $('categoryChips');
   if (!wrap) return;
   const cats = ['Tümü', ...new Set(products.map((p) => p.category || 'Koleksiyon'))];
-  wrap.innerHTML = cats.map((c) => `
-    <button type="button" class="v-chip ${activeCategory === c && !onlyFavs ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>
-  `).join('');
+  wrap.innerHTML = cats.map((c) => {
+    const label = c === 'Tümü' ? t('allCats') : c;
+    return `<button type="button" class="v-chip ${activeCategory === c && !onlyFavs ? 'active' : ''}" data-cat="${esc(c)}">${esc(label)}</button>`;
+  }).join('');
   wrap.querySelectorAll('[data-cat]').forEach((btn) => {
     btn.addEventListener('click', () => {
       onlyFavs = false;
@@ -357,16 +363,16 @@ function renderChips() {
 function renderGrid() {
   const canEdit = canEditProducts();
   const list = getFilteredProducts();
-  if ($('prodCount')) $('prodCount').textContent = `${list.length} ürün`;
+  if ($('prodCount')) $('prodCount').textContent = `${list.length} ${t('itemSuffix')}`;
   if ($('favCount')) $('favCount').textContent = String(favs.length);
   const grid = $('productsGrid');
   if (!grid) return;
 
-    if (!list.length) {
+  if (!list.length) {
     grid.innerHTML = `
       <div class="v-empty-box">
         <strong>${esc(t('emptyFilter'))}</strong>
-        <button type="button" class="v-btn-ghost" id="resetFiltersBtn">Filtreleri Sıfırla</button>
+        <button type="button" class="v-btn-ghost" id="resetFiltersBtn">${esc(t('resetFilters'))}</button>
       </div>
     `;
     $('resetFiltersBtn')?.addEventListener('click', () => {
@@ -386,7 +392,7 @@ function renderGrid() {
     return;
   }
 
-  style="animation-delay:${Math.min(idx * 45, 360)}ms" kısmını style="animation-delay:${Math.min(idx * 45, 360)}ms"
+  grid.innerHTML = list.map((p, idx) => {
     const isFav = favs.includes(p.id);
     const imgs = getImages(p);
     const stock = Number(p.stock ?? 0);
@@ -396,11 +402,11 @@ function renderGrid() {
     const hasSale = sale > 0 && sale < price;
     const link = `${window.location.origin}/?product=${encodeURIComponent(p.id)}`;
     return `
-      <article class="v-card">
+      <article class="v-card" style="animation-delay:${Math.min(idx * 45, 360)}ms">
         <div class="v-media" data-detail="${esc(p.id)}">
           ${imgs[0] ? `<img src="${esc(imgs[0])}" alt="${esc(p.name)}" />` : '<span class="v-ph">VINTORA</span>'}
           ${p.badge ? `<span class="v-badge-tag">${esc(p.badge)}</span>` : ''}
-          <span class="v-badge-stock">${soldOut ? 'Tükendi' : `Stok: ${stock}`}</span>
+          <span class="v-badge-stock">${soldOut ? t('soldOut') : `${t('stockPrefix')}: ${stock}`}</span>
           <button type="button" class="v-fav-btn" data-fav="${esc(p.id)}" aria-label="Favori">${isFav ? '♥' : '♡'}</button>
         </div>
         <div class="v-body">
@@ -412,11 +418,11 @@ function renderGrid() {
           </div>
           <p class="v-desc">${esc(p.description || '')}</p>
           <div class="v-card-actions">
-            <button type="button" class="v-btn" data-add-cart="${esc(p.id)}" ${soldOut ? 'disabled' : ''}>${soldOut ? 'Tükendi' : 'Sepete Ekle'}</button>
-            <button type="button" class="v-btn-ghost" data-detail="${esc(p.id)}">Detay</button>
+            <button type="button" class="v-btn" data-add-cart="${esc(p.id)}" ${soldOut ? 'disabled' : ''}>${soldOut ? t('soldOut') : t('addToCart')}</button>
+            <button type="button" class="v-btn-ghost" data-detail="${esc(p.id)}">${t('detail')}</button>
             ${canEdit ? `
               <div class="v-admin-row">
-                <button type="button" class="v-btn-ghost v-full" data-edit="${esc(p.id)}">Düzenle</button>
+                <button type="button" class="v-btn-ghost v-full" data-edit="${esc(p.id)}">${t('edit')}</button>
                 ${idx > 0 ? `<button type="button" class="v-btn-ghost" data-up="${esc(p.id)}" title="Yukarı">↑</button>` : ''}
                 <button type="button" class="v-btn-ghost" data-share="${esc(link)}">Link</button>
               </div>
@@ -448,15 +454,21 @@ function addToCart(id) {
   const prod = products.find((p) => p.id === id);
   if (!prod) return;
   const maxStock = Number(prod.stock ?? 0);
-  if (maxStock <= 0) return toast('Bu ürün tükendi.');
+  if (maxStock <= 0) return toast(t('soldOut'));
   const existing = cart.find((c) => c.id === id);
   const nextQty = (existing ? existing.qty : 0) + 1;
-  if (nextQty > maxStock) return toast(`En fazla ${maxStock} adet ekleyebilirsiniz.`);
+  if (nextQty > maxStock) return toast(`${t('stockPrefix')}: ${maxStock}`);
   if (existing) existing.qty = nextQty;
   else cart.push({ id: prod.id, name: prod.name, price: effectivePrice(prod), qty: 1, checkoutUrl: prod.checkoutUrl });
   saveState();
   renderCart();
-  toast('Sepete eklendi.');
+  const cartBtn = $('openCartBtn');
+  if (cartBtn) {
+    cartBtn.classList.remove('v-pop');
+    void cartBtn.offsetWidth;
+    cartBtn.classList.add('v-pop');
+  }
+  toast(t('addedToCart'));
 }
 
 function renderCart() {
@@ -467,7 +479,7 @@ function renderCart() {
   const box = $('cartItems');
   if (!box) return;
   if (!cart.length) {
-    box.innerHTML = '<p>Sepetiniz boş.</p>';
+    box.innerHTML = `<p>${esc(t('cartEmpty'))}</p>`;
     return;
   }
   box.innerHTML = cart.map((i) => `
@@ -499,12 +511,12 @@ function buildOrderSummary() {
   const lines = cart.map((i) => `- ${i.name} x${i.qty} (${fmtPrice(i.price * i.qty)})`).join('\n');
   const total = fmtPrice(cart.reduce((s, i) => s + i.qty * Number(i.price || 0), 0));
   return [
-    'Merhaba VINTORA, sipariş oluşturmak istiyorum:',
-    buyerName ? `Müşteri: ${buyerName}` : '',
+    t('waGreeting'),
+    buyerName ? `${t('waCustomer')}: ${buyerName}` : '',
     lines,
-    `Toplam: ${total}`,
+    `${t('waTotal')}: ${total}`,
     `IBAN: ${IBAN_NUMBER} (${IBAN_HOLDER})`,
-    buyerNote ? `Not: ${buyerNote}` : ''
+    buyerNote ? `${t('waNote')}: ${buyerNote}` : ''
   ].filter(Boolean).join('\n');
 }
 
@@ -529,11 +541,11 @@ function openDetail(id) {
       </div>
       <div class="v-form">
         <span class="v-cat">${esc(p.category || 'Koleksiyon')}${p.size ? ` · ${esc(p.size)}` : ''}${p.badge ? ` · ${esc(p.badge)}` : ''}</span>
-        <div class="v-price">${fmtPrice(effectivePrice(p))} · ${soldOut ? 'Tükendi' : `Stok: ${stock}`}</div>
+        <div class="v-price">${fmtPrice(effectivePrice(p))} · ${soldOut ? t('soldOut') : `${t('stockPrefix')}: ${stock}`}</div>
         <p class="v-desc" style="-webkit-line-clamp:unset">${esc(p.description || '')}</p>
-        <button type="button" class="v-btn" id="detailAddBtn" ${soldOut ? 'disabled' : ''}>${soldOut ? 'Tükendi' : 'Sepete Ekle'}</button>
-        <a class="v-btn-ghost v-center" href="${esc(p.checkoutUrl || 'https://www.shopier.com/vintoraa')}" target="_blank" rel="noopener">Shopier'de Aç</a>
-        <button type="button" class="v-btn-ghost" id="detailShareBtn">Müşteri Linkini Kopyala</button>
+        <button type="button" class="v-btn" id="detailAddBtn" ${soldOut ? 'disabled' : ''}>${soldOut ? t('soldOut') : t('addToCart')}</button>
+        <a class="v-btn-ghost v-center" href="${esc(p.checkoutUrl || 'https://www.shopier.com/vintoraa')}" target="_blank" rel="noopener">Shopier</a>
+        <button type="button" class="v-btn-ghost" id="detailShareBtn">${t('customerLink')}</button>
       </div>
     `;
     $('detailBody').querySelectorAll('[data-thumb]').forEach((btn) => {
@@ -552,7 +564,7 @@ function openDetail(id) {
 
 async function copyLink(url) {
   try { await navigator.clipboard.writeText(url); } catch {}
-  toast('Kopyalandı.');
+  toast(t('copied'));
 }
 
 function compress(file) {
@@ -585,7 +597,7 @@ function openModal(id = null) {
   const item = id ? products.find((p) => p.id === id) : null;
   editingId = item ? item.id : null;
   galleryImages = item ? getImages(item) : [];
-  if ($('productModalTitle')) $('productModalTitle').textContent = item ? 'Ürünü Düzenle' : 'Yeni Ürün Ekle';
+  if ($('productModalTitle')) $('productModalTitle').textContent = item ? t('edit') : t('addProduct');
   if ($('prodName')) $('prodName').value = item?.name || '';
   if ($('prodPrice')) $('prodPrice').value = item?.price ?? '';
   if ($('prodSalePrice')) $('prodSalePrice').value = item?.salePrice ?? '';
@@ -639,7 +651,7 @@ async function moveProductUp(id) {
   saveState();
   renderGrid();
   await syncProducts(verifiedPin, true);
-  toast('Sıralama güncellendi.');
+  toast(t('copied').replace('Kopyalandı', 'Güncellendi'));
 }
 
 function exportJson() {
@@ -670,8 +682,18 @@ function bindEvents() {
   $('copyCustomerLinkInlineBtn')?.addEventListener('click', () => copyLink($('customerLinkInput')?.value || `${window.location.origin}/`));
   $('copyIbanBtn')?.addEventListener('click', () => copyLink(`${IBAN_HOLDER} - ${IBAN_NUMBER}`));
   $('copyOrderSummaryBtn')?.addEventListener('click', () => {
-    if (!cart.length) return toast('Sepet boş.');
+    if (!cart.length) return toast(t('cartEmpty'));
     copyLink(buildOrderSummary());
+  });
+
+  document.querySelectorAll('.v-lang-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextLang = btn.getAttribute('data-lang');
+      if (!I18N[nextLang]) return;
+      currentLang = nextLang;
+      try { localStorage.setItem(LANG_KEY, currentLang); } catch {}
+      applyTranslations();
+    });
   });
 
   $('importJsonInput')?.addEventListener('change', async (e) => {
@@ -681,16 +703,12 @@ function bindEvents() {
     try {
       const parsed = JSON.parse(await file.text());
       const list = Array.isArray(parsed) ? parsed : (parsed.products || []);
-      if (!Array.isArray(list)) return toast('Geçersiz JSON.');
+      if (!Array.isArray(list)) return toast('JSON');
       products = list;
       saveState();
-      renderChips();
-      renderGrid();
+      applyTranslations();
       await syncProducts(verifiedPin, true);
-      toast('JSON içe aktarıldı.');
-    } catch {
-      toast('JSON okunamadı.');
-    }
+    } catch {}
     e.target.value = '';
   });
 
@@ -707,7 +725,7 @@ function bindEvents() {
         body: JSON.stringify({ action: 'verify', pin: entered })
       });
       if (!res.ok) {
-        if ($('loginPinStatus')) $('loginPinStatus').textContent = 'PIN hatalı. Tekrar deneyin.';
+        if ($('loginPinStatus')) $('loginPinStatus').textContent = 'PIN hatalı.';
         return;
       }
       verifiedPin = entered;
@@ -715,14 +733,14 @@ function bindEvents() {
       if ($('pinModal')) $('pinModal').hidden = true;
       updateAdminAccessUI();
       renderGrid();
-      toast('Panel kilidi açıldı.');
+      toast(t('panelOpen'));
     } catch {
-      if ($('loginPinStatus')) $('loginPinStatus').textContent = 'Doğrulama servisine ulaşılamadı.';
+      if ($('loginPinStatus')) $('loginPinStatus').textContent = 'Bağlantı hatası.';
     }
   });
 
   $('whatsappOrderBtn')?.addEventListener('click', async () => {
-    if (!cart.length) return toast('Sepet boş.');
+    if (!cart.length) return toast(t('cartEmpty'));
     const rawMsg = buildOrderSummary();
     const digits = WHATSAPP_PHONE.replace(/\D/g, '');
     window.open(`${digits ? `https://wa.me/${digits}` : 'https://wa.me/'}?text=${encodeURIComponent(rawMsg)}`, '_blank', 'noopener');
@@ -737,7 +755,6 @@ function bindEvents() {
     renderGrid();
     renderCart();
     if (verifiedPin) await syncProducts(verifiedPin, true);
-    toast('Stok güncellendi.');
   });
 
   $('prodFile')?.addEventListener('change', async (e) => {
@@ -779,8 +796,7 @@ function bindEvents() {
     };
     products = editingId ? products.map((p) => (p.id === editingId ? item : p)) : [item, ...products];
     saveState();
-    renderChips();
-    renderGrid();
+    applyTranslations();
     await syncProducts(verifiedPin, false);
     if ($('productModal')) $('productModal').hidden = true;
   });
@@ -789,8 +805,7 @@ function bindEvents() {
     if (!canEditProducts() || !editingId) return;
     products = products.filter((p) => p.id !== editingId);
     saveState();
-    renderChips();
-    renderGrid();
+    applyTranslations();
     await syncProducts(verifiedPin, false);
     if ($('productModal')) $('productModal').hidden = true;
   });
@@ -825,19 +840,7 @@ async function init() {
   }
 
   saveState();
-  renderChips();
-  renderGrid();
-  renderCart();
+  applyTranslations();
 }
 
 init();
-
-document.querySelectorAll('.v-lang-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const nextLang = btn.getAttribute('data-lang');
-    if (!I18N[nextLang]) return;
-    currentLang = nextLang;
-    try { localStorage.setItem(LANG_KEY, currentLang); } catch {}
-    applyTranslations();
-  });
-});
