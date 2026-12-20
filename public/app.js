@@ -16,6 +16,7 @@ const VintoraApp = {
     this.setupLanguage();
     this.setupNewsletter();
     this.setupModal();
+    this.setupCart();
     this.updateYear();
     await this.loadProducts();
   },
@@ -40,13 +41,11 @@ const VintoraApp = {
           : [];
 
       this.renderProducts();
-
     } catch (error) {
       console.error(error);
       grid.innerHTML = `
         <p class="loading-message">
           Ürünler şu anda yüklenemiyor.
-          Lütfen daha sonra tekrar deneyin.
         </p>
       `;
     }
@@ -70,39 +69,32 @@ const VintoraApp = {
       const name = this.escape(
         product.name || product.title || "Vintage Ürün"
       );
-      const image = this.safeImage(product.image || product.imageUrl);
+      const image = this.safeImage(
+        product.image || product.imageUrl
+      );
       const price = Number(product.price);
 
       if (!Number.isFinite(price) || price < 0) return "";
 
-      const formattedPrice = this.formatPrice(price);
       const favorite = this.favorites.includes(String(product.id));
 
       return `
         <article class="product-card" data-product="${id}">
           <div class="product-image">
-            <img
-              src="${image}"
-              alt="${name}"
-              loading="lazy"
-            >
+            <img src="${image}" alt="${name}" loading="lazy">
 
             <button
               type="button"
               class="favorite-button"
               data-favorite="${id}"
-              aria-label="Favorilere ekle"
             >${favorite ? "♥" : "♡"}</button>
           </div>
 
           <div class="product-info">
             <h3>${name}</h3>
-            <p>${formattedPrice}</p>
+            <p>${this.formatPrice(price)}</p>
 
-            <button
-              type="button"
-              data-details="${id}"
-            >
+            <button type="button" data-details="${id}">
               Ürünü İncele
             </button>
           </div>
@@ -115,20 +107,12 @@ const VintoraApp = {
     if (document.getElementById("productModal")) return;
 
     document.body.insertAdjacentHTML("beforeend", `
-      <div
-        class="product-modal"
-        id="productModal"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Ürün detayları"
-      >
+      <div class="product-modal" id="productModal"
+           role="dialog" aria-modal="true">
         <div class="product-modal-content">
-          <button
-            type="button"
-            class="product-modal-close"
-            id="closeProductModal"
-            aria-label="Kapat"
-          >×</button>
+          <button type="button"
+                  class="product-modal-close"
+                  id="closeProductModal">×</button>
 
           <div class="product-modal-image">
             <img id="modalProductImage" src="" alt="">
@@ -137,30 +121,24 @@ const VintoraApp = {
           <div class="product-modal-info">
             <p class="eyebrow">VINTORA COLLECTION</p>
             <h2 id="modalProductName"></h2>
-            <p class="product-modal-price" id="modalProductPrice"></p>
+            <p class="product-modal-price"
+               id="modalProductPrice"></p>
             <p id="modalProductDescription"></p>
-            <p class="product-modal-stock" id="modalProductStock"></p>
+            <p class="product-modal-stock"
+               id="modalProductStock"></p>
 
             <label for="modalProductSize">BEDEN SEÇİN</label>
-            <select
-              class="product-size-select"
-              id="modalProductSize"
-            ></select>
+            <select class="product-size-select"
+                    id="modalProductSize"></select>
 
             <label for="modalProductQuantity">ADET</label>
-            <input
-              class="product-quantity"
-              id="modalProductQuantity"
-              type="number"
-              min="1"
-              value="1"
-            >
+            <input class="product-quantity"
+                   id="modalProductQuantity"
+                   type="number" min="1" value="1">
 
-            <button
-              type="button"
-              class="product-modal-add"
-              id="modalAddToCart"
-            >
+            <button type="button"
+                    class="product-modal-add"
+                    id="modalAddToCart">
               SEPETE EKLE
             </button>
           </div>
@@ -181,36 +159,34 @@ const VintoraApp = {
     document.getElementById("modalAddToCart")
       .addEventListener("click", () => this.addSelectedProduct());
 
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") this.closeModal();
-    });
-
     const grid = document.getElementById("productGrid");
 
     if (grid) {
       grid.addEventListener("click", event => {
-        const favoriteButton = event.target.closest("[data-favorite]");
+        const favorite = event.target.closest("[data-favorite]");
 
-        if (favoriteButton) {
+        if (favorite) {
           event.stopPropagation();
-          this.toggleFavorite(favoriteButton.dataset.favorite);
+          this.toggleFavorite(favorite.dataset.favorite);
           return;
         }
 
-        const detailsButton = event.target.closest("[data-details]");
+        const details = event.target.closest("[data-details]");
 
-        if (detailsButton) {
-          this.openProduct(detailsButton.dataset.details);
+        if (details) {
+          this.openProduct(details.dataset.details);
           return;
         }
 
         const card = event.target.closest("[data-product]");
 
-        if (card) {
-          this.openProduct(card.dataset.product);
-        }
+        if (card) this.openProduct(card.dataset.product);
       });
     }
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") this.closeModal();
+    });
   },
 
   openProduct(id) {
@@ -222,12 +198,10 @@ const VintoraApp = {
 
     this.selectedProduct = product;
 
-    const image = this.safeImage(product.image || product.imageUrl);
     const stock = Math.max(0, Number(product.stock) || 0);
 
-    document.getElementById("modalProductImage").src = image;
-    document.getElementById("modalProductImage").alt =
-      product.name || "Vintage ürün";
+    document.getElementById("modalProductImage").src =
+      this.safeImage(product.image || product.imageUrl);
 
     document.getElementById("modalProductName").textContent =
       product.name || product.title || "Vintage Ürün";
@@ -236,32 +210,26 @@ const VintoraApp = {
       this.formatPrice(Number(product.price) || 0);
 
     document.getElementById("modalProductDescription").textContent =
-      product.description || "VINTORA koleksiyonundan özel bir vintage parça.";
+      product.description ||
+      "VINTORA koleksiyonundan özel bir vintage parça.";
 
     document.getElementById("modalProductStock").textContent =
       stock > 0 ? `Stokta ${stock} adet mevcut.` : "Ürün stokta yok.";
 
-    const sizeSelect = document.getElementById("modalProductSize");
-
-    // Bedenler şimdilik geçicidir.
     const sizes = ["S", "M", "L", "XL"];
 
-    sizeSelect.innerHTML = sizes.map(size => `
-      <option value="${size}">${size}</option>
-    `).join("");
+    document.getElementById("modalProductSize").innerHTML =
+      sizes.map(size => `<option value="${size}">${size}</option>`)
+        .join("");
 
-    const quantityInput =
-      document.getElementById("modalProductQuantity");
-
-    quantityInput.value = 1;
-    quantityInput.max = Math.max(1, stock);
-    quantityInput.disabled = stock <= 0;
+    const quantity = document.getElementById("modalProductQuantity");
+    quantity.value = 1;
+    quantity.max = stock;
+    quantity.disabled = stock <= 0;
 
     const addButton = document.getElementById("modalAddToCart");
     addButton.disabled = stock <= 0;
-    addButton.textContent = stock > 0
-      ? "SEPETE EKLE"
-      : "STOKTA YOK";
+    addButton.textContent = stock > 0 ? "SEPETE EKLE" : "STOKTA YOK";
 
     document.getElementById("productModal").classList.add("active");
     document.body.style.overflow = "hidden";
@@ -269,7 +237,6 @@ const VintoraApp = {
 
   closeModal() {
     const modal = document.getElementById("productModal");
-
     if (modal) modal.classList.remove("active");
 
     document.body.style.overflow = "";
@@ -284,11 +251,10 @@ const VintoraApp = {
     const quantity = Number(
       document.getElementById("modalProductQuantity").value
     );
-
     const stock = Math.max(0, Number(product.stock) || 0);
 
     if (!Number.isInteger(quantity) || quantity < 1) {
-      this.toast("Lütfen geçerli bir adet girin.");
+      this.toast("Geçerli bir adet girin.");
       return;
     }
 
@@ -297,11 +263,9 @@ const VintoraApp = {
       item.size === size
     );
 
-    const currentQuantity = existing
-      ? Number(existing.quantity) || 0
-      : 0;
+    const current = existing ? Number(existing.quantity) || 0 : 0;
 
-    if (currentQuantity + quantity > stock) {
+    if (current + quantity > stock) {
       this.toast("Stokta yeterli ürün bulunmuyor.");
       return;
     }
@@ -313,7 +277,7 @@ const VintoraApp = {
         productId: String(product.id),
         name: product.name || product.title || "Vintage Ürün",
         price: Number(product.price) || 0,
-        image: product.image || "",
+        image: product.image || product.imageUrl || "",
         size,
         quantity
       });
@@ -324,8 +288,128 @@ const VintoraApp = {
     this.toast("Ürün sepetinize eklendi.");
   },
 
-  addToCart(id) {
-    this.openProduct(id);
+  setupCart() {
+    const cartButton = document.getElementById("cartButton");
+    const closeButton = document.getElementById("closeCart");
+    const overlay = document.getElementById("cartOverlay");
+    const checkout = document.getElementById("checkoutButton");
+
+    if (cartButton) {
+      cartButton.addEventListener("click", () => this.openCart());
+    }
+
+    if (closeButton) {
+      closeButton.addEventListener("click", () => this.closeCart());
+    }
+
+    if (overlay) {
+      overlay.addEventListener("click", event => {
+        if (event.target === overlay) this.closeCart();
+      });
+    }
+
+    if (checkout) {
+      checkout.addEventListener("click", () => {
+        if (!this.cart.length) return;
+        this.toast("Shopier ödeme bağlantısı henüz etkinleştirilmedi.");
+      });
+    }
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") this.closeCart();
+    });
+  },
+
+  openCart() {
+    const overlay = document.getElementById("cartOverlay");
+    if (!overlay) return;
+
+    this.renderCart();
+    overlay.classList.add("active");
+    document.body.style.overflow = "hidden";
+  },
+
+  closeCart() {
+    const overlay = document.getElementById("cartOverlay");
+    if (overlay) overlay.classList.remove("active");
+
+    document.body.style.overflow = "";
+  },
+
+  renderCart() {
+    const container = document.getElementById("cartItems");
+    const totalElement = document.getElementById("cartTotal");
+    const checkout = document.getElementById("checkoutButton");
+
+    if (!container || !totalElement) return;
+
+    if (!this.cart.length) {
+      container.innerHTML = `
+        <p class="cart-empty">Sepetiniz henüz boş.</p>
+      `;
+
+      totalElement.textContent = this.formatPrice(0);
+      if (checkout) checkout.disabled = true;
+      return;
+    }
+
+    let total = 0;
+
+    container.innerHTML = this.cart.map(item => {
+      const product = this.products.find(
+        p => String(p.id) === String(item.productId)
+      );
+
+      const name = this.escape(
+        item.name || product?.name || product?.title || "Vintage Ürün"
+      );
+
+      const price = Number(item.price ?? product?.price ?? 0);
+      const quantity = Math.max(1, Number(item.quantity) || 1);
+      const image = this.safeImage(
+        item.image || product?.image || product?.imageUrl
+      );
+
+      total += price * quantity;
+
+      return `
+        <div class="cart-item">
+          <img src="${image}" alt="${name}">
+
+          <div>
+            <h3>${name}</h3>
+            <p>Beden: ${this.escape(item.size || "Belirtilmedi")}</p>
+            <p>Adet: ${quantity}</p>
+
+            <button
+              type="button"
+              class="cart-remove"
+              data-remove-id="${this.escape(item.productId)}"
+              data-remove-size="${this.escape(item.size || "")}"
+            >
+              KALDIR
+            </button>
+          </div>
+
+          <strong class="cart-item-price">
+            ${this.formatPrice(price * quantity)}
+          </strong>
+        </div>
+      `;
+    }).join("");
+
+    totalElement.textContent = this.formatPrice(total);
+    if (checkout) checkout.disabled = false;
+
+    container.querySelectorAll("[data-remove-id]")
+      .forEach(button => {
+        button.addEventListener("click", () => {
+          this.removeFromCart(
+            button.dataset.removeId,
+            button.dataset.removeSize || undefined
+          );
+        });
+      });
   },
 
   removeFromCart(id, size) {
@@ -337,6 +421,24 @@ const VintoraApp = {
     );
 
     this.saveCart();
+    this.renderCart();
+    this.toast("Ürün sepetten çıkarıldı.");
+  },
+
+  saveCart() {
+    localStorage.setItem("vintora_cart", JSON.stringify(this.cart));
+    this.updateCartCount();
+  },
+
+  updateCartCount() {
+    const counter = document.getElementById("cartCount");
+
+    if (counter) {
+      counter.textContent = this.cart.reduce(
+        (total, item) => total + (Number(item.quantity) || 0),
+        0
+      );
+    }
   },
 
   toggleFavorite(id) {
@@ -356,26 +458,6 @@ const VintoraApp = {
     );
 
     this.renderProducts();
-  },
-
-  saveCart() {
-    localStorage.setItem(
-      "vintora_cart",
-      JSON.stringify(this.cart)
-    );
-
-    this.updateCartCount();
-  },
-
-  updateCartCount() {
-    const counter = document.getElementById("cartCount");
-
-    if (counter) {
-      counter.textContent = this.cart.reduce(
-        (total, item) => total + (Number(item.quantity) || 0),
-        0
-      );
-    }
   },
 
   setupMenu() {
@@ -423,7 +505,6 @@ const VintoraApp = {
 
   updateYear() {
     const year = document.getElementById("currentYear");
-
     if (year) year.textContent = new Date().getFullYear();
   },
 
